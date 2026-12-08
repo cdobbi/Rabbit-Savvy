@@ -4,10 +4,10 @@
 Rabbit Savvy
 
 ## Short description
-Study 50 rabbit-care questions free. Unlock the complete offline Rabbit Savvy study companion.
+Study rabbit-care questions offline with the Rabbit Savvy study companion.
 
 ## Full description
-Rabbit Savvy is a comprehensive, independently authored rabbit-study companion for exhibitors, breeders, and serious rabbit people. Start free with 50 of 414 questions across rabbit care topics. Unlock the remaining 364 questions with a one-time $14.99 Google Play purchase and study the complete question bank offline.
+Rabbit Savvy is a comprehensive, independently authored rabbit-study companion for exhibitors, breeders, and serious rabbit people. Study 414 questions across rabbit care topics offline.
 
 Features:
 - Study rabbit husbandry, health and biosecurity, genetics, show procedures, and breeds and judging.
@@ -15,7 +15,7 @@ Features:
 - Use Learn, Exam, and Missed Questions modes.
 - Track local study history and confidence for answers.
 - Practice offline with no account required.
-- Try 50 of 414 questions free, then unlock the remaining 364 questions with one lifetime purchase. No subscription and no ads.
+- Study the full question bank without payment. No ads.
 
 This app provides independent practice material and is not affiliated with or endorsed by the American Rabbit Breeders Association. Verify current official standards and Registrar materials with ARBA resources.
 
@@ -29,7 +29,7 @@ Host `privacy-policy.html` at a public HTTPS address before submitting to Google
 - Create the app under the Education category.
 - Set the target audience and complete the content rating questionnaire accurately.
 - Declare no data collected in the Data Safety form, provided the app remains offline-only.
-- In Play Console, create a managed product with ID `full_question_bank`, set it as a one-time product, and set its price to $14.99 before testing purchases.
+- If purchases are re-enabled, create the managed product with ID `full_question_bank` and test purchases before release.
 - Review and upload the prepared icon, screenshots, and feature graphic in `store-listing/assets/`.
 - Upload the signed Android App Bundle (`.aab`) to Internal testing before Production.
 - Store the signing key and its passwords securely. Do not commit them to this repository.
