@@ -9,6 +9,7 @@ const FULL_ACCESS_STORAGE_KEY = "rabbitHusbandryFullAccess";
 const FULL_ACCESS_PRODUCT_ID = "full_question_bank";
 const TUTORIAL_SEEN_STORAGE_KEY = "rabbitHusbandryTutorialSeen";
 const RECENT_QUESTION_LIMIT = 120;
+const TEMPORARY_FREE_ACCESS = true;
 
 function inferTopic(question) {
     const text = `${question.prompt} ${question.fact || ""}`.toLowerCase();
@@ -152,7 +153,7 @@ let roundComplete = false;
 let roundPaused = false;
 let celebrationTimeoutId;
 const betaFullAccess = false;
-let hasFullAccess = localStorage.getItem(FULL_ACCESS_STORAGE_KEY) === "true";
+let hasFullAccess = TEMPORARY_FREE_ACCESS || localStorage.getItem(FULL_ACCESS_STORAGE_KEY) === "true";
 
 function saveStats() { localStorage.setItem(STORAGE_KEY, JSON.stringify(stats)); }
 function selectedTopics() { return [...topicFilters.querySelectorAll("input:checked")].map((input) => input.value); }
@@ -255,6 +256,7 @@ function availableQuestions() {
 
 function updateUpgradePanel() {
     if (!upgradePanel || !upgradeDetails || !upgradeButton || !restorePurchaseButton) return;
+    document.getElementById("upgrade-details-panel").hidden = TEMPORARY_FREE_ACCESS;
     const lockedQuestionCount = questionBank.length - freeQuestionIds.size;
     const registrarOption = studyTrack.querySelector('option[value="registrar"]');
     registrarOption.disabled = !hasFullAccess;
@@ -282,7 +284,7 @@ function playStore() {
 }
 
 function initializeBilling() {
-    if (betaFullAccess) return;
+    if (TEMPORARY_FREE_ACCESS || betaFullAccess) return;
     const purchase = window.CdvPurchase;
     const store = playStore();
     if (!purchase || !store) return;

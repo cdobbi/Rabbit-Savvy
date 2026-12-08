@@ -1222,7 +1222,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
         {
             topic: "ARBA Procedures",
             studyTrack: "intermediate",
-            prompt: "What is the minimum age for a rabbit to be registered for a show?",
+            prompt: "What is the minimum age for a rabbit to be registered with ARBA?",
             options: [
                 "6 weeks",
                 "3 months",
@@ -1230,7 +1230,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
                 "1 year",
             ],
             correctIndex: 2,
-            fact: "show registration requires a rabbit to be at least 6 months old. Show entry requires a rabbit to be at least 3 months old.",
+            fact: "ARBA animal registration requires a rabbit to be at least 6 months old. Animal registration and show entry are separate processes.",
         },
 
         // Question 120

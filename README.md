@@ -1,5 +1,5 @@
 # Rabbit Savvy
-Rabbit Savvy is a comprehensive, independently authored rabbit-study companion for 4-H exhibitors, breeders, and serious rabbit people. The browser app works offline and offers a 50-question free sample, with a one-time unlock for the full question bank.
+Rabbit Savvy is a comprehensive, independently authored rabbit-study companion for 4-H exhibitors, breeders, and serious rabbit people. The browser app works offline, and the full question bank is temporarily available without payment.
 
 Rabbit Savvy is independent practice material, not an official licensing product. Verify current show standards and registration material against official resources.
 
@@ -21,14 +21,14 @@ npm run web:build
 
 ## Android and Google Play
 
-Rabbit Savvy is packaged as an offline Android app through Capacitor. Use the public build for the purchase-gated release:
+Rabbit Savvy is packaged as an offline Android app through Capacitor. The current build temporarily provides full access and hides purchases; the billing code remains in place for later. To restore purchase gating, set `TEMPORARY_FREE_ACCESS` to `false` in `app.js` and complete the purchase setup and testing below.
 
 ```powershell
 npm run android:sync
 .\android\gradlew.bat -p android bundleRelease
 ```
 
-Use the beta build only for closed testing with all questions available:
+The beta build command is also available for closed testing:
 
 ```powershell
 npm run android:sync:beta
@@ -37,8 +37,7 @@ npm run android:sync:beta
 Before Play submission:
 
 - Host [privacy-policy.html](privacy-policy.html) at a permanent public HTTPS URL.
-- Create the one-time `full_question_bank` managed product at $14.99 in Play Console.
-- Test purchase and Restore Purchase on a physical Android device using an internal testing track.
+- If purchases are re-enabled, create the one-time `full_question_bank` managed product in Play Console and test purchase and Restore Purchase on a physical Android device using an internal testing track.
 - Configure a signing key outside this repository and produce a signed `.aab`.
 - Complete the artwork in [store-listing/assets/README.md](store-listing/assets/README.md).
 
