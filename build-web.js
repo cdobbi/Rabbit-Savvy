@@ -46,4 +46,6 @@ for (const weight of [600, 700]) {
     cpSync(join(poppinsFontSourceDirectory, fileName), join(fontDirectory, fileName));
 }
 
+cpSync(join(assetDirectory, "dancing-script.woff2"), join(webDirectory, "assets", "dancing-script.woff2"));
+
 console.log(`Offline ${isBetaBuild ? "beta " : ""}web bundle created in www.`);

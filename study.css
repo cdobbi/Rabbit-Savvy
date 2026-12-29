@@ -1047,3 +1047,25 @@ input[type="number"] {
     font-family: Georgia, serif;
     font-size: 0.78rem;
 }
+
+@font-face {
+    font-family: "Dancing Script";
+    src: url("assets/dancing-script.woff2") format("woff2");
+    font-display: swap;
+}
+
+.footer-scripture {
+    display: block;
+    width: 100%;
+    margin: 0.35rem 0 0;
+    color: #175b7a;
+    font-family: "Dancing Script", cursive;
+    font-size: 1.15rem;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: normal;
+    line-height: 1.4;
+    text-align: center;
+    text-transform: none;
+    flex-basis: 100%;
+}
