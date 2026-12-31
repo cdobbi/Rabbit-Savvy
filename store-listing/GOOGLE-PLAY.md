@@ -29,10 +29,11 @@ Support email: hopncode@gmail.com
 Host `privacy-policy.html` at a public HTTPS address before submitting to Google Play. Use that URL in the Play Console privacy-policy field.
 
 ## Play Console checklist
-- Create the app under the Education category.
-- Set the target audience and complete the content rating questionnaire accurately.
-- Declare no data collected in the Data Safety form, provided the app remains offline-only.
-- Create the one-time product with ID `full_question_bank` at $24.99 and test purchase and restore before release.
-- Review and upload the prepared icon, screenshots, and feature graphic in `store-listing/assets/`.
-- Upload the signed Android App Bundle (`.aab`) to Internal testing before Production.
-- Store the signing key and its passwords securely. Do not commit them to this repository.
+- [ ] Create the app under the Education category.
+- [ ] Set the target audience and complete the content rating questionnaire accurately.
+- [ ] Complete the Data Safety form to reflect the app's current data practices.
+- [ ] Host the privacy policy at a permanent HTTPS address and enter it in Play Console.
+- [ ] Create the one-time product with ID `full_question_bank` at $24.99 and test purchase and restore before release.
+- [ ] Review and upload the prepared icon, screenshots, and feature graphic in `store-listing/assets/`.
+- [ ] Upload the signed Android App Bundle (`.aab`) to Internal testing before Production.
+- [ ] Store the signing key and its passwords securely. Do not commit them to this repository.
