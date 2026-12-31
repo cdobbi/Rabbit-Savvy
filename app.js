@@ -127,6 +127,17 @@ const removePlayerButton = document.getElementById("remove-player");
 const textSizeSelect = document.getElementById("text-size");
 const autoRead = document.getElementById("auto-read");
 const readButton = document.getElementById("read-question");
+const gameAutoRead = document.getElementById("game-auto-read");
+const voiceSelect = document.getElementById("voice-select");
+const voiceStatus = document.getElementById("voice-status");
+const welcomePanel = document.getElementById("welcome-panel");
+const backToWelcomeButton = document.getElementById("back-to-welcome");
+const pausedControls = document.getElementById("paused-controls");
+const historyPanel = document.getElementById("history-panel");
+const upgradeDetailsPanel = document.getElementById("upgrade-details-panel");
+let showingWelcome = true;
+let preferredVoice = "";
+let availableVoices = [];
 
 function readStoredJson(key, fallback) {
     try {
@@ -549,7 +560,7 @@ function arrangeOptions(question, optionOrder) {
 function clearSavedRound() { localStorage.removeItem(playerKey(SAVED_ROUND_STORAGE_KEY)); }
 
 function saveRound() {
-    if (!answersLog.length || roundComplete) return;
+    if (!questions.length || roundComplete) return;
     localStorage.setItem(playerKey(SAVED_ROUND_STORAGE_KEY), JSON.stringify({
         mode: roundMode,
         questions: questions.map(({ id, optionOrder }) => ({ id, optionOrder })),
@@ -576,7 +587,7 @@ function readSavedRound() {
             && saved.currentIndex >= 0
             && saved.currentIndex < savedQuestions.length
             && (answered === saved.currentIndex || answered === saved.currentIndex + 1);
-        if (!answered || !positionIsValid || !["learn", "exam", "review"].includes(saved.mode)) throw new Error("The saved round is incomplete.");
+        if (!positionIsValid || !["learn", "exam", "review"].includes(saved.mode)) throw new Error("The saved round is incomplete.");
         const answers = saved.answers.map(({ selectedIndex, confidence }, index) => ({
             ...savedQuestions[index],
             selectedIndex,
@@ -590,22 +601,23 @@ function readSavedRound() {
     }
 }
 
-function resumeSavedRound() {
+function resumeSavedRound(startPaused = false) {
     const saved = readSavedRound();
     if (!saved) return false;
     ({ mode: roundMode, questions, answers: answersLog, currentIndex } = saved);
     currentScore = answersLog.filter((entry) => entry.isCorrect).length;
     roundComplete = false;
-    roundPaused = false;
+    roundPaused = startPaused;
     setRandomBackground();
     renderQuestion();
+    if (roundPaused) setAnswerLocked(true);
     if (answersLog.length > currentIndex) {
         const answer = answersLog[currentIndex];
         const confidenceInput = document.querySelector(`input[name="confidence"][value="${answer.confidence}"]`);
         if (confidenceInput) confidenceInput.checked = true;
         showAnswerResult(questions[currentIndex], answer);
     }
-    feedback.textContent = "Welcome back! Your round is right where you left it.";
+    feedback.textContent = roundPaused ? "Your saved round is paused." : "Welcome back! Your round is right where you left it.";
     return true;
 }
 
@@ -676,7 +688,7 @@ function renderQuestion() {
     updateActionButtons();
     stopCelebration();
     stopReading();
-    if (autoRead.checked) readCurrentCard();
+    if (autoRead.checked && !roundPaused) readCurrentCard();
 }
 
 function selectedConfidence() {
@@ -721,17 +733,25 @@ function showAnswerResult(question, { selectedIndex, isCorrect }) {
 
 function updateScreen() {
     const playing = questions.length > 0 && !roundComplete;
-    startPanel.hidden = playing && !roundPaused;
+    welcomePanel.hidden = !showingWelcome;
+    backToWelcomeButton.hidden = showingWelcome || (playing && !roundPaused);
+    startPanel.hidden = showingWelcome || (playing && !roundPaused);
     startPanel.classList.toggle("paused", playing && roundPaused);
-    setupPanel.hidden = playing;
-    questionWorkspace.hidden = !questions.length;
+    pausedControls.hidden = !playing || !roundPaused;
+    setupPanel.hidden = showingWelcome || playing;
+    questionWorkspace.hidden = showingWelcome || !questions.length || roundPaused;
+    historyPanel.hidden = showingWelcome;
+    upgradeDetailsPanel.hidden = showingWelcome || !PURCHASES_ENABLED;
+    recapPanel.hidden = showingWelcome || !roundComplete;
+    feedback.hidden = showingWelcome;
+    document.querySelector("footer").hidden = showingWelcome;
 }
 
 function updateActionButtons() {
     updateScreen();
-    nextButton.hidden = roundPaused || (!waitingForNext && !roundComplete);
-    pauseButton.hidden = !questions.length || roundComplete;
-    exitButton.hidden = !questions.length || roundComplete;
+    nextButton.hidden = showingWelcome || roundPaused || (!waitingForNext && !roundComplete);
+    pauseButton.hidden = showingWelcome || !questions.length || roundComplete;
+    exitButton.hidden = showingWelcome || !questions.length || roundComplete;
     nextButton.textContent = roundComplete ? "Play Again" : currentIndex === questions.length - 1 ? "Finish Round" : "Next Question";
     pauseButton.textContent = roundPaused ? "Resume Round" : "Pause Round";
     exitButton.textContent = "Quit Round";
@@ -740,6 +760,7 @@ function updateActionButtons() {
 function pauseRound() {
     roundPaused = true;
     stopReading();
+    saveRound();
     feedback.textContent = "Round paused. Resume when you are ready.";
     setAnswerLocked(true);
     updateActionButtons();
@@ -750,6 +771,7 @@ function resumeRound() {
     feedback.textContent = "";
     setAnswerLocked(waitingForNext);
     updateActionButtons();
+    document.getElementById("home-from-game").focus();
 }
 
 function leaveRound() {
@@ -785,7 +807,7 @@ function openUpgradePanel() {
 }
 
 function savePreferences() {
-    localStorage.setItem(playerKey(PREFERENCES_STORAGE_KEY), JSON.stringify({ track: currentStudyTrack(), readAloud: autoRead.checked }));
+    localStorage.setItem(playerKey(PREFERENCES_STORAGE_KEY), JSON.stringify({ track: currentStudyTrack(), readAloud: autoRead.checked, voice: preferredVoice }));
 }
 
 function setStudyTrack(track) {
@@ -800,6 +822,9 @@ function applyPreferences() {
     const preferences = readStoredJson(playerKey(PREFERENCES_STORAGE_KEY), {});
     const track = STUDY_PATH_ACCESS[preferences.track] && (hasFullAccess || preferences.track !== "registrar") ? preferences.track : "mixed";
     autoRead.checked = Boolean(preferences.readAloud) && canReadAloud();
+    gameAutoRead.checked = autoRead.checked;
+    preferredVoice = typeof preferences.voice === "string" ? preferences.voice : "";
+    updateVoiceOptions();
     setStudyTrack(track);
 }
 
@@ -884,6 +909,34 @@ function applyTextSize(size) {
 function usesPhoneVoice() { return window.Capacitor?.isNativePlatform?.() === true; }
 function canReadAloud() { return usesPhoneVoice() || "speechSynthesis" in window; }
 
+function updateVoiceOptions() {
+    voiceSelect.replaceChildren(new Option("Device default", ""));
+    availableVoices.forEach(({ voice }) => {
+        voiceSelect.add(new Option(usesPhoneVoice() ? `${voice.name} (${voice.voiceURI})` : voice.name, voice.voiceURI));
+    });
+    voiceSelect.value = availableVoices.some(({ voice }) => voice.voiceURI === preferredVoice) ? preferredVoice : "";
+    if (preferredVoice && !voiceSelect.value && availableVoices.length) {
+        voiceStatus.textContent = "Your selected voice is unavailable. Choose another voice or use the device default.";
+    } else {
+        voiceStatus.textContent = "";
+    }
+}
+
+async function loadVoices() {
+    try {
+        const voices = usesPhoneVoice()
+            ? (await window.Capacitor.nativePromise("TextToSpeech", "getSupportedVoices", {})).voices
+            : window.speechSynthesis.getVoices();
+        availableVoices = voices.map((voice, index) => ({ voice, index }))
+            .filter(({ voice }) => voice.lang.toLowerCase().startsWith("en") && voice.localService && voice.voiceURI);
+        updateVoiceOptions();
+        if (!availableVoices.length) voiceStatus.textContent = "No additional offline English voices are available on this device.";
+    } catch (error) {
+        console.error("Could not load reading voices:", error);
+        voiceStatus.textContent = "Voice choices could not be loaded. The device default is still available.";
+    }
+}
+
 let readingId = 0;
 
 function setReading(isReading) {
@@ -910,12 +963,16 @@ async function readText(text) {
     const id = readingId;
     setReading(true);
     try {
+        const selectedVoice = availableVoices.find(({ voice }) => voice.voiceURI === preferredVoice);
         if (usesPhoneVoice()) {
-            await window.Capacitor.nativePromise("TextToSpeech", "speak", { text: speakable(text), lang: "en-US", rate: 0.9, pitch: 1, volume: 1 });
+            const options = { text: speakable(text), lang: selectedVoice?.voice.lang || "en-US", rate: 0.9, pitch: 1, volume: 1 };
+            if (selectedVoice) options.voice = selectedVoice.index;
+            await window.Capacitor.nativePromise("TextToSpeech", "speak", options);
         } else {
             await new Promise((resolve, reject) => {
                 const speech = new SpeechSynthesisUtterance(speakable(text));
-                speech.lang = "en-US";
+                speech.lang = selectedVoice?.voice.lang || "en-US";
+                if (selectedVoice) speech.voice = selectedVoice.voice;
                 speech.rate = 0.9;
                 speech.onend = resolve;
                 speech.onerror = reject;
@@ -1007,6 +1064,7 @@ function startNewGame() {
     roundPaused = false;
     recapPanel.hidden = true;
     renderQuestion();
+    document.getElementById("home-from-game").focus();
 }
 
 nextButton.addEventListener("click", () => {
@@ -1024,6 +1082,27 @@ pauseButton.addEventListener("click", () => {
 });
 exitButton.addEventListener("click", quitRound);
 startRoundButton.addEventListener("click", startNewGame);
+document.getElementById("enter-app").addEventListener("click", () => {
+    showingWelcome = false;
+    if (!questions.length) resumeSavedRound(true);
+    updateActionButtons();
+    if (canReadAloud()) loadVoices();
+    if (localStorage.getItem(TUTORIAL_SEEN_STORAGE_KEY) !== "true") showTutorial();
+});
+backToWelcomeButton.addEventListener("click", () => {
+    showingWelcome = true;
+    stopReading();
+    updateActionButtons();
+    document.getElementById("enter-app").focus();
+});
+document.getElementById("home-from-game").addEventListener("click", () => {
+    const finished = roundComplete;
+    if (finished) leaveRound();
+    else pauseRound();
+    document.getElementById(finished ? "start-round" : "resume-from-home").focus();
+});
+document.getElementById("resume-from-home").addEventListener("click", resumeRound);
+document.getElementById("quit-from-home").addEventListener("click", quitRound);
 [studyMode, roundSize, topicFilters].forEach((control) => {
     control.addEventListener("change", updateRoundAvailability);
 });
@@ -1045,7 +1124,7 @@ levelButtons.addEventListener("click", (event) => {
 });
 playerSelect.addEventListener("change", () => {
     switchPlayer(playerSelect.value);
-    resumeSavedRound();
+    resumeSavedRound(true);
 });
 document.getElementById("edit-players").addEventListener("click", showPlayers);
 document.getElementById("close-players-modal").addEventListener("click", hidePlayers);
@@ -1056,7 +1135,24 @@ textSizeSelect.addEventListener("change", () => {
     applyTextSize(textSizeSelect.value);
     localStorage.setItem(TEXT_SIZE_STORAGE_KEY, textSizeSelect.value);
 });
-autoRead.addEventListener("change", savePreferences);
+autoRead.addEventListener("change", () => {
+    gameAutoRead.checked = autoRead.checked;
+    if (!autoRead.checked) stopReading();
+    savePreferences();
+});
+gameAutoRead.addEventListener("change", () => {
+    autoRead.checked = gameAutoRead.checked;
+    if (!autoRead.checked) stopReading();
+    savePreferences();
+});
+voiceSelect.addEventListener("change", () => {
+    preferredVoice = voiceSelect.value;
+    stopReading();
+    savePreferences();
+});
+voiceSelect.addEventListener("focus", () => {
+    if (!availableVoices.length && canReadAloud()) loadVoices();
+});
 readButton.addEventListener("click", () => {
     if (readButton.dataset.reading === "true") stopReading();
     else readCurrentCard();
@@ -1129,13 +1225,15 @@ document.addEventListener("keydown", (event) => {
 });
 
 document.addEventListener("deviceready", initializeBilling, { once: true });
+if (!usesPhoneVoice() && canReadAloud()) window.speechSynthesis.addEventListener("voiceschanged", loadVoices);
 applyTextSize(localStorage.getItem(TEXT_SIZE_STORAGE_KEY));
 document.getElementById("read-aloud-setting").hidden = !canReadAloud();
+document.getElementById("game-reading-setting").hidden = !canReadAloud();
+document.getElementById("voice-setting").hidden = !canReadAloud();
 readButton.hidden = !canReadAloud();
 renderPlayers();
 updateUpgradePanel();
 applyPreferences();
 updateStatsDisplay();
 updateActionButtons();
-if (!resumeSavedRound()) setRandomBackground();
-if (localStorage.getItem(TUTORIAL_SEEN_STORAGE_KEY) !== "true") showTutorial();
+setRandomBackground();

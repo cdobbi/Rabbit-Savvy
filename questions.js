@@ -246,7 +246,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
         {
             id: "question-25",
             topic: "Husbandry",
-            studyTrack: "cloverbud",
+            studyTrack: "junior",
             prompt: "When should you place a nest box for a pregnant doe?",
             options: ["The day breeding happens", "About 7 days before the due date", "After you see kits born"],
             correctIndex: 1,

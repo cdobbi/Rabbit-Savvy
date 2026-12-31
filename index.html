@@ -17,6 +17,18 @@
     <main>
         <h1><img class="title-icon" src="assets/rabbitking.avif" alt="" /> <span>Rabbit Savvy</span></h1>
         <p class="subtitle">Who knew learning could be this fun!</p>
+        <section id="welcome-panel" class="welcome-panel" aria-label="Welcome to Rabbit Savvy">
+            <div class="rabbit-kaleidoscope" aria-hidden="true">
+                <img src="assets/rabbit-photo-01.jpg" alt="" />
+                <img src="assets/rabbit-photo-02.jpg" alt="" />
+                <img src="assets/rabbit-photo-03.jpg" alt="" />
+                <img src="assets/rabbit-photo-04.jpg" alt="" />
+                <img src="assets/rabbit-photo-06.jpg" alt="" />
+                <img src="assets/rabbit-photo-07.jpg" alt="" />
+            </div>
+            <button id="enter-app" type="button">Let's play!</button>
+        </section>
+        <button id="back-to-welcome" class="secondary-button navigation-button" type="button" hidden>Back</button>
         <section id="start-panel" class="start-panel" aria-labelledby="start-title">
             <div class="player-row">
                 <label>Player <select id="player-select"></select></label>
@@ -29,6 +41,13 @@
                     </select>
                 </label>
                 <label id="read-aloud-setting" hidden><input id="auto-read" type="checkbox" /> Read questions to me</label>
+                <label id="voice-setting" hidden>Voice <select id="voice-select"><option value="">Device default</option></select></label>
+            </div>
+            <p id="voice-status" role="status"></p>
+            <div id="paused-controls" hidden>
+                <p>Your round is paused.</p>
+                <button id="resume-from-home" type="button">Resume round</button>
+                <button id="quit-from-home" class="secondary-button" type="button">Quit round</button>
             </div>
             <h2 id="start-title">Who's playing?</h2>
             <div id="level-buttons" class="level-buttons" role="group" aria-labelledby="start-title">
@@ -93,6 +112,10 @@
         </details>
         <div id="question-workspace" class="question-workspace" hidden>
             <div class="question-area">
+                <div class="game-navigation">
+                    <button id="home-from-game" class="secondary-button navigation-button" type="button">Home</button>
+                    <label id="game-reading-setting" hidden><input id="game-auto-read" type="checkbox" /> Read questions to me</label>
+                </div>
                 <p id="progress" aria-live="polite"></p>
                 <section aria-label="Question" class="question-card" id="question-card">
                     <button id="read-question" class="secondary-button read-button" type="button" hidden>Read aloud</button>

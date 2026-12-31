@@ -3,6 +3,8 @@ Rabbit Savvy is a comprehensive, independently authored rabbit-study companion f
 
 Rabbit Savvy is independent practice material, not an official licensing product. Verify current show standards and registration material against official resources.
 
+Choose a player and study level after the welcome screen. More settings offers round and topic choices. During a round, Home pauses play; the reading switch stops automatic reading, and available device voices can be selected on the setup screen.
+
 ## Development
 
 - `questions.js` contains the browser question data.

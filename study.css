@@ -210,6 +210,86 @@ h1 {
     font-size: 0.82rem;
 }
 
+.welcome-panel {
+    padding: 18px 0;
+    text-align: center;
+}
+
+.rabbit-kaleidoscope {
+    position: relative;
+    width: min(390px, 100%);
+    aspect-ratio: 1;
+    margin: 0 auto 16px;
+    overflow: hidden;
+    border-radius: 50%;
+}
+
+.rabbit-kaleidoscope img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    clip-path: polygon(50% 50%, 21% 0, 79% 0);
+    animation: rabbit-shimmer 5s ease-in-out infinite alternate;
+}
+
+.rabbit-kaleidoscope img:nth-child(2) { transform: rotate(60deg); }
+.rabbit-kaleidoscope img:nth-child(3) { transform: rotate(120deg); }
+.rabbit-kaleidoscope img:nth-child(4) { transform: rotate(180deg); }
+.rabbit-kaleidoscope img:nth-child(5) { transform: rotate(240deg); }
+.rabbit-kaleidoscope img:nth-child(6) { transform: rotate(300deg); }
+
+.rabbit-kaleidoscope img:nth-child(even) {
+    animation-delay: -2.5s;
+}
+
+@keyframes rabbit-shimmer {
+    from { opacity: 0.75; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rabbit-kaleidoscope img { animation: none; }
+}
+
+.navigation-button {
+    padding: 4px 10px;
+    font-size: 0.85rem;
+}
+
+.game-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+}
+
+.game-navigation label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.game-navigation label[hidden] {
+    display: none;
+}
+
+#voice-status:empty {
+    display: none;
+}
+
+#voice-status {
+    margin: 6px 0 0;
+    font-size: 0.8rem;
+}
+
+#paused-controls p {
+    margin: 8px 0;
+}
+
 .grownup-answer {
     width: 5rem;
     margin-left: 6px;
@@ -242,7 +322,7 @@ h1 {
     display: none;
 }
 
-.start-panel.paused> :not(.player-row) {
+.start-panel.paused> :not(.player-row):not(#voice-status):not(#paused-controls) {
     display: none;
 }
 
@@ -877,6 +957,10 @@ input[type="number"] {
     font-weight: 600;
     letter-spacing: 0.04em;
     text-align: center;
+}
+
+.app-trademark[hidden] {
+    display: none;
 }
 
 .app-trademark a {
