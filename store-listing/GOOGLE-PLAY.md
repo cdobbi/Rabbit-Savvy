@@ -14,8 +14,9 @@ Features:
 - Choose Cloverbud, Junior, Intermediate, Senior, or Registrar study paths.
 - Use Learn, Exam, and Missed Questions modes.
 - Track local study history and confidence for answers.
-- Practice offline with no account required.
-- Study the full question bank without payment. No ads.
+- Practice anywhere, even offline.
+- Start with 50 free questions for every age, from Cloverbuds up.
+- Unlock all 414 questions with one payment for lifetime access.
 
 This app provides independent practice material and is not affiliated with or endorsed by the American Rabbit Breeders Association. Verify current official standards and Registrar materials with ARBA resources.
 
@@ -29,7 +30,7 @@ Host `privacy-policy.html` at a public HTTPS address before submitting to Google
 - Create the app under the Education category.
 - Set the target audience and complete the content rating questionnaire accurately.
 - Declare no data collected in the Data Safety form, provided the app remains offline-only.
-- If purchases are re-enabled, create the managed product with ID `full_question_bank` and test purchases before release.
+- Create the one-time product with ID `full_question_bank` at $39.99 and test purchase and restore before release.
 - Review and upload the prepared icon, screenshots, and feature graphic in `store-listing/assets/`.
 - Upload the signed Android App Bundle (`.aab`) to Internal testing before Production.
 - Store the signing key and its passwords securely. Do not commit them to this repository.

@@ -159,6 +159,17 @@
                 <button id="close-confidence-modal" type="button">Got it</button>
             </div>
         </div>
+        <div id="grownup-modal" class="tutorial-modal" hidden aria-hidden="true">
+            <form id="grownup-form" class="tutorial-content" role="dialog" aria-modal="true" aria-labelledby="grownup-title" novalidate>
+                <h2 id="grownup-title">Ask a grown-up</h2>
+                <p>A grown-up needs to answer this before Google Play opens.</p>
+                <label id="grownup-question" for="grownup-answer"></label>
+                <input id="grownup-answer" class="grownup-answer" type="text" inputmode="numeric" autocomplete="off" maxlength="4" />
+                <p id="grownup-message" class="grownup-message" role="status" aria-live="polite"></p>
+                <button type="submit">Continue</button>
+                <button id="grownup-cancel" class="secondary-button" type="button">Not now</button>
+            </form>
+        </div>
         <div id="study-levels-modal" class="tutorial-modal" hidden aria-hidden="true">
             <div class="tutorial-content" role="dialog" aria-modal="true" aria-labelledby="study-levels-title">
                 <h2 id="study-levels-title">Choose study levels</h2>
@@ -192,17 +203,17 @@
             </div>
         </div>
         <details class="collapsible-panel" id="upgrade-details-panel" hidden>
-            <summary>Full Question Bank</summary>
+            <summary id="upgrade-summary">Full Question Bank</summary>
             <section class="upgrade-panel" id="upgrade-panel" aria-labelledby="upgrade-title">
                 <div>
-                    <p class="upgrade-kicker">Free to start</p>
+                    <p id="upgrade-kicker" class="upgrade-kicker">Free to start</p>
                     <h2 id="upgrade-title">50 of 414 questions are ready to study</h2>
                     <p id="upgrade-details">Unlock Rabbit Savvy's comprehensive, independently authored study companion for exhibitors,
                         breeders, and serious rabbit people. Explore structured rabbit knowledge across care, health, genetics, ARBA
-                        procedures, and breeds and judging - all available offline. One purchase, no subscription.</p>
+                        procedures, and breeds and judging - all available offline. One payment for lifetime access.</p>
                 </div>
                 <div class="upgrade-actions">
-                    <button id="upgrade-button" type="button">Unlock Full Bank - $14.99</button>
+                    <button id="upgrade-button" type="button">Unlock Full Bank - $39.99</button>
                     <button id="restore-purchase" class="secondary-button" type="button">Restore purchase</button>
                 </div>
                 <p id="purchase-status" class="purchase-status" role="status" aria-live="polite"></p>

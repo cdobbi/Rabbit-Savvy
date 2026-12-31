@@ -1,4 +1,4 @@
-const { QUESTIONS_PER_GAME, allQuestions, scenarioQuestions } = globalThis.RABBIT_SAVVY_QUESTION_DATA;
+const { QUESTIONS_PER_GAME, allQuestions, scenarioQuestions, selectFreeQuestions } = globalThis.RABBIT_SAVVY_QUESTION_DATA;
 
 const TOPICS = ["Husbandry", "Health & Biosecurity", "Genetics", "ARBA Procedures", "Breeds & Judging"];
 const DEFAULT_STATS = { bestScore: 0, gamesPlayed: 0, history: [], misses: [], recentQuestionIds: [], topicResults: {} };
@@ -10,7 +10,9 @@ const FULL_ACCESS_PRODUCT_ID = "full_question_bank";
 const TUTORIAL_SEEN_STORAGE_KEY = "rabbitHusbandryTutorialSeen";
 const SAVED_ROUND_STORAGE_KEY = "rabbitHusbandrySavedRound";
 const RECENT_QUESTION_LIMIT = 120;
-const TEMPORARY_FREE_ACCESS = true;
+const FALLBACK_PRICE = "$39.99";
+// The Android build sets this in app-config.js. The website stays free until the Google Play launch.
+const PURCHASES_ENABLED = globalThis.RABBIT_SAVVY_STORE_BUILD === true;
 
 const sourceQuestions = [...allQuestions, ...scenarioQuestions];
 const latestQuestionByPrompt = new Map();
@@ -56,10 +58,7 @@ function validateQuestionBank() {
 
 validateQuestionBank();
 
-const nonRegistrarQuestions = questionBank.filter((question) => question.studyTrack !== "registrar");
-const freeQuestionIds = new Set([
-    ...TOPICS.flatMap((topic) => nonRegistrarQuestions.filter((question) => question.topic === topic).slice(0, 10)),
-].map((question) => question.id));
+const freeQuestionIds = new Set(selectFreeQuestions(questionBank).map((question) => question.id));
 
 const questionText = document.getElementById("question");
 const questionCard = document.getElementById("question-card");
@@ -106,6 +105,11 @@ const upgradeDetails = document.getElementById("upgrade-details");
 const upgradeButton = document.getElementById("upgrade-button");
 const restorePurchaseButton = document.getElementById("restore-purchase");
 const purchaseStatus = document.getElementById("purchase-status");
+const grownupModal = document.getElementById("grownup-modal");
+const grownupForm = document.getElementById("grownup-form");
+const grownupQuestion = document.getElementById("grownup-question");
+const grownupAnswer = document.getElementById("grownup-answer");
+const grownupMessage = document.getElementById("grownup-message");
 const questionBankCount = document.getElementById("question-bank-count");
 
 function loadStats() {
@@ -128,7 +132,7 @@ let roundPaused = false;
 let roundMode = "learn";
 let celebrationTimeoutId;
 const betaFullAccess = false;
-let hasFullAccess = TEMPORARY_FREE_ACCESS || localStorage.getItem(FULL_ACCESS_STORAGE_KEY) === "true";
+let hasFullAccess = !PURCHASES_ENABLED || localStorage.getItem(FULL_ACCESS_STORAGE_KEY) === "true";
 
 function saveStats() { localStorage.setItem(STORAGE_KEY, JSON.stringify(stats)); }
 function selectedTopics() { return [...topicFilters.querySelectorAll("input:checked")].map((input) => input.value); }
@@ -231,16 +235,22 @@ function availableQuestions() {
 
 function updateUpgradePanel() {
     if (!upgradePanel || !upgradeDetails || !upgradeButton || !restorePurchaseButton) return;
-    document.getElementById("upgrade-details-panel").hidden = TEMPORARY_FREE_ACCESS;
+    document.getElementById("upgrade-details-panel").hidden = !PURCHASES_ENABLED;
     const lockedQuestionCount = questionBank.length - freeQuestionIds.size;
     const registrarOption = studyTrack.querySelector('option[value="registrar"]');
     registrarOption.disabled = !hasFullAccess;
+    document.getElementById("upgrade-summary").textContent = hasFullAccess ? "Full Question Bank" : `Unlock all ${questionBank.length} questions`;
+    document.getElementById("upgrade-kicker").textContent = hasFullAccess ? "Unlocked" : "Free to start";
+    document.getElementById("upgrade-title").textContent = hasFullAccess
+        ? `All ${questionBank.length} questions are ready to study`
+        : `${freeQuestionIds.size} of ${questionBank.length} questions are ready to study`;
+    upgradeButton.textContent = `Unlock Full Bank - ${fullAccessPrice()}`;
     upgradePanel.classList.toggle("unlocked", hasFullAccess);
     upgradeDetails.textContent = hasFullAccess
         ? betaFullAccess
             ? `Beta access is on: all ${questionBank.length} questions are ready to test.`
             : `Full Question Bank unlocked: all ${questionBank.length} questions are ready to study.`
-        : `Unlock Rabbit Savvy's comprehensive, independently authored study companion for exhibitors, breeders, and serious rabbit people. Explore structured rabbit knowledge across care, health, genetics, show procedures, and breeds and judging - all available offline. Includes ${lockedQuestionCount} more questions for one payment of $14.99, lifetime access, and no subscription.`;
+        : `Unlock Rabbit Savvy's comprehensive, independently authored study companion for exhibitors, breeders, and serious rabbit people. Explore structured rabbit knowledge across care, health, genetics, show procedures, and breeds and judging - all available offline. Includes ${lockedQuestionCount} more questions with one payment of ${fullAccessPrice()} for lifetime access.`;
     upgradeButton.hidden = hasFullAccess;
     restorePurchaseButton.hidden = hasFullAccess;
     updateTopicFilters();
@@ -258,8 +268,30 @@ function playStore() {
     return window.CdvPurchase?.store;
 }
 
+function fullAccessOffer() {
+    const purchase = window.CdvPurchase;
+    return purchase ? playStore()?.get(FULL_ACCESS_PRODUCT_ID, purchase.Platform.GOOGLE_PLAY)?.getOffer() : undefined;
+}
+
+function fullAccessPrice() {
+    return fullAccessOffer()?.pricingPhases?.[0]?.price || FALLBACK_PRICE;
+}
+
+function setPurchaseStatus(message) {
+    if (purchaseStatus) purchaseStatus.textContent = message;
+}
+
+function showPurchaseError(error) {
+    if (!error || hasFullAccess) return;
+    setPurchaseStatus(error.code === window.CdvPurchase.ErrorCode.PAYMENT_CANCELLED
+        ? "Purchase canceled. You can unlock the full bank any time."
+        : navigator.onLine === false
+            ? "Connect to the internet to unlock or restore the full bank."
+            : "Google Play could not finish that. Please try again.");
+}
+
 function initializeBilling() {
-    if (TEMPORARY_FREE_ACCESS || betaFullAccess) return;
+    if (!PURCHASES_ENABLED || betaFullAccess) return;
     const purchase = window.CdvPurchase;
     const store = playStore();
     if (!purchase || !store) return;
@@ -269,14 +301,13 @@ function initializeBilling() {
         type: purchase.ProductType.NON_CONSUMABLE,
         platform: purchase.Platform.GOOGLE_PLAY,
     });
+    store.when().productUpdated(updateUpgradePanel);
     store.when().approved((transaction) => transaction.verify());
     store.when().verified((receipt) => {
         grantFullAccess();
         receipt.finish();
     });
-    store.error((error) => {
-        if (purchaseStatus) purchaseStatus.textContent = error.message || "The purchase could not be completed. Please try again.";
-    });
+    store.error(showPurchaseError);
     store.initialize([purchase.Platform.GOOGLE_PLAY]);
 }
 
@@ -287,23 +318,69 @@ function beginPurchase() {
         if (purchaseStatus) purchaseStatus.textContent = "Purchases are available in the Google Play version of the app.";
         return;
     }
-    const product = store.get(FULL_ACCESS_PRODUCT_ID, purchase.Platform.GOOGLE_PLAY);
-    const offer = product?.getOffer();
+    const offer = fullAccessOffer();
     if (!offer) {
-        if (purchaseStatus) purchaseStatus.textContent = "The Full Question Bank is not available yet. Please try again shortly.";
+        setPurchaseStatus(navigator.onLine === false
+            ? "Connect to the internet to unlock the full bank. After that, every question works offline."
+            : "The Full Question Bank is not available yet. Please try again shortly.");
+        store.update();
         return;
     }
-    offer.order();
+    setPurchaseStatus("Opening Google Play...");
+    offer.order().then(showPurchaseError);
 }
 
-function restorePurchase() {
+let grownupTotal = 0;
+
+function newGrownupQuestion() {
+    const first = 6 + Math.floor(Math.random() * 4);
+    const second = 12 + Math.floor(Math.random() * 7);
+    grownupTotal = first * second;
+    grownupQuestion.textContent = `What is ${first} × ${second}?`;
+    grownupAnswer.value = "";
+}
+
+function showGrownupStep() {
+    newGrownupQuestion();
+    grownupMessage.textContent = "";
+    grownupModal.hidden = false;
+    grownupModal.setAttribute("aria-hidden", "false");
+    grownupAnswer.focus();
+}
+
+function hideGrownupStep() {
+    grownupModal.hidden = true;
+    grownupModal.setAttribute("aria-hidden", "true");
+    upgradeButton.focus();
+}
+
+function checkGrownupAnswer(event) {
+    event.preventDefault();
+    if (Number(grownupAnswer.value) !== grownupTotal) {
+        newGrownupQuestion();
+        grownupMessage.textContent = "Not quite. Here is a new one for your grown-up.";
+        grownupAnswer.focus();
+        return;
+    }
+    hideGrownupStep();
+    beginPurchase();
+}
+
+async function restorePurchase() {
     const store = playStore();
     if (!store) {
         if (purchaseStatus) purchaseStatus.textContent = "Restore purchases from the Google Play version of the app.";
         return;
     }
-    store.restorePurchases();
-    if (purchaseStatus) purchaseStatus.textContent = "Checking your previous Google Play purchases...";
+    if (navigator.onLine === false) {
+        setPurchaseStatus("Connect to the internet to restore your purchase.");
+        return;
+    }
+    setPurchaseStatus("Checking your previous Google Play purchases...");
+    const error = await store.restorePurchases();
+    if (hasFullAccess || error) return;
+    if (store.owned(FULL_ACCESS_PRODUCT_ID)) grantFullAccess();
+    else setPurchaseStatus("No earlier purchase was found. Check that you are signed in to the Google account that bought it.");
 }
 
 function topicKey(topic) {
@@ -728,7 +805,9 @@ closeStudyLevelsModalButton.addEventListener("click", () => {
 studyLevelsModal.addEventListener("click", (event) => {
     if (event.target === studyLevelsModal) hideStudyLevelsModal();
 });
-upgradeButton?.addEventListener("click", beginPurchase);
+upgradeButton?.addEventListener("click", showGrownupStep);
+grownupForm?.addEventListener("submit", checkGrownupAnswer);
+document.getElementById("grownup-cancel")?.addEventListener("click", hideGrownupStep);
 restorePurchaseButton?.addEventListener("click", restorePurchase);
 printReportButton.addEventListener("click", () => window.print());
 confidenceHelpButton.addEventListener("click", () => {
@@ -768,6 +847,10 @@ document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !tutorialModal.hidden) {
         hideTutorial();
         tutorialHelpButton.focus();
+        return;
+    }
+    if (!grownupModal.hidden) {
+        if (event.key === "Escape") hideGrownupStep();
         return;
     }
     if (waitingForNext || roundComplete || roundPaused || event.ctrlKey || event.metaKey || event.altKey) return;

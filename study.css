@@ -211,6 +211,22 @@ h1 {
     font-size: 0.82rem;
 }
 
+.grownup-answer {
+    width: 5rem;
+    margin-left: 6px;
+    padding: 5px 8px;
+    border: 1px solid #9bc3d8;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.grownup-message {
+    min-height: 1.1rem;
+    margin: 6px 0;
+    color: #205a48;
+    font-size: 0.82rem;
+}
+
 .study-setup {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -4910,5 +4910,19 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
         },
     ]
 
-    return { QUESTIONS_PER_GAME, allQuestions, scenarioQuestions };
+    // How many questions of each level and topic are free, taken from the top of the list. Totals 50.
+    const freeQuestionPlan = {
+        cloverbud: { "Husbandry": 17, "Health & Biosecurity": 3 },
+        junior: { "Husbandry": 8, "Health & Biosecurity": 3, "Genetics": 1, "ARBA Procedures": 2, "Breeds & Judging": 4 },
+        intermediate: { "Health & Biosecurity": 1, "Genetics": 2, "ARBA Procedures": 2, "Breeds & Judging": 3 },
+        senior: { "Health & Biosecurity": 1, "Genetics": 2, "Breeds & Judging": 1 },
+    };
+
+    function selectFreeQuestions(questions) {
+        return Object.entries(freeQuestionPlan).flatMap(([track, topics]) =>
+            Object.entries(topics).flatMap(([topic, count]) =>
+                questions.filter((question) => question.studyTrack === track && question.topic === topic).slice(0, count)));
+    }
+
+    return { QUESTIONS_PER_GAME, allQuestions, scenarioQuestions, freeQuestionPlan, selectFreeQuestions };
 })();

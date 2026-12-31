@@ -9,7 +9,7 @@ const sandbox = {};
 vm.createContext(sandbox);
 vm.runInContext(source, sandbox, { filename: "questions.js" });
 
-const { allQuestions, scenarioQuestions } = sandbox.RABBIT_SAVVY_QUESTION_DATA || {};
+const { allQuestions, scenarioQuestions, freeQuestionPlan, selectFreeQuestions } = sandbox.RABBIT_SAVVY_QUESTION_DATA || {};
 const sourceQuestions = [...allQuestions, ...scenarioQuestions];
 const problems = [];
 
@@ -35,14 +35,12 @@ if (markers.length !== sourceQuestions.length || !markers.every((number, index) 
     problems.push("Question markers must be sequential and match the question count.");
 }
 
-const freeQuestions = TOPICS.flatMap((topic) => sourceQuestions
-    .filter((question) => question.topic === topic && question.studyTrack !== "registrar")
-    .slice(0, 10));
-
-TOPICS.forEach((topic) => {
-    const count = freeQuestions.filter((question) => question.topic === topic).length;
-    if (count !== 10) problems.push(`Free tier has ${count} ${topic} questions; expected 10.`);
-});
+const freeQuestions = selectFreeQuestions(sourceQuestions);
+if (freeQuestions.length !== 50) problems.push(`Free tier has ${freeQuestions.length} questions; expected 50.`);
+Object.entries(freeQuestionPlan).forEach(([track, topics]) => Object.entries(topics).forEach(([topic, expected]) => {
+    const count = freeQuestions.filter((question) => question.studyTrack === track && question.topic === topic).length;
+    if (count !== expected) problems.push(`Free tier has ${count} ${track} ${topic} questions; expected ${expected}.`);
+}));
 
 if (problems.length) {
     console.error(`Question-bank validation failed:\n${problems.join("\n")}`);

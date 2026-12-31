@@ -23,11 +23,13 @@ for (const fileName of ["index.html", "app.js", "questions.js", "study.css", "wa
     cpSync(join(__dirname, fileName), join(webDirectory, fileName));
 }
 
-writeFileSync(join(webDirectory, "app-config.js"), `globalThis.RABBIT_QUIZ_BETA = ${isBetaBuild};\n`);
+writeFileSync(join(webDirectory, "app-config.js"), `globalThis.RABBIT_QUIZ_BETA = ${isBetaBuild};\nglobalThis.RABBIT_SAVVY_STORE_BUILD = true;\n`);
 const bundledIndex = join(webDirectory, "index.html");
 const indexContent = require("node:fs").readFileSync(bundledIndex, "utf8");
+const pageScripts = '<script src="wallpapers.js"></script>\n    <script src="questions.js"></script>\n    <script src="app.js" defer></script>';
+if (!indexContent.includes(pageScripts)) throw new Error("index.html script tags changed; update build-web.js so app-config.js is loaded.");
 writeFileSync(bundledIndex, indexContent.replace(
-    '<script src="wallpapers.js"></script>\n    <script src="app.js" defer></script>',
+    pageScripts,
     `<script src="app-config.js"></script>\n    <script src="wallpapers.js?v=${buildVersion}"></script>\n    <script src="questions.js?v=${buildVersion}"></script>\n    <script src="app.js?v=${buildVersion}" defer></script>`,
 ));
 
