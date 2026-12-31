@@ -1821,15 +1821,10 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-152",
             topic: "ARBA Procedures",
             studyTrack: "registrar",
-            prompt: "Who is authorized to issue registration numbers?",
-            options: [
-                "Any breeder",
-                "The ARBA office",
-                "The show secretary",
-                "The judge",
-            ],
+            prompt: "Who assigns a rabbit's registration number?",
+            options: ["Any breeder", "The registrar", "The show secretary", "The judge"],
             correctIndex: 1,
-            fact: "A registrar examines the rabbit and completes the application. The ARBA office then issues the registration number.",
+            fact: "The registrar assigns the number on the day of registration. The ARBA office then processes the application and issues the certificate.",
         },
         // Question 153
         {
@@ -2184,6 +2179,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-181",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Netherland Dwarf?",
             options: [
                 "4-class",
@@ -2199,6 +2195,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-182",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Holland Lop?",
             options: [
                 "4-class",
@@ -2215,6 +2212,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-183",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Mini Rex?",
             options: [
                 "4-class",
@@ -2230,6 +2228,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-184",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Mini Satin?",
             options: [
                 "4-class",
@@ -2245,6 +2244,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-185",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Polish?",
             options: [
                 "4-class",
@@ -2260,6 +2260,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-186",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Britannia Petite?",
             options: [
                 "4-class",
@@ -2275,6 +2276,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-187",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Dwarf Hotot?",
             options: [
                 "4-class",
@@ -2290,6 +2292,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-188",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Lionhead?",
             options: [
                 "4-class",
@@ -2305,6 +2308,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-189",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the American Fuzzy Lop?",
             options: [
                 "4-class",
@@ -2320,6 +2324,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-190",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Jersey Wooly?",
             options: [
                 "4-class",
@@ -2335,6 +2340,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-191",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Standard Chinchilla?",
             options: [
                 "4-class",
@@ -2350,6 +2356,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-192",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Silver?",
             options: [
                 "4-class",
@@ -2365,6 +2372,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-193",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Silver Marten?",
             options: [
                 "4-class",
@@ -2380,6 +2388,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-194",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Tan?",
             options: [
                 "4-class",
@@ -2395,6 +2404,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-195",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Himalayan?",
             options: [
                 "4-class",
@@ -2446,6 +2456,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-199",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Czech Frosty?",
             options: [
                 "4-class",
@@ -2471,6 +2482,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-201",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Blue Holicer?",
             options: [
                 "4-class",
@@ -2486,6 +2498,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-202",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Dutch?",
             options: [
                 "4-class",
@@ -2501,6 +2514,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-203",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Havana?",
             options: [
                 "4-class",
@@ -2516,6 +2530,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-204",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Harlequin?",
             options: [
                 "4-class",
@@ -2531,6 +2546,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-205",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the English Angora?",
             options: [
                 "4-class",
@@ -2546,6 +2562,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-206",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Satin Angora?",
             options: [
                 "4-class",
@@ -2563,6 +2580,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-207",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the French Angora?",
             options: [
                 "4-class",
@@ -2578,6 +2596,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-208",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the American Sable?",
             options: [
                 "4-class",
@@ -2805,6 +2824,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-230",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the New Zealand?",
             options: [
                 "4-class",
@@ -2820,6 +2840,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-231",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Californian?",
             options: [
                 "4-class",
@@ -2835,6 +2856,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-232",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Flemish Giant?",
             options: [
                 "4-class",
@@ -2850,6 +2872,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-233",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the American?",
             options: [
                 "4-class",
@@ -2946,6 +2969,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-241",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Giant Angora?",
             options: [
                 "4-class",
@@ -2961,6 +2985,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-242",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Giant Chinchilla?",
             options: [
                 "4-class",
@@ -2976,6 +3001,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-243",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Checkered Giant?",
             options: [
                 "4-class",
@@ -2991,6 +3017,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-244",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the English Lop?",
             options: [
                 "4-class",
@@ -3006,6 +3033,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-245",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the French Lop?",
             options: [
                 "4-class",
@@ -3021,6 +3049,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-246",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the American Chinchilla?",
             options: [
                 "4-class",
@@ -3036,6 +3065,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-247",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Champagne d'Argent?",
             options: [
                 "4-class",
@@ -3051,6 +3081,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-248",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Crème d'Argent?",
             options: [
                 "4-class",
@@ -3066,6 +3097,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-249",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Palomino?",
             options: [
                 "4-class",
@@ -3081,6 +3113,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-250",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Satin?",
             options: [
                 "4-class",
@@ -3112,6 +3145,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-252",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Argente Brun?",
             options: [
                 "4-class",
@@ -3127,6 +3161,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-253",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Cinnamon?",
             options: [
                 "4-class",
@@ -3142,6 +3177,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-254",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the English Spot?",
             options: [
                 "4-class",
@@ -3157,6 +3193,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-255",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Belgian Hare?",
             options: [
                 "4-class",
@@ -3172,6 +3209,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-256",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Blanc de Hotot?",
             options: [
                 "4-class",
@@ -3187,6 +3225,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-257",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Beveren?",
             options: [
                 "4-class",
@@ -3202,6 +3241,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-258",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Rhinelander?",
             options: [
                 "4-class",
@@ -3323,6 +3363,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-267",
             topic: "Breeds & Judging",
             studyTrack: "junior",
+            series: "show-class",
             prompt: "Which show class type is the Silver Fox?",
             options: [
                 "4-class",
@@ -4907,6 +4948,402 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             options: ["Results may need replication and traits can have multiple influences", "Genes never affect visible traits, so genetics studies have no value", "Only coat color matters", "Pedigrees replace research"],
             correctIndex: 0,
             fact: "The coat-dilution study notes its small sample size and the need for replication; responsible breeding decisions use multiple reliable sources.",
+        },
+        // Question 415
+        {
+            id: "registrar-owner-membership",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA guide: How to Register a Rabbit or Cavy",
+            prompt: "Who must be a current ARBA member when a rabbit is registered?",
+            options: ["The owner and any co-owners", "Only the rabbit's original breeder", "Only the person carrying the rabbit", "The judge who last placed the rabbit"],
+            correctIndex: 0,
+            fact: "The primary owner and every co-owner must show a current ARBA membership card or other proof of membership.",
+        },
+        // Question 416
+        {
+            id: "registrar-right-ear",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA guide: How to Register a Rabbit or Cavy",
+            prompt: "Where does the registrar place a rabbit's registration mark?",
+            options: ["In the right ear", "In the left ear", "On the inside of a hind leg", "Under the tail"],
+            correctIndex: 0,
+            fact: "The registration mark, an R inside a circle, is tattooed in the rabbit's right ear. The left ear holds the rabbit's own ID.",
+        },
+        // Question 417
+        {
+            id: "registrar-number-zeros",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA guide: How to Register a Rabbit or Cavy",
+            prompt: "The application number is J0123K. If the full number is tattooed, what goes in the ear?",
+            options: ["J123K", "J0123K", "0123", "JK"],
+            correctIndex: 0,
+            fact: "The full registration number keeps the first and last letters and drops any zeros in front of the numbers, so J0123K becomes J123K.",
+        },
+        // Question 418
+        {
+            id: "registrar-submit-deadline",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA guide: How to Register a Rabbit or Cavy",
+            prompt: "How soon must the registrar send the application to the ARBA office?",
+            options: ["Within 15 days", "Within 45 days", "Within 90 days", "By the end of the year"],
+            correctIndex: 0,
+            fact: "The registrar sends the application within 15 days of the date the rabbit was registered.",
+        },
+        // Question 419
+        {
+            id: "registrar-owner-signature",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA guide: How to Register a Rabbit or Cavy",
+            prompt: "When should the owner sign the registration application?",
+            options: ["After proofreading the finished application", "Before the registrar starts filling it out", "When the certificate arrives in the mail", "After the rabbit wins its first leg"],
+            correctIndex: 0,
+            fact: "The owner checks the whole finished application for mistakes or missing details, and only then signs it.",
+        },
+        // Question 420
+        {
+            id: "registrar-pedigree-breed",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA guide: How to Register a Rabbit or Cavy",
+            prompt: "What breed must the ancestors on a registration pedigree be?",
+            options: ["The same breed as the rabbit being registered", "Any breed with the same body type and fur", "Any breed, as long as each one was registered", "Any breed recognized by ARBA"],
+            correctIndex: 0,
+            fact: "Every rabbit listed on the pedigree must be the same breed as the rabbit being registered.",
+        },
+        // Question 421
+        {
+            id: "registrar-ancestors-registered",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA guide: How to Register a Rabbit or Cavy",
+            prompt: "Does every rabbit on the pedigree have to be registered?",
+            options: ["No, but each one needs complete information", "Yes, all three generations must be registered", "Only the sire and the dam must be registered", "Only the grandparents must be registered"],
+            correctIndex: 0,
+            fact: "Ancestors can be unregistered. Each one still needs its name, ear number, variety, and weight.",
+        },
+        // Question 422
+        {
+            id: "registrar-owner-name",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA guide: How to Register a Rabbit or Cavy",
+            prompt: "How must a rabbit's owner be listed on a registration?",
+            options: ["By each person's own name", "By the rabbitry name only", "By the family name only", "By a company name"],
+            correctIndex: 0,
+            fact: "Ownership is listed under individual names, not under a company, rabbitry, or family name.",
+        },
+        // Question 423
+        {
+            id: "registrar-adult-youth-owners",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA guide: How to Register a Rabbit or Cavy",
+            prompt: "An adult and a youth own a rabbit together. Which shows can it enter?",
+            options: ["Open shows only", "Youth shows only", "Both open and youth shows", "Neither kind of show"],
+            correctIndex: 0,
+            fact: "A rabbit owned by an adult and co-owned by a youth can only be shown in an open show.",
+        },
+        // Question 424
+        {
+            id: "registrar-weighing",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA guide: How to Register a Rabbit or Cavy",
+            prompt: "Why does the registrar weigh a rabbit before registering it?",
+            options: ["To confirm it meets the senior weight for its breed", "To decide how much the registration will cost", "To choose which show class it enters next", "To compare it with its sire and dam"],
+            correctIndex: 0,
+            fact: "A rabbit must meet all senior requirements for its breed, including weight, to be registered.",
+        },
+        // Question 425
+        {
+            id: "registrar-import-ancestor",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA guide: How to Register a Rabbit or Cavy",
+            prompt: "A pedigree lists one ancestor only as \"import.\" What does the registrar need?",
+            options: ["Its name, ear number, variety, and weight", "Its shipping papers and a health certificate", "A photo of the rabbit in its home country", "Nothing more, because imports are exempt"],
+            correctIndex: 0,
+            fact: "The word \"import\" alone is not enough. Imported ancestors need the same details as every other rabbit on the pedigree.",
+        },
+        // Question 426
+        {
+            id: "registrar-certificate-office",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA guide: How to Register a Rabbit or Cavy",
+            prompt: "Who issues the registration certificate after the application is processed?",
+            options: ["The ARBA office", "The show secretary", "The rabbit's breeder", "The state 4-H office"],
+            correctIndex: 0,
+            fact: "The registrar assigns the number and sends in the application. The ARBA office processes it and issues the certificate.",
+        },
+        // Question 427
+        {
+            id: "grand-champion-judges",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA guide: Grand Champions",
+            prompt: "Grand Champion legs must come from at least how many different judges?",
+            options: ["Two", "One", "Four", "Five"],
+            correctIndex: 0,
+            fact: "The three legs must be earned under at least two different judges.",
+        },
+        // Question 428
+        {
+            id: "grand-champion-shows",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA guide: Grand Champions",
+            prompt: "A Grand Champion's three legs must come from how many different shows?",
+            options: ["Three", "One", "Two", "Five"],
+            correctIndex: 0,
+            fact: "Each of the three legs must come from a different show. ARBA checks the sanction numbers.",
+        },
+        // Question 429
+        {
+            id: "grand-champion-older-leg",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA guide: Grand Champions",
+            prompt: "Which leg must be included in a Grand Champion request?",
+            options: ["One won as an intermediate or senior", "One won as a junior under three months", "One won at a national convention", "One won at a youth show"],
+            correctIndex: 0,
+            fact: "At least one leg must be an intermediate (6/8) or senior win.",
+        },
+        // Question 430
+        {
+            id: "grand-champion-past-owner",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA guide: Grand Champions",
+            prompt: "Can legs won under a past owner count toward Grand Champion?",
+            options: ["Yes, once the rabbit is registered or transferred to you", "No, only legs you won yourself can ever be counted", "Only if the past owner was the rabbit's breeder", "Only if all three legs came from one owner"],
+            correctIndex: 0,
+            fact: "Legs won by a past owner count once the rabbit is registered or transferred to the new owner.",
+        },
+        // Question 431
+        {
+            id: "grand-champion-not-transferable",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA guide: Grand Champions",
+            prompt: "You buy a Grand Champion. Can the certificate be reissued in your name?",
+            options: ["No, the win stays with the owner who earned it", "Yes, for the cost of a new registration", "Yes, after it wins one more leg for you", "Yes, if the breeder signs a letter"],
+            correctIndex: 0,
+            fact: "A Grand Champion win cannot be transferred, and a rabbit can only receive one.",
+        },
+        // Question 432
+        {
+            id: "grand-champion-original-leg",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA guide: Grand Champions",
+            prompt: "A printed leg has no barcode. What should you send ARBA?",
+            options: ["The original leg", "A clear photocopy", "A photo by email", "The show catalog"],
+            correctIndex: 0,
+            fact: "Printed legs without a barcode must be the originals. Copies of emailed legs with a barcode are accepted.",
+        },
+        // Question 433
+        {
+            id: "show-leg-minimums",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA Official Show Rules, effective 12/10/2025",
+            prompt: "What is the fewest animals and exhibitors needed to earn a leg?",
+            options: ["5 animals shown by 3 exhibitors", "3 animals shown by 1 exhibitor", "10 animals shown by 5 exhibitors", "8 animals shown by 2 exhibitors"],
+            correctIndex: 0,
+            fact: "A Grand Champion leg needs at least five animals shown by at least three exhibitors.",
+        },
+        // Question 434
+        {
+            id: "show-tattoo-characters",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA Official Show Rules, effective 12/10/2025",
+            prompt: "What may a rabbit's ear tattoo contain?",
+            options: ["Numbers 0–9 and letters A–Z", "Numbers only, with no letters", "Any symbol the owner likes", "The rabbitry's logo"],
+            correctIndex: 0,
+            fact: "ARBA show rules allow only the numbers 0–9 and the letters A–Z.",
+        },
+        // Question 435
+        {
+            id: "show-ear-number-mismatch",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA Official Show Rules, effective 12/10/2025",
+            prompt: "A rabbit's ear number does not match its entry form. What happens?",
+            options: ["It is removed and the class count goes down by one", "It is placed last and the class count stays the same", "It is judged as usual and corrected after the show", "It is moved into the next higher class"],
+            correctIndex: 0,
+            fact: "The rabbit is removed from the class, and the number in the class is reduced.",
+        },
+        // Question 436
+        {
+            id: "show-leg-band",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA Official Show Rules, effective 12/10/2025",
+            prompt: "A rabbit wears a leg band but has no ear tattoo. What does the judge do?",
+            options: ["Disqualifies it from the class", "Reads the leg band instead", "Places it below tattooed rabbits", "Asks the owner to write on the ear"],
+            correctIndex: 0,
+            fact: "A leg band does not replace a tattoo. A rabbit also needs a readable tattoo in its left ear.",
+        },
+        // Question 437
+        {
+            id: "show-injury-statement",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA Official Show Rules, effective 12/10/2025",
+            prompt: "A rabbit is injured at a show and would now be disqualified. What can a signed statement from the show allow?",
+            options: ["Registration within six months", "Showing for the rest of the year", "A free Grand Champion leg", "A refund of all its past entry fees"],
+            correctIndex: 0,
+            fact: "The statement lets the rabbit be registered within six months if it passes everything except that injury. It cannot be shown.",
+        },
+        // Question 438
+        {
+            id: "show-family-judge",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA Official Show Rules, effective 12/10/2025",
+            prompt: "Can you show a rabbit under a judge who is your aunt?",
+            options: ["No, she is immediate family", "Yes, if the class is large", "Yes, if she does not know", "Only in the fur class"],
+            correctIndex: 0,
+            fact: "ARBA counts aunts, uncles, cousins, grandparents, and anyone living with the judge as immediate family.",
+        },
+        // Question 439
+        {
+            id: "show-display-points",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA Official Show Rules, effective 12/10/2025",
+            prompt: "A rabbit takes second in a class of 10. How many display points does it earn?",
+            options: ["40", "60", "20", "10"],
+            correctIndex: 0,
+            fact: "Second place counts as 4. Multiply that by the 10 animals judged to get 40 points.",
+        },
+        // Question 440
+        {
+            id: "show-report-deadline",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA Official Show Rules, effective 12/10/2025",
+            prompt: "How soon after a show must exhibitors receive their show report?",
+            options: ["Within 30 days", "Within 90 days", "Within 6 months", "By the next show"],
+            correctIndex: 0,
+            fact: "The show secretary must send each exhibitor an official report within 30 days after the show closes.",
+        },
+        // Question 441
+        {
+            id: "show-pre-junior-awards",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA Official Show Rules, effective 12/10/2025",
+            prompt: "Can a pre-junior rabbit compete for Best of Breed?",
+            options: ["No, pre-junior classes are for exhibition", "Yes, if it wins its class", "Yes, if it is heavy enough", "Only at a youth show"],
+            correctIndex: 0,
+            fact: "Pre-junior classes are for exhibition. A pre-junior cannot be considered for Best of Variety, Group, or Breed.",
+        },
+        // Question 442
+        {
+            id: "show-distance",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA Official Show Rules, effective 12/10/2025",
+            prompt: "How far apart must most ARBA shows on the same date be?",
+            options: ["At least 100 miles", "At least 10 miles", "At least 25 miles", "At least 500 miles"],
+            correctIndex: 0,
+            fact: "Sanctioned shows on the same date must be at least 100 miles apart, with exceptions such as fairs and national breed shows.",
+        },
+        // Question 443
+        {
+            id: "license-membership",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA Judge and Registrar Licensing Policy, 2025",
+            prompt: "How long must you be an ARBA member before applying to be a registrar?",
+            options: ["Three years in a row", "Six months in a row", "Ten years in a row", "No membership is needed"],
+            correctIndex: 0,
+            fact: "Applicants must have been continuous ARBA members for at least three years.",
+        },
+        // Question 444
+        {
+            id: "license-passing-score",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA Judge and Registrar Licensing Policy, 2025",
+            prompt: "What score must a registrar applicant earn on the oral and written exams?",
+            options: ["At least 70% on both", "At least 50% on both", "At least 95% on both", "A perfect score on one"],
+            correctIndex: 0,
+            fact: "A registrar applicant needs at least 70 percent on both the oral and the written exam.",
+        },
+        // Question 445
+        {
+            id: "license-endorsements",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA Judge and Registrar Licensing Policy, 2025",
+            prompt: "A registrar applicant works under judges at three shows. How many of those judges must endorse them?",
+            options: ["At least two", "None of them", "At least five", "Only the first one"],
+            correctIndex: 0,
+            fact: "The applicant works at three shows and needs the endorsement of at least two of those judges, plus the show registrar they worked with.",
+        },
+        // Question 446
+        {
+            id: "license-judge-experience",
+            topic: "ARBA Procedures",
+            studyTrack: "registrar",
+            source: "ARBA Judge and Registrar Licensing Policy, 2025",
+            prompt: "What license must someone hold before applying to be an ARBA judge?",
+            options: ["A registrar's license for two years", "A driver's license for five years", "A breeder's license for one year", "A veterinary license"],
+            correctIndex: 0,
+            fact: "Judge applicants must have held a registrar's license for at least two years just before applying.",
+        },
+        // Question 447
+        {
+            id: "judging-partial-toenail",
+            topic: "Breeds & Judging",
+            studyTrack: "registrar",
+            source: "ARBA general disqualification rules (2017 copy)",
+            prompt: "Part of a toenail is missing, but its color can still be seen. How is it judged?",
+            options: ["It is acceptable", "It is disqualified", "It is moved to another class", "It must be trimmed again"],
+            correctIndex: 0,
+            fact: "A partly missing toenail is acceptable if its color can still be determined. A nail too short to show its color is a disqualification.",
+        },
+        // Question 448
+        {
+            id: "judging-white-toenail",
+            topic: "Breeds & Judging",
+            studyTrack: "registrar",
+            source: "ARBA general disqualification rules (2017 copy)",
+            prompt: "Which toenail disqualifies a solid black rabbit?",
+            options: ["A white toenail", "A dark toenail", "A freshly trimmed toenail", "A slightly curved toenail"],
+            correctIndex: 0,
+            fact: "White toenails disqualify rabbits in all colored breeds and varieties.",
+        },
+        // Question 449
+        {
+            id: "judging-meat-pen-weight",
+            topic: "Breeds & Judging",
+            studyTrack: "registrar",
+            source: "ARBA general disqualification rules (2017 copy)",
+            prompt: "One rabbit in a meat pen is overweight. What happens to the pen?",
+            options: ["The whole pen is disqualified", "Only that rabbit is removed", "The pen drops one placing", "The owner may swap the rabbit"],
+            correctIndex: 0,
+            fact: "All three rabbits must qualify. If one is overweight, underweight, or disqualified, the whole pen is disqualified.",
+        },
+        // Question 450
+        {
+            id: "judging-senior-buck",
+            topic: "Breeds & Judging",
+            studyTrack: "registrar",
+            source: "ARBA general disqualification rules (2017 copy)",
+            prompt: "What must a senior buck show at the time of judging?",
+            options: ["Two normally descended testicles", "At least one descended testicle", "A dewlap that matches his body", "A tattoo in each ear"],
+            correctIndex: 0,
+            fact: "Intermediate and senior bucks must show two normally descended testicles. Juniors must show both or neither.",
         },
     ]
 
