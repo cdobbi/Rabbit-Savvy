@@ -17,7 +17,7 @@ npm test -- --runInBand
 npm run web:build
 ```
 
-Every question needs its own `id`, `topic`, and `studyTrack`. Give new questions a new `id` and never change or reuse an existing one, because saved missed questions and unfinished rounds depend on it. The `// Question` comments are only a running count.
+Every question needs its own `id`, `topic`, and `studyTrack`. Give new questions a new `id` and never change or reuse an existing one, because saved missed questions and unfinished rounds depend on it. The `// Question` comments are only a running count. Give look-alike questions the same optional `series` value so a round holds only a few of them.
 
 `questions:validate` checks for missing or duplicate IDs, malformed or duplicate prompts, sequential question markers, valid topic/track metadata, and the 50 free questions set by `freeQuestionPlan` in `questions.js`.
 

@@ -3130,6 +3130,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             topic: "Breeds & Judging",
             studyTrack: "junior",
             // AUTHORITATIVE per owner (breeder): Rex is a 4-CLASS breed. Do NOT change to 6-class.
+            series: "show-class",
             prompt: "Which show class type is the Rex?",
             options: [
                 "4-class",

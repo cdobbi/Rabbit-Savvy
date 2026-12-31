@@ -9,6 +9,9 @@ const FULL_ACCESS_STORAGE_KEY = "rabbitHusbandryFullAccess";
 const FULL_ACCESS_PRODUCT_ID = "full_question_bank";
 const TUTORIAL_SEEN_STORAGE_KEY = "rabbitHusbandryTutorialSeen";
 const SAVED_ROUND_STORAGE_KEY = "rabbitHusbandrySavedRound";
+const PLAYERS_STORAGE_KEY = "rabbitSavvyPlayers";
+const PREFERENCES_STORAGE_KEY = "rabbitSavvyPreferences";
+const TEXT_SIZE_STORAGE_KEY = "rabbitSavvyTextSize";
 const RECENT_QUESTION_LIMIT = 120;
 const FALLBACK_PRICE = "$39.99";
 // The Android build sets this in app-config.js. The website stays free until the Google Play launch.
@@ -31,7 +34,7 @@ const STUDY_TRACKS = ["cloverbud", "junior", "intermediate", "senior", "registra
 const STUDY_PATH_ACCESS = {
     mixed: { topics: TOPICS, tracks: STUDY_TRACKS },
     cloverbud: { topics: ["Husbandry", "Health & Biosecurity"], tracks: ["cloverbud"] },
-    junior: { topics: ["Husbandry", "Health & Biosecurity", "Genetics"], tracks: ["cloverbud", "junior"] },
+    junior: { topics: TOPICS, tracks: ["cloverbud", "junior"] },
     intermediate: { topics: TOPICS, tracks: ["cloverbud", "junior", "intermediate"] },
     senior: { topics: TOPICS, tracks: ["cloverbud", "junior", "intermediate", "senior"] },
     registrar: { topics: TOPICS, tracks: STUDY_TRACKS },
@@ -111,13 +114,47 @@ const grownupQuestion = document.getElementById("grownup-question");
 const grownupAnswer = document.getElementById("grownup-answer");
 const grownupMessage = document.getElementById("grownup-message");
 const questionBankCount = document.getElementById("question-bank-count");
+const startPanel = document.getElementById("start-panel");
+const setupPanel = document.getElementById("setup-panel");
+const questionWorkspace = document.getElementById("question-workspace");
+const levelButtons = document.getElementById("level-buttons");
+const playerSelect = document.getElementById("player-select");
+const playersModal = document.getElementById("players-modal");
+const playersMessage = document.getElementById("players-message");
+const renamePlayerInput = document.getElementById("rename-player");
+const addPlayerInput = document.getElementById("add-player");
+const removePlayerButton = document.getElementById("remove-player");
+const textSizeSelect = document.getElementById("text-size");
+const autoRead = document.getElementById("auto-read");
+const readButton = document.getElementById("read-question");
+
+function readStoredJson(key, fallback) {
+    try {
+        return JSON.parse(localStorage.getItem(key)) ?? fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+// The first player has an empty id so scores saved before players existed still belong to them.
+function loadPlayers() {
+    const stored = readStoredJson(PLAYERS_STORAGE_KEY, {});
+    const list = Array.isArray(stored.list) ? stored.list.filter((player) => typeof player?.id === "string" && player.name) : [];
+    if (!list.length) list.push({ id: "", name: "Player 1" });
+    return { list, currentId: list.some((player) => player.id === stored.currentId) ? stored.currentId : list[0].id };
+}
+
+const players = loadPlayers();
+function savePlayers() { localStorage.setItem(PLAYERS_STORAGE_KEY, JSON.stringify(players)); }
+function currentPlayer() { return players.list.find((player) => player.id === players.currentId); }
+function playerKey(baseKey, playerId = players.currentId) { return playerId ? `${baseKey}:${playerId}` : baseKey; }
 
 function loadStats() {
     try {
-        const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-        return { ...DEFAULT_STATS, ...stored, history: Array.isArray(stored.history) ? stored.history : [], misses: Array.isArray(stored.misses) ? stored.misses : [], recentQuestionIds: Array.isArray(stored.recentQuestionIds) ? stored.recentQuestionIds : [], topicResults: stored.topicResults || {} };
+        const stored = JSON.parse(localStorage.getItem(playerKey(STORAGE_KEY)) || "{}");
+        return { ...structuredClone(DEFAULT_STATS), ...stored, history: Array.isArray(stored.history) ? stored.history : [], misses: Array.isArray(stored.misses) ? stored.misses : [], recentQuestionIds: Array.isArray(stored.recentQuestionIds) ? stored.recentQuestionIds : [], topicResults: stored.topicResults || {} };
     } catch {
-        return { ...DEFAULT_STATS };
+        return structuredClone(DEFAULT_STATS);
     }
 }
 
@@ -134,7 +171,7 @@ let celebrationTimeoutId;
 const betaFullAccess = false;
 let hasFullAccess = !PURCHASES_ENABLED || localStorage.getItem(FULL_ACCESS_STORAGE_KEY) === "true";
 
-function saveStats() { localStorage.setItem(STORAGE_KEY, JSON.stringify(stats)); }
+function saveStats() { localStorage.setItem(playerKey(STORAGE_KEY), JSON.stringify(stats)); }
 function selectedTopics() { return [...topicFilters.querySelectorAll("input:checked")].map((input) => input.value); }
 function currentMode() { return studyMode.value; }
 function currentStudyTrack() { return studyTrack.value; }
@@ -193,15 +230,19 @@ function eligibleQuestions() {
 
 function updateQuestionBankCount() {
     if (!questionBankCount) return;
+    if (currentMode() === "review") {
+        const missedCount = eligibleQuestions().length;
+        questionBankCount.textContent = missedCount
+            ? `${missedCount} missed questions ready to practice.`
+            : "No missed questions to practice here yet. Choose Learn or Exam in More settings.";
+        return;
+    }
     const pathAccess = currentPathAccess();
     const accessibleCount = availableQuestions().filter((question) =>
         pathAccess.topics.includes(question.topic)
         && selectedStudyTracks().includes(question.studyTrack)
     ).length;
-    const pathLabel = studyTrack.selectedOptions[0]?.textContent.trim() || "selected study path";
-    questionBankCount.textContent = currentStudyTrack() === "mixed"
-        ? `${accessibleCount} questions available in the selected study levels. ${questionBank.length} questions in Rabbit Savvy.`
-        : `${accessibleCount} questions available for ${pathLabel}. ${questionBank.length} questions in Rabbit Savvy.`;
+    questionBankCount.textContent = `${accessibleCount} questions ready to play.`;
 }
 
 function updateRoundAvailability() {
@@ -209,11 +250,10 @@ function updateRoundAvailability() {
     [...roundSize.options].forEach((option) => {
         option.disabled = option.value !== "all" && Number(option.value) > availableCount;
     });
-    if (currentMode() === "review" && availableCount > 0 && roundSize.selectedOptions[0].disabled) {
-        roundSize.value = "all";
+    if (roundSize.selectedOptions[0].disabled) {
+        roundSize.value = currentMode() === "review" || availableCount < 10 ? "all" : "10";
     }
-    startRoundButton.textContent = "Start Round";
-    startRoundButton.disabled = availableCount === 0 || roundSize.selectedOptions[0].disabled;
+    startRoundButton.disabled = availableCount === 0;
     updateQuestionBankCount();
 }
 
@@ -429,11 +469,30 @@ function shuffleQuestions(pool) {
     return shuffled;
 }
 
+// Look-alike questions share a series. Rounds hold about one per ten questions unless there is nothing else to ask.
+function limitSeries(orderedQuestions, count) {
+    const limit = Math.ceil(count / 10);
+    const used = {};
+    const picked = [];
+    const held = [];
+    orderedQuestions.forEach((question) => {
+        const seriesCount = used[question.series] || 0;
+        if (question.series && seriesCount >= limit) {
+            held.push(question);
+            return;
+        }
+        if (question.series) used[question.series] = seriesCount + 1;
+        picked.push(question);
+    });
+    return shuffleQuestions([...picked, ...held].slice(0, count));
+}
+
 function pickRandomQuestions(pool, count) {
     const recentIds = new Set(stats.recentQuestionIds);
     const freshQuestions = shuffleQuestions(pool.filter((question) => !recentIds.has(question.id)));
     const repeatedQuestions = shuffleQuestions(pool.filter((question) => recentIds.has(question.id)));
-    return [...freshQuestions, ...repeatedQuestions].slice(0, Math.min(count, pool.length));
+    const orderedQuestions = [...freshQuestions, ...repeatedQuestions];
+    return currentMode() === "review" ? orderedQuestions.slice(0, count) : limitSeries(orderedQuestions, Math.min(count, pool.length));
 }
 
 function rememberSelectedQuestions(selectedQuestions) {
@@ -487,11 +546,11 @@ function arrangeOptions(question, optionOrder) {
     };
 }
 
-function clearSavedRound() { localStorage.removeItem(SAVED_ROUND_STORAGE_KEY); }
+function clearSavedRound() { localStorage.removeItem(playerKey(SAVED_ROUND_STORAGE_KEY)); }
 
 function saveRound() {
     if (!answersLog.length || roundComplete) return;
-    localStorage.setItem(SAVED_ROUND_STORAGE_KEY, JSON.stringify({
+    localStorage.setItem(playerKey(SAVED_ROUND_STORAGE_KEY), JSON.stringify({
         mode: roundMode,
         questions: questions.map(({ id, optionOrder }) => ({ id, optionOrder })),
         answers: answersLog.map(({ selectedIndex, confidence }) => ({ selectedIndex, confidence })),
@@ -501,7 +560,7 @@ function saveRound() {
 
 function readSavedRound() {
     try {
-        const saved = JSON.parse(localStorage.getItem(SAVED_ROUND_STORAGE_KEY) || "null");
+        const saved = JSON.parse(localStorage.getItem(playerKey(SAVED_ROUND_STORAGE_KEY)) || "null");
         if (!saved) return null;
         const available = new Map(availableQuestions().map((question) => [question.id, question]));
         const savedQuestions = saved.questions.map(({ id, optionOrder }) => {
@@ -553,6 +612,7 @@ function resumeSavedRound() {
 function updateStatsDisplay() {
     statsElement.textContent = `Best: ${stats.bestScore} | Rounds: ${stats.gamesPlayed} | Questions to review: ${stats.misses.length}`;
     const recent = stats.history.slice(-5);
+    document.getElementById("history-player").textContent = `Study history for ${currentPlayer().name}`;
     historySummary.textContent = recent.length ? `Recent scores: ${recent.map((round) => `${round.score}/${round.total}`).join(" | ")}` : "Complete a round to begin building your study history.";
     renderTopicScores();
 }
@@ -615,6 +675,8 @@ function renderQuestion() {
     setAnswerLocked(false);
     updateActionButtons();
     stopCelebration();
+    stopReading();
+    if (autoRead.checked) readCurrentCard();
 }
 
 function selectedConfidence() {
@@ -643,6 +705,8 @@ function submitAnswer(selectedIndex) {
     else stopCelebration();
     showAnswerResult(question, answer);
     saveRound();
+    stopReading();
+    if (autoRead.checked && roundMode !== "exam") readCurrentCard();
 }
 
 function showAnswerResult(question, { selectedIndex, isCorrect }) {
@@ -655,17 +719,27 @@ function showAnswerResult(question, { selectedIndex, isCorrect }) {
     updateActionButtons();
 }
 
+function updateScreen() {
+    const playing = questions.length > 0 && !roundComplete;
+    startPanel.hidden = playing && !roundPaused;
+    startPanel.classList.toggle("paused", playing && roundPaused);
+    setupPanel.hidden = playing;
+    questionWorkspace.hidden = !questions.length;
+}
+
 function updateActionButtons() {
+    updateScreen();
     nextButton.hidden = roundPaused || (!waitingForNext && !roundComplete);
     pauseButton.hidden = !questions.length || roundComplete;
     exitButton.hidden = !questions.length || roundComplete;
-    nextButton.textContent = roundComplete ? "Start New Round" : currentIndex === questions.length - 1 ? "Finish Round" : "Next Question";
+    nextButton.textContent = roundComplete ? "Play Again" : currentIndex === questions.length - 1 ? "Finish Round" : "Next Question";
     pauseButton.textContent = roundPaused ? "Resume Round" : "Pause Round";
     exitButton.textContent = "Quit Round";
 }
 
 function pauseRound() {
     roundPaused = true;
+    stopReading();
     feedback.textContent = "Round paused. Resume when you are ready.";
     setAnswerLocked(true);
     updateActionButtons();
@@ -678,22 +752,188 @@ function resumeRound() {
     updateActionButtons();
 }
 
-function quitRound() {
-    clearSavedRound();
+function leaveRound() {
     stopCelebration();
+    stopReading();
     questions = [];
     answersLog = [];
     currentIndex = 0;
     currentScore = 0;
     waitingForNext = false;
+    roundComplete = false;
     roundPaused = false;
-    questionText.textContent = "Choose your settings and start a new round.";
+    recapPanel.hidden = true;
+    questionText.textContent = "";
     optionsList.replaceChildren();
     factBox.textContent = "";
     score.textContent = "";
-    feedback.textContent = "Round quit. Your study history was not changed.";
-    document.querySelector("details.collapsible-panel")?.setAttribute("open", "");
+    feedback.textContent = "";
     updateActionButtons();
+}
+
+function quitRound() {
+    clearSavedRound();
+    leaveRound();
+    feedback.textContent = "Round quit. Your study history was not changed.";
+}
+
+function openUpgradePanel() {
+    const panel = document.getElementById("upgrade-details-panel");
+    panel.open = true;
+    panel.scrollIntoView({ block: "center" });
+    setPurchaseStatus("The Registrar study guide comes with the Full Question Bank.");
+}
+
+function savePreferences() {
+    localStorage.setItem(playerKey(PREFERENCES_STORAGE_KEY), JSON.stringify({ track: currentStudyTrack(), readAloud: autoRead.checked }));
+}
+
+function setStudyTrack(track) {
+    studyTrack.value = track;
+    levelButtons.querySelectorAll("button").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.track === track)));
+    updateStudyTrackFilters();
+    updateTopicFilters(true);
+    updateRoundAvailability();
+}
+
+function applyPreferences() {
+    const preferences = readStoredJson(playerKey(PREFERENCES_STORAGE_KEY), {});
+    const track = STUDY_PATH_ACCESS[preferences.track] && (hasFullAccess || preferences.track !== "registrar") ? preferences.track : "mixed";
+    autoRead.checked = Boolean(preferences.readAloud) && canReadAloud();
+    setStudyTrack(track);
+}
+
+function renderPlayers() {
+    playerSelect.replaceChildren(...players.list.map((player) => new Option(player.name, player.id, false, player.id === players.currentId)));
+    renamePlayerInput.value = currentPlayer().name;
+    removePlayerButton.hidden = players.list.length < 2;
+}
+
+function switchPlayer(playerId) {
+    players.currentId = playerId;
+    savePlayers();
+    stats = loadStats();
+    leaveRound();
+    renderPlayers();
+    applyPreferences();
+    updateStatsDisplay();
+}
+
+function playerNameProblem(name, exceptId) {
+    if (!name) return "Type a name first.";
+    const taken = players.list.some((player) => player.id !== exceptId && player.name.toLowerCase() === name.toLowerCase());
+    return taken ? "Another player already has that name." : "";
+}
+
+function renamePlayer(event) {
+    event.preventDefault();
+    const name = renamePlayerInput.value.trim();
+    const problem = playerNameProblem(name, players.currentId);
+    if (!problem) {
+        currentPlayer().name = name;
+        savePlayers();
+        renderPlayers();
+        updateStatsDisplay();
+    }
+    playersMessage.textContent = problem || `Saved. Hello, ${name}!`;
+}
+
+function addPlayer(event) {
+    event.preventDefault();
+    const name = addPlayerInput.value.trim();
+    const problem = playerNameProblem(name);
+    if (!problem) {
+        const id = `p${Date.now()}`;
+        players.list.push({ id, name });
+        addPlayerInput.value = "";
+        switchPlayer(id);
+    }
+    playersMessage.textContent = problem || `Welcome, ${name}! You are playing now.`;
+}
+
+function removePlayer() {
+    const { id, name } = currentPlayer();
+    if (players.list.length < 2 || !window.confirm(`Remove ${name}? This erases ${name}'s scores and missed questions.`)) return;
+    [STORAGE_KEY, SAVED_ROUND_STORAGE_KEY, PREFERENCES_STORAGE_KEY].forEach((key) => localStorage.removeItem(playerKey(key, id)));
+    players.list = players.list.filter((player) => player.id !== id);
+    switchPlayer(players.list[0].id);
+    playersMessage.textContent = `${name} was removed.`;
+}
+
+function showPlayers() {
+    renderPlayers();
+    playersMessage.textContent = "";
+    playersModal.hidden = false;
+    playersModal.setAttribute("aria-hidden", "false");
+    renamePlayerInput.focus();
+}
+
+function hidePlayers() {
+    playersModal.hidden = true;
+    playersModal.setAttribute("aria-hidden", "true");
+    document.getElementById("edit-players").focus();
+}
+
+function applyTextSize(size) {
+    const allowed = [...textSizeSelect.options].some((option) => option.value === size) ? size : "100";
+    textSizeSelect.value = allowed;
+    document.documentElement.style.fontSize = `${allowed}%`;
+}
+
+// Android's web view has no built-in speech, so the app uses the phone's own voice through a plugin.
+function usesPhoneVoice() { return window.Capacitor?.isNativePlatform?.() === true; }
+function canReadAloud() { return usesPhoneVoice() || "speechSynthesis" in window; }
+
+let readingId = 0;
+
+function setReading(isReading) {
+    readButton.textContent = isReading ? "Stop reading" : "Read aloud";
+    readButton.dataset.reading = String(isReading);
+}
+
+function stopReading() {
+    readingId += 1;
+    setReading(false);
+    if (usesPhoneVoice()) window.Capacitor.nativePromise("TextToSpeech", "stop", {}).catch(() => {});
+    else window.speechSynthesis?.cancel();
+}
+
+function speakable(text) {
+    return text
+        .replace(/(\d)\s*[-–]\s*(?=\d)/g, "$1 to ")
+        .replace(/(\d)-class/g, "$1 class")
+        .replace(/\blbs?\b/g, "pounds");
+}
+
+async function readText(text) {
+    stopReading();
+    const id = readingId;
+    setReading(true);
+    try {
+        if (usesPhoneVoice()) {
+            await window.Capacitor.nativePromise("TextToSpeech", "speak", { text: speakable(text), lang: "en-US", rate: 0.9, pitch: 1, volume: 1 });
+        } else {
+            await new Promise((resolve, reject) => {
+                const speech = new SpeechSynthesisUtterance(speakable(text));
+                speech.lang = "en-US";
+                speech.rate = 0.9;
+                speech.onend = resolve;
+                speech.onerror = reject;
+                window.speechSynthesis.speak(speech);
+            });
+        }
+    } catch {
+        if (id === readingId) feedback.textContent = "Reading aloud needs an English voice. Check the text-to-speech settings on this device.";
+    }
+    if (id === readingId) setReading(false);
+}
+
+function readCurrentCard() {
+    const question = questions[currentIndex];
+    if (!question || !canReadAloud()) return;
+    const answers = question.options.map((option, index) => `Answer ${index + 1}: ${option}.`).join(" ");
+    const result = answersLog[currentIndex];
+    readText(result && factBox.textContent ? `${result.isCorrect ? "That's right! " : ""}${factBox.textContent}` : `${question.prompt} ${answers}`);
 }
 
 function renderSummary() {
@@ -741,7 +981,7 @@ function completeRound() {
 
 function startNewGame() {
     if (!hasFullAccess && currentStudyTrack() === "registrar") {
-        feedback.textContent = "The Registrar study guide is included with the Full Question Bank. Unlock it to continue.";
+        openUpgradePanel();
         return;
     }
     const pool = eligibleQuestions();
@@ -792,11 +1032,36 @@ studyTrackFilters.addEventListener("change", () => {
     updateRoundAvailability();
 });
 studyTrack.addEventListener("change", () => {
-    updateStudyTrackFilters();
-    updateTopicFilters(true);
-    updateRoundAvailability();
+    setStudyTrack(currentStudyTrack());
+    savePreferences();
     if (currentStudyTrack() === "mixed") showStudyLevelsModal();
 });
+levelButtons.addEventListener("click", (event) => {
+    const track = event.target.closest("button")?.dataset.track;
+    if (!track) return;
+    if (track === "registrar" && !hasFullAccess) return openUpgradePanel();
+    setStudyTrack(track);
+    savePreferences();
+});
+playerSelect.addEventListener("change", () => {
+    switchPlayer(playerSelect.value);
+    resumeSavedRound();
+});
+document.getElementById("edit-players").addEventListener("click", showPlayers);
+document.getElementById("close-players-modal").addEventListener("click", hidePlayers);
+document.getElementById("rename-player-form").addEventListener("submit", renamePlayer);
+document.getElementById("add-player-form").addEventListener("submit", addPlayer);
+removePlayerButton.addEventListener("click", removePlayer);
+textSizeSelect.addEventListener("change", () => {
+    applyTextSize(textSizeSelect.value);
+    localStorage.setItem(TEXT_SIZE_STORAGE_KEY, textSizeSelect.value);
+});
+autoRead.addEventListener("change", savePreferences);
+readButton.addEventListener("click", () => {
+    if (readButton.dataset.reading === "true") stopReading();
+    else readCurrentCard();
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden) stopReading(); });
 chooseStudyLevelsButton.addEventListener("click", showStudyLevelsModal);
 closeStudyLevelsModalButton.addEventListener("click", () => {
     hideStudyLevelsModal();
@@ -849,10 +1114,12 @@ document.addEventListener("keydown", (event) => {
         tutorialHelpButton.focus();
         return;
     }
-    if (!grownupModal.hidden) {
-        if (event.key === "Escape") hideGrownupStep();
-        return;
+    if (event.key === "Escape") {
+        if (!grownupModal.hidden) hideGrownupStep();
+        else if (!playersModal.hidden) hidePlayers();
+        else if (!confidenceModal.hidden) closeConfidenceModalButton.click();
     }
+    if (document.querySelector(".tutorial-modal:not([hidden])")) return;
     if (waitingForNext || roundComplete || roundPaused || event.ctrlKey || event.metaKey || event.altKey) return;
     const answerIndex = ["1", "2", "3", "4"].indexOf(event.key);
     if (answerIndex < 0 || answerIndex >= (questions[currentIndex]?.options.length ?? 0)) return;
@@ -862,9 +1129,13 @@ document.addEventListener("keydown", (event) => {
 });
 
 document.addEventListener("deviceready", initializeBilling, { once: true });
+applyTextSize(localStorage.getItem(TEXT_SIZE_STORAGE_KEY));
+document.getElementById("read-aloud-setting").hidden = !canReadAloud();
+readButton.hidden = !canReadAloud();
+renderPlayers();
 updateUpgradePanel();
-updateStudyTrackFilters();
-
+applyPreferences();
 updateStatsDisplay();
-if (!resumeSavedRound()) startNewGame();
+updateActionButtons();
+if (!resumeSavedRound()) setRandomBackground();
 if (localStorage.getItem(TUTORIAL_SEEN_STORAGE_KEY) !== "true") showTutorial();

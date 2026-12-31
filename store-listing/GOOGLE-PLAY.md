@@ -7,16 +7,18 @@ Rabbit Savvy
 Study rabbit-care questions offline with the Rabbit Savvy study companion.
 
 ## Full description
-Rabbit Savvy is a comprehensive, independently authored rabbit-study companion for exhibitors, breeders, and serious rabbit people. Study 414 questions across rabbit care topics offline.
+Rabbit Savvy is a comprehensive, independently authored rabbit-study companion for exhibitors, breeders, and serious rabbit people. Study 450 questions across rabbit care topics offline.
 
 Features:
 - Study rabbit husbandry, health and biosecurity, genetics, show procedures, and breeds and judging.
 - Choose Cloverbud, Junior, Intermediate, Senior, or Registrar study paths.
 - Use Learn, Exam, and Missed Questions modes.
+- Hear questions read aloud, and choose a larger text size.
+- Give each player their own scores on a shared device.
 - Track local study history and confidence for answers.
 - Practice anywhere, even offline.
 - Start with 50 free questions for every age, from Cloverbuds up.
-- Unlock all 414 questions with one payment for lifetime access.
+- Unlock all 450 questions with one payment for lifetime access.
 
 This app provides independent practice material and is not affiliated with or endorsed by the American Rabbit Breeders Association. Verify current official standards and Registrar materials with ARBA resources.
 

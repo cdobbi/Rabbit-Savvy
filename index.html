@@ -17,9 +17,33 @@
     <main>
         <h1><img class="title-icon" src="assets/rabbitking.avif" alt="" /> <span>Rabbit Savvy</span></h1>
         <p class="subtitle">Who knew learning could be this fun!</p>
-        <p id="question-bank-count" aria-live="polite"></p>
-        <details class="collapsible-panel game-setup-panel" open>
-            <summary>Game setup</summary>
+        <section id="start-panel" class="start-panel" aria-labelledby="start-title">
+            <div class="player-row">
+                <label>Player <select id="player-select"></select></label>
+                <button id="edit-players" class="secondary-button" type="button">Edit players</button>
+                <label>Text size
+                    <select id="text-size">
+                        <option value="100">Regular</option>
+                        <option value="115">Large</option>
+                        <option value="130">Largest</option>
+                    </select>
+                </label>
+                <label id="read-aloud-setting" hidden><input id="auto-read" type="checkbox" /> Read questions to me</label>
+            </div>
+            <h2 id="start-title">Who's playing?</h2>
+            <div id="level-buttons" class="level-buttons" role="group" aria-labelledby="start-title">
+                <button type="button" data-track="cloverbud" aria-pressed="false">Cloverbuds <span>Ages 5–7</span></button>
+                <button type="button" data-track="junior" aria-pressed="false">Juniors <span>Ages 8–10</span></button>
+                <button type="button" data-track="intermediate" aria-pressed="false">Intermediates <span>Ages 11–13</span></button>
+                <button type="button" data-track="senior" aria-pressed="false">Seniors <span>Ages 14 and up</span></button>
+                <button type="button" data-track="mixed" aria-pressed="false">Everyone <span>All levels</span></button>
+                <button type="button" data-track="registrar" aria-pressed="false">Registrar <span>Study guide</span></button>
+            </div>
+            <button id="start-round" class="play-button" type="button">Play</button>
+            <p id="question-bank-count" aria-live="polite"></p>
+        </section>
+        <details id="setup-panel" class="collapsible-panel game-setup-panel">
+            <summary>More settings</summary>
             <section class="study-setup" aria-label="Round settings">
                 <div class="control-group">
                     <label for="study-mode">Study mode</label>
@@ -65,13 +89,13 @@
                     <label data-topic="breeds-judging" data-tooltip="Rabbit breeds, body types, fur, and judging terms."><input
                             type="checkbox" value="Breeds & Judging" checked /> Breeds &amp; Judging</label>
                 </fieldset>
-                <button id="start-round" type="button">Start New Round</button>
             </section>
         </details>
-        <div class="question-workspace">
+        <div id="question-workspace" class="question-workspace" hidden>
             <div class="question-area">
                 <p id="progress" aria-live="polite"></p>
                 <section aria-label="Question" class="question-card" id="question-card">
+                    <button id="read-question" class="secondary-button read-button" type="button" hidden>Read aloud</button>
                     <p id="question" aria-live="polite"></p>
                     <div id="options" class="answer-options" role="group" aria-label="Answer choices"></div>
                     <div class="fact" id="fact" aria-live="polite"></div>
@@ -110,6 +134,7 @@
         <details class="collapsible-panel" id="history-panel">
             <summary>Study history</summary>
             <section id="study-history" aria-live="polite">
+                <p id="history-player" class="history-player"></p>
                 <p id="history-summary"></p>
                 <table id="topic-scores" class="topic-scores" hidden>
                     <caption>Scores by topic</caption>
@@ -149,14 +174,33 @@
         <div id="reminder-toast" class="toast" hidden role="status" aria-live="polite">
             We missed you! Come play again soon.
         </div>
-        <div id="confidence-modal" class="modal" hidden aria-hidden="true">
-            <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="confidence-title">
-                <h3 id="confidence-title">Why rate confidence?</h3>
+        <div id="confidence-modal" class="tutorial-modal" hidden aria-hidden="true">
+            <div class="tutorial-content" role="dialog" aria-modal="true" aria-labelledby="confidence-title">
+                <h2 id="confidence-title">Why rate confidence?</h2>
                 <p>This is not part of your score. Your rating is saved with each answer, helping you separate a lucky guess from
                     knowledge you can explain when you review a round.</p>
                 <p>A missed answer marked “Certain” is especially useful to revisit because it may reveal a rule or term that needs a second
                     look. Your confidence does not automatically change the next question.</p>
                 <button id="close-confidence-modal" type="button">Got it</button>
+            </div>
+        </div>
+        <div id="players-modal" class="tutorial-modal" hidden aria-hidden="true">
+            <div class="tutorial-content" role="dialog" aria-modal="true" aria-labelledby="players-title">
+                <h2 id="players-title">Players</h2>
+                <p>Each player keeps their own scores and missed questions. Names stay on this device.</p>
+                <form id="rename-player-form" class="player-form">
+                    <label for="rename-player">Change this player's name</label>
+                    <input id="rename-player" type="text" maxlength="20" autocomplete="off" />
+                    <button type="submit">Save</button>
+                </form>
+                <form id="add-player-form" class="player-form">
+                    <label for="add-player">Add a player</label>
+                    <input id="add-player" type="text" maxlength="20" autocomplete="off" placeholder="First name or nickname" />
+                    <button type="submit">Add</button>
+                </form>
+                <p id="players-message" class="grownup-message" role="status" aria-live="polite"></p>
+                <button id="close-players-modal" type="button">Done</button>
+                <button id="remove-player" class="secondary-button" type="button">Remove this player</button>
             </div>
         </div>
         <div id="grownup-modal" class="tutorial-modal" hidden aria-hidden="true">
@@ -191,8 +235,8 @@
                     registrar's table.</p>
                 <p>Pick an answer. Learn mode tells you why it is right.</p>
                 <ul>
-                    <li>Open Game setup to choose your path, topic, and round size.</li>
-                    <li>Try Exam mode when you want a challenge, with your results at the end.</li>
+                    <li>Choose who is playing, then press Play.</li>
+                    <li>Open More settings to pick topics, round size, and Exam mode.</li>
                     <li>Use Missed Questions for extra practice.</li>
                 </ul>
                 <p>The Full Question Bank gives you every Rabbit Savvy question to study offline.
@@ -207,7 +251,7 @@
             <section class="upgrade-panel" id="upgrade-panel" aria-labelledby="upgrade-title">
                 <div>
                     <p id="upgrade-kicker" class="upgrade-kicker">Free to start</p>
-                    <h2 id="upgrade-title">50 of 414 questions are ready to study</h2>
+                    <h2 id="upgrade-title">50 of 450 questions are ready to study</h2>
                     <p id="upgrade-details">Unlock Rabbit Savvy's comprehensive, independently authored study companion for exhibitors,
                         breeders, and serious rabbit people. Explore structured rabbit knowledge across care, health, genetics, ARBA
                         procedures, and breeds and judging - all available offline. One payment for lifetime access.</p>
