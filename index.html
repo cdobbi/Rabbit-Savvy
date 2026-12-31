@@ -30,26 +30,13 @@
         </section>
         <button id="back-to-welcome" class="secondary-button navigation-button" type="button" hidden>Back</button>
         <section id="start-panel" class="start-panel" aria-labelledby="start-title">
-            <div class="player-row">
-                <label>Player <select id="player-select"></select></label>
-                <button id="edit-players" class="secondary-button" type="button">Edit players</button>
-                <label>Text size
-                    <select id="text-size">
-                        <option value="100">Regular</option>
-                        <option value="115">Large</option>
-                        <option value="130">Largest</option>
-                    </select>
-                </label>
-                <label id="read-aloud-setting" hidden><input id="auto-read" type="checkbox" /> Read questions to me</label>
-                <label id="voice-setting" hidden>Voice <select id="voice-select"><option value="">Device default</option></select></label>
-            </div>
-            <p id="voice-status" role="status"></p>
             <div id="paused-controls" hidden>
                 <p>Your round is paused.</p>
                 <button id="resume-from-home" type="button">Resume round</button>
                 <button id="quit-from-home" class="secondary-button" type="button">Quit round</button>
             </div>
             <h2 id="start-title">Who's playing?</h2>
+            <p class="start-instruction">Choose a group, then press Play.</p>
             <div id="level-buttons" class="level-buttons" role="group" aria-labelledby="start-title">
                 <button type="button" data-track="cloverbud" aria-pressed="false">Cloverbuds <span>Ages 5–7</span></button>
                 <button type="button" data-track="junior" aria-pressed="false">Juniors <span>Ages 8–10</span></button>
@@ -59,11 +46,25 @@
                 <button type="button" data-track="registrar" aria-pressed="false">Registrar <span>Study guide</span></button>
             </div>
             <button id="start-round" class="play-button" type="button">Play</button>
+            <label id="read-aloud-setting" hidden><input id="auto-read" type="checkbox" /> Read questions to me</label>
             <p id="question-bank-count" aria-live="polite"></p>
         </section>
         <details id="setup-panel" class="collapsible-panel game-setup-panel">
             <summary>More settings</summary>
             <section class="study-setup" aria-label="Round settings">
+                <div class="player-row">
+                    <label>Player <select id="player-select"></select></label>
+                    <button id="edit-players" class="secondary-button" type="button">Edit players</button>
+                    <label>Text size
+                        <select id="text-size">
+                            <option value="100">Regular</option>
+                            <option value="115">Large</option>
+                            <option value="130">Largest</option>
+                        </select>
+                    </label>
+                    <label id="voice-setting" hidden>Voice <select id="voice-select"><option value="">Device default</option></select></label>
+                    <p id="voice-status" role="status"></p>
+                </div>
                 <div class="control-group">
                     <label for="study-mode">Study mode</label>
                     <select id="study-mode">

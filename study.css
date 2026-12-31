@@ -327,7 +327,7 @@ h1 {
     display: none;
 }
 
-.start-panel.paused> :not(.player-row):not(#voice-status):not(#paused-controls) {
+.start-panel.paused> :not(#read-aloud-setting):not(#paused-controls) {
     display: none;
 }
 
@@ -337,7 +337,13 @@ h1 {
     font-size: 1.25rem;
 }
 
+.start-instruction {
+    margin: 0 0 8px;
+    font-size: 0.85rem;
+}
+
 .player-row {
+    grid-column: 1 / -1;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -408,6 +414,18 @@ h1 {
     padding: 11px 44px;
     font-size: 1.2rem;
     font-weight: 700;
+}
+
+#read-aloud-setting {
+    display: block;
+    margin-top: 8px;
+    color: #254b63;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+#read-aloud-setting[hidden] {
+    display: none;
 }
 
 .start-panel #question-bank-count {
