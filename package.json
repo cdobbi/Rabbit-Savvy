@@ -15,15 +15,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/cdobbi/Rabbit-Savvy.git"
+    "url": "git+https://github.com/cdobbi/RabbitSavvy.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/cdobbi/Rabbit-Savvy/issues"
+    "url": "https://github.com/cdobbi/RabbitSavvy/issues"
   },
-  "homepage": "https://github.com/cdobbi/Rabbit-Savvy#readme",
+  "homepage": "https://github.com/cdobbi/RabbitSavvy#readme",
   "description": "Rabbit Savvy rabbit-study companion",
   "devDependencies": {
     "@capacitor/assets": "^3.0.5",
