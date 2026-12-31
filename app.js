@@ -373,8 +373,8 @@ function beginPurchase() {
 let grownupTotal = 0;
 
 function newGrownupQuestion() {
-    const first = 6 + Math.floor(Math.random() * 4);
-    const second = 12 + Math.floor(Math.random() * 7);
+    const first = 3 + Math.floor(Math.random() * 7);
+    const second = 3 + Math.floor(Math.random() * 7);
     grownupTotal = first * second;
     grownupQuestion.textContent = `What is ${first} × ${second}?`;
     grownupAnswer.value = "";

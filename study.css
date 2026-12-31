@@ -288,7 +288,7 @@ h1 {
 
 .level-buttons {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(7.5rem, 100%), 1fr));
     gap: 8px;
 }
 
@@ -300,7 +300,6 @@ h1 {
     color: #16394f;
     font-size: 0.92rem;
     font-weight: 700;
-    overflow-wrap: anywhere;
 }
 
 .level-buttons button span {
@@ -984,12 +983,12 @@ input[type="number"] {
         grid-template-columns: 1fr;
     }
 
-    .level-buttons {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .upgrade-panel {
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    .upgrade-panel {
-        grid-template-columns: 1fr;
+    .upgrade-actions button {
+        white-space: normal;
     }
 
     .upgrade-actions {
