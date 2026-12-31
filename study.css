@@ -56,8 +56,7 @@
     --mint: #dff4e8;
 }
 
-html,
-body {
+html {
     overflow-x: hidden;
 }
 
@@ -215,42 +214,48 @@ h1 {
     text-align: center;
 }
 
-.rabbit-kaleidoscope {
+.welcome-scene {
     position: relative;
-    width: min(390px, 100%);
-    aspect-ratio: 1;
+    width: min(420px, 100%);
+    aspect-ratio: 4 / 3;
     margin: 0 auto 16px;
     overflow: hidden;
-    border-radius: 50%;
+    border: 2px solid #a9cddd;
+    border-radius: 16px;
+    background: #eaf6fb;
 }
 
-.rabbit-kaleidoscope img {
+.welcome-scene img {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    clip-path: polygon(50% 50%, 21% 0, 79% 0);
-    animation: rabbit-shimmer 5s ease-in-out infinite alternate;
+    object-fit: contain;
+    opacity: 0;
+    animation: welcome-photos 18s infinite;
 }
 
-.rabbit-kaleidoscope img:nth-child(2) { transform: rotate(60deg); }
-.rabbit-kaleidoscope img:nth-child(3) { transform: rotate(120deg); }
-.rabbit-kaleidoscope img:nth-child(4) { transform: rotate(180deg); }
-.rabbit-kaleidoscope img:nth-child(5) { transform: rotate(240deg); }
-.rabbit-kaleidoscope img:nth-child(6) { transform: rotate(300deg); }
+.welcome-scene img:nth-child(2) { animation-delay: 6s; }
+.welcome-scene img:nth-child(3) { animation-delay: 12s; }
 
-.rabbit-kaleidoscope img:nth-child(even) {
-    animation-delay: -2.5s;
+.welcome-scene .welcome-bunny {
+    bottom: 12px;
+    animation: hop 2.2s ease-in-out infinite;
+    background:
+        radial-gradient(circle at 35% 48%, #35434a 0 2px, transparent 3px),
+        radial-gradient(circle at 65% 48%, #35434a 0 2px, transparent 3px),
+        radial-gradient(circle at 50% 65%, #d57b91 0 2px, transparent 3px),
+        radial-gradient(circle at 30% 30%, var(--body-highlight) 20%, var(--body-base) 75%);
 }
 
-@keyframes rabbit-shimmer {
-    from { opacity: 0.75; }
-    to { opacity: 1; }
-}
+.welcome-bunny-left { left: 12%; }
+.welcome-scene .welcome-bunny-middle { left: calc(50% - 24px); animation-delay: -0.7s; }
+.welcome-scene .welcome-bunny-right { right: 12%; animation-delay: -1.4s; }
 
-@media (prefers-reduced-motion: reduce) {
-    .rabbit-kaleidoscope img { animation: none; }
+@keyframes welcome-photos {
+    0%, 28% { opacity: 1; }
+    34%, 94% { opacity: 0; }
+    100% { opacity: 1; }
 }
 
 .navigation-button {
@@ -946,11 +951,19 @@ input[type="number"] {
 }
 
 .app-trademark {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
-    gap: 2px 12px;
+    gap: 2px 10px;
     margin-top: 14px;
+    padding: 4px 8px;
+    border: 1px solid #bed7e5;
+    border-radius: 8px 8px 0 0;
+    background: rgba(243, 250, 255, 0.96);
     color: #26495c;
     font-family: Roboto, Arial, sans-serif;
     font-size: 0.72rem;
@@ -1300,6 +1313,12 @@ input[type="number"] {
 
 #celebration.show .bunny {
     animation-play-state: running;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .welcome-scene img { animation: none; }
+    .welcome-scene img:first-child { opacity: 1; }
+    .welcome-scene .welcome-bunny { animation: none; }
 }
 
 @keyframes hop {
