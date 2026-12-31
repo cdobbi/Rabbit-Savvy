@@ -259,10 +259,10 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-26",
             topic: "Genetics",
             studyTrack: "intermediate",
-            prompt: "Both parents are black but carry the recessive chinchilla gene (Cc). What percent of kits do you expect to be chinchilla (cc)?",
+            prompt: "Two chestnut agouti (AA) parents each carry one recessive chinchilla gene. What percent of kits do you expect to be chinchilla?",
             options: ["25%", "50%", "75%"],
             correctIndex: 0,
-            fact: "A simple Punnett square for two carriers predicts one out of four kits showing the recessive color.",
+            fact: "A simple Punnett square for two carriers predicts one out of four kits with two copies of the chinchilla gene.",
         },
         // Question 27
         {
@@ -447,7 +447,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-44",
             topic: "ARBA Procedures",
             studyTrack: "intermediate",
-            prompt: "Why does the association require a permanent tattoo in the rabbit's left ear?",
+            prompt: "Why does ARBA require a permanent tattoo in the rabbit's left ear?",
             options: ["It is a decoration that shows who won at past shows", "It is the official ID that matches the show paperwork", "It shows judges the rabbit's color variety and weight class"],
             correctIndex: 1,
             fact:
@@ -565,8 +565,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             prompt: "What does the term 'moon eye' describe in rabbit judging?",
             options: ["A desirable blue sheen across the coat", "A milky white spot or film on the eye", "A copper-colored ring around the iris"],
             correctIndex: 1,
-            fact:
-                "Moon eye is a fault or disqualification caused by scarring, leaving a white opaque corneal patch.",
+            fact: "Moon eye, also called wall eye, is a disqualification. The cornea looks whitish, which gives the eye a milky appearance.",
         },
         // Question 55
         {
@@ -576,8 +575,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             prompt: "Which gene is required to produce blue-eyed white (BEW) rabbits?",
             options: ["Vienna gene", "Agouti gene", "Steel gene"],
             correctIndex: 0,
-            fact:
-                "BEW color expresses the Vienna (V) gene, while REW rabbits result from the recessive c series.",
+            fact: "BEW rabbits have two copies of the recessive Vienna gene (vv). REW rabbits have two copies of the albino gene (cc) instead.",
         },
         // Question 56
         {
@@ -598,8 +596,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             prompt: "Which breed consistently ranks among the most popular show entries in the U.S.?",
             options: ["Holland Lop", "Silver Marten", "Belgian Hare"],
             correctIndex: 0,
-            fact:
-                "Holland Lops top show registration lists due to their compact body type, rollback fur, and friendly nature.",
+            fact: "Holland Lops are among ARBA's most popular breeds, known for their compact body type, rollback fur, and friendly nature.",
         },
         // Question 58
         {
@@ -688,8 +685,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             prompt: "What does the rufus modifier add to a rabbit's coat?",
             options: ["Extra blue-gray shading", "Warm red/orange richness", "White ticking on the tips"],
             correctIndex: 1,
-            fact:
-                "Rufus deepens rusty orange tones, giving breeds like New Zealands a rich, warm color.",
+            fact: "Rufus deepens rusty orange tones, giving breeds like the Red New Zealand a rich, warm color.",
         },
         // Question 66
         {
@@ -953,12 +949,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             topic: "ARBA Procedures",
             studyTrack: "junior",
             prompt: "What does a national rabbit-breeders association provide?",
-            options: [
-                "A national rabbit-breeders association",
-                "A national animal-rescue bureau",
-                "A rabbit-breeding agency network",
-                "A national rodent-breeders association",
-            ],
+            options: ["Breed standards, registration, and shows", "Free cages and feed for all its members", "Veterinary care for every show rabbit", "A home for rabbits that need rescuing"],
             correctIndex: 0,
             fact: "A national rabbit-breeders association provides breed standards, registration, education, and show programs.",
         },
@@ -1237,7 +1228,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             prompt: "What is the Standard of Perfection?",
             options: ["The official guide for judging each breed", "A feeding plan for show-ready rabbits", "A step-by-step tattooing method", "A breeding plan for improving litter size"],
             correctIndex: 0,
-            fact: "The Standard of Perfection is The standard's official guide describing ideal characteristics for each breed.",
+            fact: "The Standard of Perfection is ARBA's official guide describing ideal characteristics for each breed.",
         },
         // Market Rabbit Project - Juniors
         // Question 109
@@ -1245,15 +1236,10 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-109",
             topic: "Husbandry",
             studyTrack: "intermediate",
-            prompt: "In the United States, are rabbits classified as livestock?",
-            options: [
-                "Yes",
-                "No",
-                "Sometimes",
-                "Only in Europe",
-            ],
+            prompt: "In the United States, how are rabbits raised for meat or fiber usually classified?",
+            options: ["Livestock", "Wildlife", "Poultry", "Exotic pets"],
             correctIndex: 0,
-            fact: "Rabbits are officially classified as livestock in the U.S., making them eligible for market projects.",
+            fact: "Rabbits raised for meat or fiber are generally treated as livestock, which is why 4-H and fairs offer rabbit market projects. Local rules for pet rabbits can vary.",
         },
         // Question 110
         {
@@ -1283,7 +1269,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
                 "Either is acceptable",
             ],
             correctIndex: 0,
-            fact: "Official rabbit identification requires tattooing in the left ear only.",
+            fact: "The rabbit's own ID goes in the left ear. The right ear is saved for the registration mark that a registrar adds.",
         },
         // ARBA Standard & Genetics - Advanced
         // Question 112
@@ -1352,12 +1338,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             topic: "Breeds & Judging",
             studyTrack: "junior",
             prompt: "Which of the following is a disqualification in rabbit shows?",
-            options: [
-                "Missing toenail",
-                "Slightly uneven fur",
-                "Small litter size",
-                "Tattoo in wrong ear",
-            ],
+            options: ["Missing toenail", "Slightly uneven fur", "Small litter size", "A little loose fur"],
             correctIndex: 0,
             fact: "Missing toenails are considered disqualifications as they affect the rabbit's structure and movement.",
         },
@@ -1381,10 +1362,10 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-118",
             topic: "ARBA Procedures",
             studyTrack: "registrar",
-            prompt: "To register a rabbit for a show, what must be true?",
-            options: ["Rabbit must meet breed standard and have a complete 4-generation pedigree", "Rabbit must be tattooed, weigh over 5 lbs, and have won at least one show", "Rabbit must be shown at least once and have placed first in its class", "Rabbit must be bred by the registrar who signs the certificate"],
+            prompt: "What must be true for a rabbit to be registered with ARBA?",
+            options: ["Rabbit must meet breed standard and have a complete 3-generation pedigree", "Rabbit must be tattooed, weigh over 5 lbs, and have won at least one show", "Rabbit must be shown at least once and have placed first in its class", "Rabbit must be bred by the registrar who signs the certificate"],
             correctIndex: 0,
-            fact: "show registration requires meeting breed standards and providing a documented four-generation pedigree.",
+            fact: "ARBA registration requires a rabbit at least 6 months old that meets the senior requirements for its breed and has a complete three-generation pedigree.",
         },
         // Question 119
         {
@@ -1417,7 +1398,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-121",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "What is the definition of 'finish' in the association judging?",
+            prompt: "On the show table, what does 'finish' mean?",
             options: ["The overall condition of flesh and fur", "The last step in tattooing the ear", "The final days of a doe's gestation", "The completed family record on a pedigree"],
             correctIndex: 0,
             fact: "Finish refers to the overall condition of flesh and fur, showing grooming and health.",
@@ -1457,10 +1438,10 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-124",
             topic: "ARBA Procedures",
             studyTrack: "junior",
-            prompt: "What is the the association motto?",
-            options: ["To Make the Best Better for Rabbits and Cavy", "Dedicated to the Betterment of Rabbits and Cavy", "Learning by Doing with Rabbits and Cavy", "Growing Together with the Rabbit and Cavy Fancy"],
-            correctIndex: 1,
-            fact: "The association's official motto is 'Dedicated to the Betterment of Rabbits and Cavy.'",
+            prompt: "What is ARBA dedicated to?",
+            options: ["Promoting, developing, and improving rabbits and cavies", "Rescuing and rehoming pet rabbits, cavies, and hamsters", "Protecting wild rabbits and the places where they live", "Running youth livestock programs for all farm animals"],
+            correctIndex: 0,
+            fact: "ARBA is dedicated to the promotion, development, and improvement of the domestic rabbit and cavy.",
         },
         // Question 125
         {
@@ -1525,7 +1506,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
                 "Missing toenail",
             ],
             correctIndex: 0,
-            fact: "Sore hocks are temporary disqualifications that may heal; they prevent rabbits from being shown.",
+            fact: "Sore hocks are a disqualification when the foot is infected or bleeding, not merely bare. The rabbit may be shown again after they heal.",
         },
         // Question 130
         {
@@ -1678,7 +1659,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-141",
             topic: "ARBA Procedures",
             studyTrack: "registrar",
-            prompt: "Which of the following is required for rabbit show registration?",
+            prompt: "Which of the following is required for rabbit registration?",
             options: [
                 "Tattoo",
                 "Show record",
@@ -1686,7 +1667,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
                 "Fur type approval",
             ],
             correctIndex: 0,
-            fact: "A permanent tattoo in the left ear is required for show registration to link the rabbit to its papers.",
+            fact: "A permanent tattoo in the left ear is required for registration, to link the rabbit to its papers.",
         },
         // Advanced Genetics - Gene Loci
         // Question 142
@@ -1807,7 +1788,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
                 "aa B_ C_ D_ E_",
             ],
             correctIndex: 0,
-            fact: "Himalayans carry the temperature-sensitive allele (chch) that restricts color to cooler areas like ears and nose.",
+            fact: "The Himalayan gene is written ch. In a rabbit with two copies (chch), color shows only on cooler areas like the ears, nose, feet, and tail.",
         },
         // Question 150
         {
@@ -1815,14 +1796,9 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             topic: "Genetics",
             studyTrack: "senior",
             prompt: "What genotype produces a Chocolate Chinchilla rabbit?",
-            options: [
-                "A_ bb cchd D_ E_",
-                "A_ B_ C_ D_ E_",
-                "aa bb C_ D_ E_",
-                "A_ B_ chch D_ E_",
-            ],
+            options: ["A_ bb cchd_ D_ E_", "A_ B_ C_ D_ E_", "aa bb C_ D_ E_", "A_ B_ chch D_ E_"],
             correctIndex: 0,
-            fact: "Chocolate Chinchilla combines agouti (A_), brown pigment (bb), chinchilla allele (cchd), and full color.",
+            fact: "Chocolate Chinchilla combines agouti (A_), brown pigment (bb), the chinchilla gene (cchd), and undiluted color (D_).",
         },
         // Registration & Registrar Rules
         // Question 151
@@ -1830,15 +1806,15 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-151",
             topic: "ARBA Procedures",
             studyTrack: "registrar",
-            prompt: "How many generations must appear on a pedigree for show registration?",
+            prompt: "How many generations must appear on a pedigree for ARBA registration?",
             options: [
                 "2 generations",
                 "3 generations",
                 "4 generations",
                 "5 generations",
             ],
-            correctIndex: 2,
-            fact: "Show registration requires four generations: the rabbit, its parents, grandparents, and great-grandparents.",
+            correctIndex: 1,
+            fact: "ARBA registration requires a complete three-generation pedigree: the rabbit's parents, grandparents, and great-grandparents.",
         },
         // Question 152
         {
@@ -1870,10 +1846,10 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-154",
             topic: "ARBA Procedures",
             studyTrack: "registrar",
-            prompt: "How long is an show registration valid?",
+            prompt: "How long is a rabbit's registration valid?",
             options: ["For one year after signing", "For three years", "Until the rabbit's next show", "For the life of the rabbit"],
             correctIndex: 3,
-            fact: "show registration is permanent and remains valid throughout the rabbit's lifetime.",
+            fact: "Registration is permanent and remains valid throughout the rabbit's lifetime.",
         },
         // Question 155
         {
@@ -1921,15 +1897,10 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-158",
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
-            prompt: "Which eye color is a disqualification in a Lilac rabbit?",
-            options: [
-                "Brown eyes",
-                "Blue-gray eyes",
-                "Pink eyes",
-                "Hazel eyes",
-            ],
+            prompt: "Which eye color should a Lilac rabbit have?",
+            options: ["Brown eyes", "Pink eyes", "Blue-gray eyes", "Hazel eyes"],
             correctIndex: 2,
-            fact: "Lilac rabbits must have blue-gray eyes; pink eyes are a disqualification.",
+            fact: "Lilac rabbits must have blue-gray eyes; any other eye color is a disqualification.",
         },
         // Breed Standards - Fur Characteristics
         // Question 159
@@ -1948,12 +1919,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             topic: "Breeds & Judging",
             studyTrack: "junior",
             prompt: "Which breed is recognized for having 'rollback' fur?",
-            options: [
-                "Mini Rex",
-                "Holland Lop",
-                "Flemish Giant",
-                "Californian",
-            ],
+            options: ["Mini Rex", "Holland Lop", "Checkered Giant", "Californian"],
             correctIndex: 1,
             fact: "Holland Lops have rollback fur that slowly returns when brushed backward.",
         },
@@ -2036,7 +2002,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-166",
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
-            prompt: "Which breed is judged primarily on meat type and commercial qualities?",
+            prompt: "Which breeds are judged primarily on meat type and commercial qualities?",
             options: ["New Zealand and Californian", "Rex and Mini Rex", "English and French Angora", "American Fuzzy Lop and Mini Lop"],
             correctIndex: 0,
             fact: "New Zealand and Californian are classic meat breeds, judged on commercial body type, condition, and uniformity.",
@@ -2063,18 +2029,13 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
         },
         // Question 169
         {
-            id: "question-169",
+            id: "registration-pedigree-details",
             topic: "ARBA Procedures",
             studyTrack: "registrar",
-            prompt: "What is the maximum number of rabbits a registrar may register in one day without registrar approval?",
-            options: [
-                "25 rabbits",
-                "50 rabbits",
-                "75 rabbits",
-                "100 rabbits",
-            ],
+            prompt: "What must a registration pedigree list for every ancestor?",
+            options: ["Name and birthplace only", "Name, ear number, variety, and weight", "Show wins, judge names, and class sizes", "Feed program and vaccination dates"],
             correctIndex: 1,
-            fact: "Registrars may register up to 50 rabbits per day without special registrar approval; larger batches require authorization.",
+            fact: "ARBA's registration guide asks for each ancestor's name, ear number, variety, and weight. Registration and Grand Champion numbers are added if the ancestor has them.",
         },
         // Question 170
         {
@@ -2082,24 +2043,19 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
             prompt: "Which of the following is a breed-specific disqualification in Rex rabbits?",
-            options: ["Fur longer than ½ inch", "A slightly dirty coat", "A minor tear on one ear", "A broken toenail"],
+            options: ["Fur under ½ inch or over ⅞ inch", "A slightly dirty coat on show day", "A minor tear on the tip of one ear", "A toenail that is broken but present"],
             correctIndex: 0,
-            fact: "Rex rabbits must have a plush, short coat not exceeding ½ inch; longer fur is a disqualification. Rex are also judged on commercial body type, condition, and balance in addition to fur.",
+            fact: "Rex fur should be about ⅝ inch long. Fur shorter than ½ inch or longer than ⅞ inch is a disqualification. Rex are also judged on commercial body type, condition, and balance.",
         },
         // Question 171
         {
             id: "question-171",
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
-            prompt: "Which of the following is a breed-specific disqualification in Angora rabbits?",
-            options: [
-                "Wrong wool texture",
-                "Slightly dirty coat",
-                "Minor ear tear",
-                "Broken toenail",
-            ],
+            prompt: "Which three wool qualities are judged in Angora rabbits?",
+            options: ["Density, texture, and length", "Color, scent, and thickness", "Weight, age, and curl", "Shine, shade, and warmth"],
             correctIndex: 0,
-            fact: "Angoras are judged primarily on wool; incorrect wool texture, density, or insufficient wool is a disqualification.",
+            fact: "Wool is judged on density, texture, and length for each wool breed, including the balance of guard hairs and underwool.",
         },
         // Question 172
         {
@@ -2124,7 +2080,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
                 "Ignore the fault",
             ],
             correctIndex: 1,
-            fact: "Missing toenails are disqualifications for show and registration; the rabbit cannot be registered until the condition is resolved.",
+            fact: "A missing toenail is a disqualification from both competition and registration, so the rabbit cannot be registered.",
         },
 
         // Registrar Scenario - Incomplete Pedigree
@@ -2141,7 +2097,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
                 "Only if tattooed",
             ],
             correctIndex: 1,
-            fact: "Show registration requires a complete four-generation pedigree; missing ancestors disqualify registration.",
+            fact: "ARBA registration requires a complete three-generation pedigree, so every parent, grandparent, and great-grandparent must be listed.",
         },
         // Question 175
         {
@@ -2151,7 +2107,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             prompt: "A rabbit has sore hocks at the time of registration. What is the correct action?",
             options: ["Register it anyway and note the hocks on the form", "Temporary disqualification—wait until healed", "Permanent disqualification from registration", "Ignore the condition"],
             correctIndex: 1,
-            fact: "Sore hocks are a temporary disqualification; the rabbit may be registered after the condition has healed.",
+            fact: "Sore hocks that are infected or bleeding are a temporary disqualification; the rabbit may be registered after they heal. Bare hocks alone do not count.",
         },
         // Question 176
         {
@@ -2166,7 +2122,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
                 "Register with photo ID",
             ],
             correctIndex: 1,
-            fact: "A permanent tattoo in the left ear is required for show registration and must be provided before registration.",
+            fact: "A permanent tattoo in the left ear is required for registration, so the rabbit must be tattooed first.",
         },
         // Question 177
         {
@@ -2198,7 +2154,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-179",
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
-            prompt: "A Rex rabbit has fur longer than ½ inch. What does the SOP require?",
+            prompt: "A Rex rabbit has fur longer than ⅞ inch. What does the SOP require?",
             options: [
                 "Fault",
                 "Disqualification",
@@ -2206,7 +2162,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
                 "Ignore the issue",
             ],
             correctIndex: 1,
-            fact: "Rex fur exceeding ½ inch is a disqualification under the SOP; Rex are also judged on commercial body type, condition, and balance in addition to coat.",
+            fact: "Rex fur longer than ⅞ inch or shorter than ½ inch is a disqualification. Rex are also judged on commercial body type, condition, and balance in addition to coat.",
         },
         // Question 180
         {
@@ -2228,7 +2184,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-181",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Netherland Dwarf is classified as which type of the association class?",
+            prompt: "Which show class type is the Netherland Dwarf?",
             options: [
                 "4-class",
                 "6-class",
@@ -2243,7 +2199,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-182",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Holland Lop is classified as which type of the association class?",
+            prompt: "Which show class type is the Holland Lop?",
             options: [
                 "4-class",
                 "6-class",
@@ -2259,7 +2215,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-183",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Mini Rex is classified as which type of the association class?",
+            prompt: "Which show class type is the Mini Rex?",
             options: [
                 "4-class",
                 "6-class",
@@ -2274,7 +2230,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-184",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Mini Satin is classified as which type of the association class?",
+            prompt: "Which show class type is the Mini Satin?",
             options: [
                 "4-class",
                 "6-class",
@@ -2289,7 +2245,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-185",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Polish is classified as which type of the association class?",
+            prompt: "Which show class type is the Polish?",
             options: [
                 "4-class",
                 "6-class",
@@ -2304,7 +2260,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-186",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Britannia Petite is classified as which type of the association class?",
+            prompt: "Which show class type is the Britannia Petite?",
             options: [
                 "4-class",
                 "6-class",
@@ -2319,7 +2275,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-187",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Dwarf Hotot is classified as which type of the association class?",
+            prompt: "Which show class type is the Dwarf Hotot?",
             options: [
                 "4-class",
                 "6-class",
@@ -2334,7 +2290,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-188",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Lionhead is classified as which type of the association class?",
+            prompt: "Which show class type is the Lionhead?",
             options: [
                 "4-class",
                 "6-class",
@@ -2349,7 +2305,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-189",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The American Fuzzy Lop is classified as which type of the association class?",
+            prompt: "Which show class type is the American Fuzzy Lop?",
             options: [
                 "4-class",
                 "6-class",
@@ -2364,7 +2320,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-190",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Jersey Wooly is classified as which type of the association class?",
+            prompt: "Which show class type is the Jersey Wooly?",
             options: [
                 "4-class",
                 "6-class",
@@ -2379,7 +2335,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-191",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Standard Chinchilla is classified as which type of the association class?",
+            prompt: "Which show class type is the Standard Chinchilla?",
             options: [
                 "4-class",
                 "6-class",
@@ -2387,14 +2343,14 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
                 "Not recognized",
             ],
             correctIndex: 0,
-            fact: "Standard Chinchillas are medium fancy breeds, classified as 4-class.",
+            fact: "Standard Chinchillas are a compact breed, classified as 4-class.",
         },
         // Question 192
         {
             id: "question-192",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Silver is classified as which type of the association class?",
+            prompt: "Which show class type is the Silver?",
             options: [
                 "4-class",
                 "6-class",
@@ -2409,7 +2365,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-193",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Silver Marten is classified as which type of the association class?",
+            prompt: "Which show class type is the Silver Marten?",
             options: [
                 "4-class",
                 "6-class",
@@ -2417,14 +2373,14 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
                 "Not recognized",
             ],
             correctIndex: 0,
-            fact: "Silver Martens are small fancy breeds, classified as 4-class.",
+            fact: "Silver Martens are a commercial-type breed with flyback fur, classified as 4-class.",
         },
         // Question 194
         {
             id: "question-194",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Tan is classified as which type of the association class?",
+            prompt: "Which show class type is the Tan?",
             options: [
                 "4-class",
                 "6-class",
@@ -2432,14 +2388,14 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
                 "Not recognized",
             ],
             correctIndex: 0,
-            fact: "Tans are a full-arch breed with flyback fur, 4-class, mature weight 4.5-5 lb, shown in Black, Blue, Chocolate, and Lilac.",
+            fact: "Tans are a full-arch breed with flyback fur, 4-class, mature weight 4-5.5 lb, shown in Black, Blue, Chocolate, and Lilac.",
         },
         // Question 195
         {
             id: "question-195",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Himalayan is classified as which type of the association class?",
+            prompt: "Which show class type is the Himalayan?",
             options: [
                 "4-class",
                 "6-class",
@@ -2456,9 +2412,9 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
             prompt: "Which three breeds have the cylindrical body type?",
-            options: ["Himalayan, Czech Frosty, Blue Hollister", "Himalayan, Britannia Petite, Netherland Dwarf", "Rex, Satin, New Zealand", "Flemish Giant, American, Beveren"],
+            options: ["Himalayan, Czech Frosty, Blue Holicer", "Himalayan, Britannia Petite, Netherland Dwarf", "Rex, Satin, New Zealand", "Flemish Giant, American, Beveren"],
             correctIndex: 0,
-            fact: "The cylindrical body type is defined by a long, narrow, tube-like body: Himalayan, Czech Frosty, and Blue Hollister.",
+            fact: "Himalayan, Czech Frosty, and Blue Holicer are the cylindrical breeds. Himalayans are long and narrow, while the Czech Frosty and Blue Holicer are stockier.",
         },
         // Question 197
         {
@@ -2490,7 +2446,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-199",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Czech Frosty is classified as which type of the association class?",
+            prompt: "Which show class type is the Czech Frosty?",
             options: [
                 "4-class",
                 "6-class",
@@ -2515,7 +2471,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-201",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Blue Hollister is classified as which type of the association class?",
+            prompt: "Which show class type is the Blue Holicer?",
             options: [
                 "4-class",
                 "6-class",
@@ -2523,14 +2479,14 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
                 "Not recognized",
             ],
             correctIndex: 0,
-            fact: "The Blue Hollister is a cylindrical breed with slow-rollback fur, a mature weight of 5.5–7.25 lb, and is 4-class. It is only shown in blue.",
+            fact: "The Blue Holicer is a cylindrical breed with slow-rollback fur, a mature weight of 5.5–7.25 lb, and is 4-class. It is only shown in blue.",
         },
         // Question 202
         {
             id: "question-202",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Dutch is classified as which type of the association class?",
+            prompt: "Which show class type is the Dutch?",
             options: [
                 "4-class",
                 "6-class",
@@ -2545,7 +2501,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-203",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Havana is classified as which type of the association class?",
+            prompt: "Which show class type is the Havana?",
             options: [
                 "4-class",
                 "6-class",
@@ -2560,7 +2516,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-204",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Harlequin is classified as which type of the association class?",
+            prompt: "Which show class type is the Harlequin?",
             options: [
                 "4-class",
                 "6-class",
@@ -2568,14 +2524,14 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
                 "Not recognized",
             ],
             correctIndex: 0,
-            fact: "Harlequins are colorfully patterned fancy breeds, classified as 4-class.",
+            fact: "Harlequins are a commercial-type breed with a striped two-color pattern, classified as 4-class.",
         },
         // Question 205
         {
             id: "question-205",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The English Angora is classified as which type of the association class?",
+            prompt: "Which show class type is the English Angora?",
             options: [
                 "4-class",
                 "6-class",
@@ -2590,7 +2546,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-206",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Satin Angora is classified as which type of the association class?",
+            prompt: "Which show class type is the Satin Angora?",
             options: [
                 "4-class",
                 "6-class",
@@ -2607,7 +2563,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-207",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The French Angora is classified as which type of the association class?",
+            prompt: "Which show class type is the French Angora?",
             options: [
                 "4-class",
                 "6-class",
@@ -2622,7 +2578,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-208",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The American Sable is classified as which type of the association class?",
+            prompt: "Which show class type is the American Sable?",
             options: [
                 "4-class",
                 "6-class",
@@ -2630,7 +2586,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
                 "Not recognized",
             ],
             correctIndex: 0,
-            fact: "American Sables are small shaded breeds, classified as 4-class.",
+            fact: "American Sables are a commercial-type shaded breed with rollback fur, classified as 4-class.",
         },
         // Compact body type - owner-supplied breed specifications
         // Question 209
@@ -2658,8 +2614,8 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-211",
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
-            prompt: "Which groups are recognized in the Mini Rex?",
-            options: ["Self, Shaded, Agouti, Tan, AOV, Broken", "Agouti, Broken, Pointed White, Self, Shaded, Ticked, Wide Band", "Self, Shaded, Agouti, Tan, AOV", "Black, Blue, Chocolate, and Lilac only"],
+            prompt: "How are Mini Rex entered at shows?",
+            options: ["By individual color, with brokens entered as a group", "By solid pattern or broken pattern, whatever the color", "By agouti, self, and shaded groups, with no brokens", "All colors together in a single class"],
             correctIndex: 0,
             fact: "Mini Rex are compact, rex-furred, 4-class rabbits. Bucks weigh 3-4.25 lb and does 3.25-4.5 lb; they have a full head close to the shoulders, short close-set erect ears, and a smooth, short, well-developed body.",
         },
@@ -2698,8 +2654,8 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-215",
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
-            prompt: "What variety, body type, and fur type describe the Dwarf Papillon?",
-            options: ["Chocolate, compact, flyback", "Black, full-arch, flyback", "Ruby-Eyed White, compact, wool", "Sable, commercial, rollback"],
+            prompt: "Which varieties are recognized in the Dwarf Papillon?",
+            options: ["Black, Blue, Chocolate, Lilac, Tortoise", "Black, Fawn, Golden, Gray, Red", "Chocolate only", "Ruby-Eyed White only"],
             correctIndex: 0,
             fact: "Dwarf Papillons are 4-class, compact, flyback-furred rabbits weighing 2.5-4.25 lb. They have a bold head close to the body, a relatively stocky body with shoulders and hindquarters of equal width, and erect, rounded, well-furred ears.",
         },
@@ -2718,10 +2674,10 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-217",
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
-            prompt: "Which varieties are recognized in the Mini Satin?",
-            options: ["Black, Blue, Broken, Chinchilla, Chocolate, Chocolate Agouti, Copper, Himalayan, Opal, Otter, Red, Siamese, Silver Marten, Squirrel, Tortoise, White", "Black, Blue, Broken, Chestnut, Cream, Fawn, Frosty, Golden, Gray, Japanese, Lynx, Magpie, Orange, Sandy, Seal, Smoke Pearl, Steel, White", "Black, Blue, Chocolate, and Lilac only", "Ruby-Eyed White only"],
+            prompt: "Which of these colors are recognized in the Mini Satin?",
+            options: ["Copper, Lynx, Smoke Pearl, and Squirrel", "Cream, Fawn, Frosty, and Orange", "Golden, Gray, Sandy, and Steel", "Amber, Castor, Magpie, and Seal"],
             correctIndex: 0,
-            fact: "Mini Satins are compact, satin-furred, 4-class rabbits with a maximum mature weight of 4.75 lb. They are short and close coupled, with a gradual curve from the base of the ears to the hips and down to the tail.",
+            fact: "Mini Satins are recognized in Black, Blue, Broken, Chinchilla, Chocolate, Chocolate Agouti, Copper, Himalayan, Lilac, Lynx, Opal, Otter, Red, Sable, Siamese, Silver Marten, Smoke Pearl, Squirrel, Tortoise, and White. They are compact, satin-furred, 4-class rabbits with a maximum weight of 4.75 lb.",
         },
         // Question 218
         {
@@ -2779,7 +2735,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
             prompt: "Which groups are recognized in the Jersey Wooly?",
-            options: ["AOV, Broken, Self, Shaded, Tan Pattern", "Agouti, Broken, Self, Shaded, Ticked, Wide Band", "Self, Shaded, Agouti, Tan, AOV", "Black, Blue, Chocolate, and Lilac only"],
+            options: ["Agouti, AOV, Broken, Self, Shaded, Tan Pattern", "Agouti, Broken, Self, Shaded, Ticked, Wide Band", "Self, Shaded, Agouti, Tan, AOV", "Black, Blue, Chocolate, and Lilac only"],
             correctIndex: 0,
             fact: "Jersey Woolys are compact, wool-furred, 4-class rabbits weighing no more than 3.5 lb. Their bold, rounded head has a short dense wool cap, and their short compact body has a gradually curving topline.",
         },
@@ -2849,7 +2805,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-230",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The New Zealand is classified as which type of the association class?",
+            prompt: "Which show class type is the New Zealand?",
             options: [
                 "4-class",
                 "6-class",
@@ -2864,7 +2820,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-231",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Californian is classified as which type of the association class?",
+            prompt: "Which show class type is the Californian?",
             options: [
                 "4-class",
                 "6-class",
@@ -2879,7 +2835,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-232",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Flemish Giant is classified as which type of the association class?",
+            prompt: "Which show class type is the Flemish Giant?",
             options: [
                 "4-class",
                 "6-class",
@@ -2894,7 +2850,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-233",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The American is classified as which type of the association class?",
+            prompt: "Which show class type is the American?",
             options: [
                 "4-class",
                 "6-class",
@@ -2966,9 +2922,9 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
             prompt: "Which color groups are recognized in the English Lop?",
-            options: ["Agouti, Broken, Self, Shaded, Ticked, Wide Band", "Agouti, AOV, Pointed White, Self, Tan Pattern", "Pointed White, Self, and Tan Pattern only", "Black, Blue, Chocolate, Lilac, Golden, and Lynx"],
+            options: ["Agouti, Broken, Self, Shaded, Tan Pattern, Ticked, Wide Band", "Agouti, AOV, Frosty, Harlequin, Pointed White, Self", "Pointed White, Self, and Tan Pattern only", "Black, Blue, Chocolate, Lilac, Golden, and Lynx"],
             correctIndex: 0,
-            fact: "English Lops are shown across six color groups: Agouti, Broken, Self, Shaded, Ticked, and Wide Band.",
+            fact: "English Lop colors fall into the Agouti, Broken, Self, Shaded, Tan Pattern, Ticked, and Wide Band groups. At shows, they are entered as Solid Pattern or Broken Pattern.",
         },
         // Question 240
         {
@@ -2990,7 +2946,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-241",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Giant Angora is classified as which type of the association class?",
+            prompt: "Which show class type is the Giant Angora?",
             options: [
                 "4-class",
                 "6-class",
@@ -3005,7 +2961,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-242",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Giant Chinchilla is classified as which type of the association class?",
+            prompt: "Which show class type is the Giant Chinchilla?",
             options: [
                 "4-class",
                 "6-class",
@@ -3020,7 +2976,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-243",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Checkered Giant is classified as which type of the association class?",
+            prompt: "Which show class type is the Checkered Giant?",
             options: [
                 "4-class",
                 "6-class",
@@ -3035,7 +2991,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-244",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The English Lop is classified as which type of the association class?",
+            prompt: "Which show class type is the English Lop?",
             options: [
                 "4-class",
                 "6-class",
@@ -3050,7 +3006,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-245",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The French Lop is classified as which type of the association class?",
+            prompt: "Which show class type is the French Lop?",
             options: [
                 "4-class",
                 "6-class",
@@ -3065,7 +3021,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-246",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The American Chinchilla is classified as which type of the association class?",
+            prompt: "Which show class type is the American Chinchilla?",
             options: [
                 "4-class",
                 "6-class",
@@ -3073,14 +3029,14 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
                 "Not recognized",
             ],
             correctIndex: 1,
-            fact: "American Chinchillas are large fancy breeds, classified as 6-class.",
+            fact: "American Chinchillas are a commercial-type breed weighing 9-12 lb, classified as 6-class.",
         },
         // Question 247
         {
             id: "question-247",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Champagne d'Argent is classified as which type of the association class?",
+            prompt: "Which show class type is the Champagne d'Argent?",
             options: [
                 "4-class",
                 "6-class",
@@ -3095,7 +3051,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-248",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Crème d'Argent is classified as which type of the association class?",
+            prompt: "Which show class type is the Crème d'Argent?",
             options: [
                 "4-class",
                 "6-class",
@@ -3110,7 +3066,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-249",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Palomino is classified as which type of the association class?",
+            prompt: "Which show class type is the Palomino?",
             options: [
                 "4-class",
                 "6-class",
@@ -3125,7 +3081,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-250",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Satin is classified as which type of the association class?",
+            prompt: "Which show class type is the Satin?",
             options: [
                 "4-class",
                 "6-class",
@@ -3141,7 +3097,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             topic: "Breeds & Judging",
             studyTrack: "junior",
             // AUTHORITATIVE per owner (breeder): Rex is a 4-CLASS breed. Do NOT change to 6-class.
-            prompt: "The Rex is classified as which type of the association class?",
+            prompt: "Which show class type is the Rex?",
             options: [
                 "4-class",
                 "6-class",
@@ -3156,7 +3112,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-252",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Argente Brun is classified as which type of the association class?",
+            prompt: "Which show class type is the Argente Brun?",
             options: [
                 "4-class",
                 "6-class",
@@ -3171,7 +3127,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-253",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Cinnamon is classified as which type of the association class?",
+            prompt: "Which show class type is the Cinnamon?",
             options: [
                 "4-class",
                 "6-class",
@@ -3179,14 +3135,14 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
                 "Not recognized",
             ],
             correctIndex: 1,
-            fact: "Cinnamons are large warm-colored breeds, reminicent of burnt cinnamon toast and classified as 6-class commercial.",
+            fact: "Cinnamons are a commercial-type breed the color of cinnamon toast, classified as 6-class.",
         },
         // Question 254
         {
             id: "question-254",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The English Spot is classified as which type of the association class?",
+            prompt: "Which show class type is the English Spot?",
             options: [
                 "4-class",
                 "6-class",
@@ -3201,7 +3157,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-255",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Belgian Hare is classified as which type of the association class?",
+            prompt: "Which show class type is the Belgian Hare?",
             options: [
                 "4-class",
                 "6-class",
@@ -3216,7 +3172,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-256",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Blanc de Hotot is classified as which type of the association class?",
+            prompt: "Which show class type is the Blanc de Hotot?",
             options: [
                 "4-class",
                 "6-class",
@@ -3231,7 +3187,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-257",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Beveren is classified as which type of the association class?",
+            prompt: "Which show class type is the Beveren?",
             options: [
                 "4-class",
                 "6-class",
@@ -3246,7 +3202,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-258",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Rhinelander is classified as which type of the association class?",
+            prompt: "Which show class type is the Rhinelander?",
             options: [
                 "4-class",
                 "6-class",
@@ -3367,7 +3323,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-267",
             topic: "Breeds & Judging",
             studyTrack: "junior",
-            prompt: "The Silver Fox is classified as which type of the association class?",
+            prompt: "Which show class type is the Silver Fox?",
             options: [
                 "4-class",
                 "6-class",
@@ -3406,7 +3362,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             prompt: "What fur type and body type describe the Rex?",
             options: ["Rex fur and commercial body type", "Wool fur and compact body type", "Flyback fur and full-arch body type", "Rollback fur and semi-arch body type"],
             correctIndex: 0,
-            fact: "Rex are 4-class commercial rabbits with rex fur and a mature weight of 7.5-9.5 lb. They have a broad head, erect moderately thick ears, and a medium-length body with well-rounded hips and a well-filled loin, rib, and shoulders.",
+            fact: "Rex are 4-class commercial rabbits with rex fur. Bucks weigh 7.5-9.5 lb and does 8-10.5 lb. They have a broad head, erect moderately thick ears, and a medium-length body with well-rounded hips and a well-filled loin, rib, and shoulders.",
         },
         // Question 271
         {
@@ -3453,10 +3409,10 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-275",
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
-            prompt: "What is the recognized variety and eye color of the Giant Angora?",
-            options: ["Ruby-Eyed White with ruby-red eyes", "Blue-Eyed White with pale blue eyes", "Black with brown eyes", "Sable with brown eyes"],
+            prompt: "Which varieties are recognized in the Giant Angora?",
+            options: ["Chestnut and Ruby-Eyed White", "Black and Blue-Eyed White", "Fawn and Siamese Sable", "Ruby-Eyed White only"],
             correctIndex: 0,
-            fact: "Giant Angoras are 6-class commercial wool rabbits. Bucks weigh 9.5 lb and over, does 10 lb and over; their ears are carried in a close V shape and the tail is straight and well covered with wool.",
+            fact: "Giant Angoras are shown as Colored (Chestnut) or White (Ruby-Eyed White, with ruby-red eyes). They are 6-class commercial wool rabbits. Bucks weigh 9.5 lb and over, does 10 lb and over; their ears are carried in a close V shape.",
         },
         // Question 276
         {
@@ -3534,25 +3490,20 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-283",
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
-            prompt: "Which color groups are recognized in Mini Rex?",
-            options: [
-                "Self, Shaded, Agouti, Tan, AOV, Broken",
-                "Agouti, Broken, Pointed White, Self, Shaded, Ticked, Wide Band",
-                "Self, Shaded, Agouti, Tan, AOV",
-                "Black, Blue, Chocolate, and Lilac only",
-            ],
+            prompt: "Which of these is listed as a group in Mini Rex, rather than a single color?",
+            options: ["Broken", "Castor", "Opal", "Seal"],
             correctIndex: 0,
-            fact: "Mini Rex are shown in the Self, Shaded, Agouti, Tan, AOV, and Broken groups.",
+            fact: "Mini Rex are listed by individual color, and rabbits with broken patterns are entered in the Broken group.",
         },
         // Question 284
         {
             id: "question-284",
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
-            prompt: "Which colors are allowed in Mini Rex?",
-            options: ["Black, Blue, Chocolate, Lilac, Castor, Chinchilla, Opal, Red, Sable, Seal, Tortoise, White, Broken", "Black, Blue, Brown, Copper, Cream, Fawn, Frosty, Golden, Gray, Lynx, Orange, Sandy, Squirrel, Steel, White", "Black, White, Blue-Eyed White, and Ruby-Eyed White, with no broken patterns accepted", "Agouti patterns such as Chestnut and Lynx, with no self or shaded colors accepted"],
+            prompt: "Which of these colors are recognized in Mini Rex?",
+            options: ["Amber, Castor, Lynx, and Opal", "Chestnut, Frosty, Orange, and Steel", "Copper, Cream, Sandy, and Squirrel", "Golden, Gray, Magpie, and Silver"],
             correctIndex: 0,
-            fact: "Mini Rex come in 13 recognized colors including standard and broken varieties.",
+            fact: "Mini Rex are recognized in Amber, Black, Blue, Blue-Eyed White, Brindle, Broken, Castor, Chinchilla, Chocolate, Himalayan, Lilac, Lynx, Opal, Otter, Red, Sable, Sable Marten, Sable Point, Seal, Silver Marten, Smoke Pearl, Smoke Pearl Marten, Tortoise, and White. Brindle was added in December 2026.",
         },
         // Question 285
         {
@@ -3587,17 +3538,17 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             prompt: "Which color groups are recognized in Holland Lop?",
             options: ["Agouti, Broken, Pointed White, Self, Shaded, Tan Pattern, Ticked, Wide Band", "Agouti, AOV, Broken, Frosty, Harlequin, Marten, Self, Shaded, Steel, Tan Pattern", "Self, Shaded, Agouti, Tan, AOV, Broken", "Black, Blue, Chocolate, and Lilac only"],
             correctIndex: 0,
-            fact: "Holland Lops are shown in the Agouti, Broken, Pointed White, Self, Shaded, Tan Pattern, Ticked, and Wide Band groups.",
+            fact: "Holland Lop colors fall into the Agouti, Broken, Pointed White, Self, Shaded, Tan Pattern, Ticked, and Wide Band groups. At shows, they are entered as Solid Pattern or Broken Pattern.",
         },
         // Question 288
         {
             id: "question-288",
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
-            prompt: "Which colors are allowed in Holland Lop?",
-            options: ["Black, Blue, Chocolate, Lilac, Chestnut Agouti, Opal, Chinchilla, Sable Point, Seal, Tortoise, White, Broken", "Black, Brown, Copper, Frosty, Gray, Japanese, Light Gray, Magpie, Rufus, Sandy, Silver, Squirrel, Steel Gray, and White", "Black and White in solid or broken patterns, with no agouti, shaded, or tan pattern colors", "Red and White in solid or broken patterns only"],
+            prompt: "Which of these colors are recognized in Holland Lop?",
+            options: ["Chestnut Agouti, Frosty, Orange, and Otter", "Amber, Castor, Copper, and Sandy", "Golden, Gray, Magpie, and Rufus", "Brown, Japanese, Light Gray, and Silver"],
             correctIndex: 0,
-            fact: "Holland Lops come in 12 recognized colors.",
+            fact: "Holland Lops come in many colors, including Black, Blue, Chocolate, Lilac, Chestnut Agouti, Chinchilla, Cream, Frosty, Lynx, Opal, Orange, Otter, Red, Sable Point, Seal, Siamese Sable, Smoke Pearl, Squirrel, Steel, Tortoise, Tri-color, and White.",
         },
         // Question 289
         {
@@ -3619,30 +3570,20 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-290",
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
-            prompt: "Which point colors are recognized in Californian rabbits?",
-            options: [
-                "Black and chocolate",
-                "White with blue points",
-                "Blue and lilac",
-                "Red and black",
-            ],
+            prompt: "What color should a Californian's points be?",
+            options: ["Nearly black", "Medium chocolate brown", "Pale blue or lilac", "Red or orange"],
             correctIndex: 0,
-            fact: "Californians have a white body with black or chocolate points on the ears, nose, feet, and tail.",
+            fact: "Californians come in one variety: a white body with points on the ears, nose, feet, and tail. The points are often a dark sepia that looks almost black, and the closer to pure black, the better.",
         },
         // Question 291
         {
             id: "question-291",
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
-            prompt: "Which color group are Flemish Giant varieties shown in?",
-            options: [
-                "Self",
-                "Agouti",
-                "Shaded",
-                "Broken",
-            ],
+            prompt: "Which of these Flemish Giant varieties is a self color?",
+            options: ["Blue", "Sandy", "Light Gray", "Steel Gray"],
             correctIndex: 0,
-            fact: "Flemish Giant varieties fall in the Self group.",
+            fact: "Black, Blue, and White Flemish Giants are self colors, so the coat is one color all over. Sandy and Light Gray have agouti coats with bands of color on each hair, and Steel Gray has light-tipped hairs.",
         },
         // Question 292
         {
@@ -3659,30 +3600,30 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-293",
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
-            prompt: "Which color groups are recognized in Rex?",
-            options: ["Self, Agouti, Shaded, Tan, Wideband", "Pointed White, Ticked, Harlequin, AOV", "Agouti and Shaded only", "Self only"],
+            prompt: "Which of these is listed as a group in Rex, rather than a single color?",
+            options: ["Broken", "Amber", "Lynx", "Sable"],
             correctIndex: 0,
-            fact: "Rex are shown across five color groups.",
+            fact: "Rex are listed by individual color, and rabbits with broken patterns are entered in the Broken group.",
         },
         // Question 294
         {
             id: "question-294",
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
-            prompt: "Which colors are allowed in Rex?",
-            options: ["Black, Blue, Broken Black, Broken Blue, Broken Chocolate, Broken Lilac, Castor, Chinchilla, Lilac, Opal, Red, White", "Black, Brown, Copper, Fawn, Frosty, Golden, Gray, Light Gray, Magpie, Orange, Sandy, Squirrel, Steel Gray, and Tortoise", "Black and White only, with broken patterns accepted in black but not in any other color", "Red and Blue only"],
+            prompt: "Which of these colors are recognized in Rex?",
+            options: ["Amber, Castor, Himalayan, and Sable", "Copper, Frosty, Orange, and Steel", "Fawn, Golden, Gray, and Squirrel", "Magpie, Sandy, Silver, and Tortoise"],
             correctIndex: 0,
-            fact: "Rex come in 12 recognized colors including broken patterns.",
+            fact: "Rex are recognized in Amber, Black, Blue, Broken, Castor, Chinchilla, Chocolate, Himalayan, Lilac, Lynx, Opal, Otter, Red, Sable, Seal, and White.",
         },
         // Question 295
         {
             id: "question-295",
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
-            prompt: "Which Satin varieties are recognized?",
-            options: ["Black, Blue, Californian, Chinchilla, Chocolate, Copper, Otter, Red, Siamese, White, and Broken", "Black, Blue, Brown, Cream, Fawn, Frosty, Golden, Gray, Lilac, Lynx, Orange, Sandy, Seal, and Steel", "Golden, Lynx, and Tortoise only", "Ruby-Eyed White only"],
+            prompt: "Which of these Satin varieties are recognized?",
+            options: ["Copper, Himalayan, Siamese, and Silver Marten", "Cream, Fawn, Frosty, and Orange", "Golden, Lynx, Opal, and Tortoise", "Castor, Sandy, Seal, and Steel"],
             correctIndex: 0,
-            fact: "In Satins, Californian, Chinchilla, Siamese, and White are accepted color varieties. Broken is a group that includes broken-pattern varieties.",
+            fact: "Satins are recognized in Black, Blue, Broken, Chinchilla, Chocolate, Copper, Himalayan, Lilac, Otter, Red, Siamese, Silver Marten, and White. Silver Marten was added in December 2026.",
         },
         // Question 296
         {
@@ -3739,10 +3680,10 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-301",
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
-            prompt: "Which color groups are recognized in French Lop?",
-            options: ["Agouti, Broken, Self, Shaded, Ticked, Wide Band", "Agouti, Self, Shaded, Tan Pattern, Wide Band", "Pointed White, Tan Pattern, Harlequin, and Self only", "Black, Blue, Chocolate, and Lilac only"],
+            prompt: "Which two patterns are French Lops entered in at shows?",
+            options: ["Solid and Broken", "Self and Shaded", "Agouti and Ticked", "Japanese and Magpie"],
             correctIndex: 0,
-            fact: "French Lops are shown in the Agouti, Broken, Self, Shaded, Ticked, and Wide Band groups. Silvering and Harlequin/Rhinelander patterns are not accepted.",
+            fact: "French Lops are entered as Solid Pattern or Broken Pattern. Their colors include agouti, self, shaded, steel, silver, and tri-color. Otter was added in December 2026.",
         },
         // Question 302
         {
@@ -3971,7 +3912,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
                 "Only Blue",
             ],
             correctIndex: 0,
-            fact: "Coat color is brilliant, rich, deep red, or a tan or chestnut shade with a slate blue undercoat.",
+            fact: "Belgian Hares are shown as Rufus or Tan. The coat is a brilliant, rich, deep red, or a tan or chestnut shade, with a slate blue undercoat.",
         },
         // Question 318
         {
@@ -3979,9 +3920,9 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
             prompt: "Which colors are allowed in Dutch?",
-            options: ["Black, Blue, Chocolate, Gray, Steel, Golden Yellow", "Broken, Castor, Copper, Lynx, Opal, Red, and Squirrel", "White with colored points", "Red and White only"],
+            options: ["Black, Blue, Chinchilla, Chocolate, Golden Yellow, Gray, Lilac, Steel, Tortoise", "Broken, Castor, Copper, Fawn, Lynx, Opal, Orange, Red, Squirrel", "White with colored points", "Red and White only"],
             correctIndex: 0,
-            fact: "Dutch recognize Black, Blue, Chocolate, Gray (Chestnut Agouti), Steel, and Golden Yellow.",
+            fact: "Dutch come in nine recognized colors: Black, Blue, Chinchilla, Chocolate, Golden Yellow, Gray (Chestnut Agouti), Lilac, Steel, and Tortoise.",
         },
         // Question 319
         {
@@ -4030,13 +3971,13 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
         },
         // Question 323
         {
-            id: "question-323",
+            id: "palomino-body-fur",
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
-            prompt: "Which color group are Palomino varieties shown in?",
-            options: ["Golden and Lynx", "Agouti and Self", "Shaded and Tan", "Broken and Ticked"],
+            prompt: "What body type and fur type describe the Palomino?",
+            options: ["Commercial body with flyback fur", "Compact body with rollback fur", "Full-arch body with flyback fur", "Semi-arch body with rollback fur"],
             correctIndex: 0,
-            fact: "Palominos are shown in two varieties, Golden and Lynx.",
+            fact: "Palominos are commercial-type rabbits with flyback fur. Bucks weigh 8-10 lb and does 9-11 lb.",
         },
         // Question 324
         {
@@ -4286,9 +4227,9 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             topic: "Husbandry",
             studyTrack: "intermediate",
             prompt: "What is a fryer or single fryer market rabbit?",
-            options: ["A rabbit under 10 weeks old weighing 3.5-5.5 lb", "A rabbit under 6 months old weighing 5.5-9 lb", "A rabbit over 6 months old weighing over 8 lb", "Any rabbit raised for breeding"],
+            options: ["A rabbit up to 10 weeks old weighing 3.5-5.5 lb", "A rabbit under 6 months old weighing 5.5-9 lb", "A rabbit over 6 months old weighing over 8 lb", "Any rabbit raised for breeding"],
             correctIndex: 0,
-            fact: "A fryer, also called a single fryer, is a market rabbit under 10 weeks of age weighing at least 3.5 lb and no more than 5.5 lb.",
+            fact: "A fryer, also called a single fryer, is a market rabbit no more than 10 weeks old weighing at least 3.5 lb and no more than 5.5 lb.",
         },
         // Question 349
         {
@@ -4750,7 +4691,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             prompt: "What is ringworm?",
             options: ["Hair loss in circumscribed patches, usually on the head", "A small white worm that is usually found near the anus", "A hard, brittle tail caused by a loss of blood circulation", "A white opaque eye lens"],
             correctIndex: 0,
-            fact: "Ringworm causes hair loss in circumscribed patches, usually on the head but sometimes elsewhere. It excludes a rabbit from competition until healed.",
+            fact: "Ringworm is a fungal infection that causes hair loss in circumscribed patches, usually on the head but sometimes elsewhere. It excludes a rabbit from competition until healed.",
         },
         // Question 395
         {

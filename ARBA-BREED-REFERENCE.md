@@ -1,6 +1,6 @@
 # Rabbit-Savvy ARBA Breed and Judging Reference
 
-This document records the project owner's supplied breed specifications and terminology. Use it as the source of truth when updating the question bank.
+This document records the project owner's supplied breed specifications and terminology. Use it as the source of truth when updating the question bank. Varieties were checked against ARBA's January 2026 Breed ID Guide and the varieties ARBA added on December 1, 2026.
 
 ## Class and Terminology
 
@@ -15,28 +15,28 @@ This document records the project owner's supplied breed specifications and term
 ## Body Types and Classes
 
 - Commercial: French Angora 4, American Sable 4, Rex 4, Satin Angora 4, Silver Marten 4, Harlequin 4, Satin 6, Champagne d'Argent 6, American Chinchilla 6, Giant Angora 6, New Zealand 6, Cinnamon 6, Creme d'Argent 6, Palomino 6, Blanc de Hotot 6, Silver Fox 6.
-- Compact: Standard Chinchilla 4, Mini Satin 4, Jersey Wooly 4, Silver 4, Mini Lop 4, Holland Lop 4, Polish 4, Havana 4, Dutch 4, Mini Rex 4, American Fuzzy Lop 4, Dwarf Hotot 4, Lilac 4, Florida White 4, Netherland Dwarf 4, English Angora 4.
-- Semi-arch: Flemish Giant 6, Giant Chinchilla 6, American 6, English Lop 6, Beveren 6.
+- Compact: Standard Chinchilla 4, Mini Satin 4, Jersey Wooly 4, Silver 4, Mini Lop 4, Holland Lop 4, Polish 4, Havana 4, Dutch 4, Mini Rex 4, American Fuzzy Lop 4, Dwarf Hotot 4, Lilac 4, Florida White 4, Netherland Dwarf 4, English Angora 4, Mini Californian 4.
+- Semi-arch: Flemish Giant 6, Giant Chinchilla 6, American 6, English Lop 6, Beveren 6, Velveteen Lop 4.
 - Full-arch: Checkered Giant 6, Rhinelander 4, English Spot 4, Belgian Hare 4, Tan 4, Britannia Petite 4.
-- Cylindrical: Himalayan 4, Czech Frosty 4, Blue Hollister 4.
+- Cylindrical: Himalayan 4, Czech Frosty 4, Blue Holicer 4.
 
 ## Commercial Breeds
 
-- Satin: commercial, satin fur, 6-class; bucks 8.5-10.5 lb, does 9-11 lb. Varieties: Black, Blue, Californian, Chinchilla, Chocolate, Copper, Otter, Red, Siamese, White. Broken is a group. Fine hair shafts and a transparent hair shell create the sheen; body depth approximates width.
-- French Lop: commercial, rollback fur, 6-class; bucks 11 lb+, does 11.5 lb+. Groups: Agouti, Broken, Self, Shaded, Ticked, Wide Band. Silvering and Harlequin/Rhinelander patterns are not accepted. Massive, thick-set body; ears rise from the crown, extend below the chin, and lop vertically toward the head.
+- Satin: commercial, satin fur, 6-class; bucks 8.5-10.5 lb, does 9-11 lb. Varieties: Black, Blue, Chinchilla, Chocolate, Copper, Himalayan, Lilac, Otter, Red, Siamese, Silver Marten, White. Broken is a group. Fine hair shafts and a transparent hair shell create the sheen; body depth approximates width.
+- French Lop: commercial, rollback fur, 6-class; bucks 11 lb+, does 11.5 lb+. Entered as Solid Pattern or Broken Pattern. Colors include agouti, self, shaded, steel, silver, tri-color, and Otter. Massive, thick-set body; ears rise from the crown, extend below the chin, and lop vertically toward the head.
 - French Angora: commercial, wool fur, 4-class; 7.5-10.5 lb. Groups: Agouti, Broken, Pointed White, Self, Shaded, Ticked, Wide Band. No silvered varieties; Broken varieties are accepted. Oval head, erect ears with optional wool on tips, deep rounded body, and wool-covered straight tail.
 - Satin Angora: commercial, wool fur, 4-class; 6.5-9.5 lb. Groups: Agouti, Broken, Pointed White, Self, Shaded, Ticked, Wide Band. Oval head, erect ears with plain or slightly tufted tips.
 - Silver Marten: commercial, flyback fur, 4-class; bucks 6.5-9 lb, does 7-9.5 lb. Varieties: Black, Blue, Chocolate, Lilac, Sable. Markings include eye circles, silver-tipped side hairs, nape triangle and collar, silver-white inner ears and nostrils, and a silver-white X.
 - American Sable: commercial, rollback fur, 4-class. Rich sepia brown on ears, face, back, legs, and upper tail; saddle fades paler.
-- Rex: commercial, rex fur, 4-class; 7.5-9.5 lb. Broad head, erect moderately thick ears, and well-rounded hips with filled loin, rib, and shoulders.
+- Rex: commercial, rex fur, 4-class; bucks 7.5-9.5 lb, does 8-10.5 lb. Varieties: Amber, Black, Blue, Castor, Chinchilla, Chocolate, Himalayan, Lilac, Lynx, Opal, Otter, Red, Sable, Seal, White. Broken is a group. Broad head, erect moderately thick ears, and well-rounded hips with filled loin, rib, and shoulders.
 - Harlequin: commercial, flyback fur, 4-class. Japanese is golden fawn or orange with striped second color; Magpie is white with striped second color.
 - Champagne d'Argent: commercial, flyback fur, 6-class; 9-12 lb. Bluish white coat with evenly distributed jet-black hairs and dark slate-blue undercolor.
 - American Chinchilla: commercial, 6-class; 9-12 lb. Dark slate-blue base, light pearl middle, narrow black top band; narrow jet-black ear lacing.
-- Giant Angora: commercial, wool fur, 6-class; bucks 9.5 lb+, does 10 lb+. Ruby-Eyed White with ruby-red eyes and close V-shaped ears.
+- Giant Angora: commercial, wool fur, 6-class; bucks 9.5 lb+, does 10 lb+. Varieties: Chestnut, Ruby-Eyed White (ruby-red eyes). Close V-shaped ears.
 - New Zealand: commercial, flyback fur, 6-class; bucks 9-11 lb, does 10-12 lb. Black, Blue, Red, and White self varieties plus Broken.
 - Cinnamon: commercial, 6-class; 8.5-11 lb. Rust/cinnamon coat with smoke-gray ticking; rust lap spots, butterfly marking, and dark eye circles.
 - Creme d'Argent: commercial, silver-ticked cream coat; medium body with rounded back and strong straight legs.
-- Californian: commercial, flyback fur, 6-class; 9.5-12 lb. White body with black or chocolate points.
+- Californian: commercial, flyback fur, 6-class; bucks 8-10 lb, does 8.5-10.5 lb. One variety: white body with points as near black as possible; dark sepia that looks almost black is normal.
 - Argente Brun: commercial, flyback fur, 6-class; 8-9.5 lb. Evenly silvered and frosted chocolate brown.
 - Palomino: commercial, flyback fur, 6-class; bucks 8-10 lb, does 9-11 lb. Golden and Lynx varieties.
 - Blanc de Hotot: commercial, rollback fur, 6-class; 8-11 lb. Frosty white coat with dark eye bands.
@@ -46,37 +46,39 @@ This document records the project owner's supplied breed specifications and term
 
 - Lionhead: compact, wool and rollback fur, 4-class; max 3.75 lb. Varieties: Black, Chocolate, Ruby-Eyed White, Seal, Siamese Sable, Smoke Pearl, Tortoise.
 - Standard Chinchilla: compact, 4-class; dark slate-blue base, pearl middle, narrow black top band, and black ear lacing.
-- Mini Satin: compact, satin fur, 4-class; max 4.75 lb. Varieties: Black, Blue, Broken, Chinchilla, Chocolate, Chocolate Agouti, Copper, Himalayan, Opal, Otter, Red, Siamese, Silver Marten, Squirrel, Tortoise, White.
+- Mini Satin: compact, satin fur, 4-class; max 4.75 lb. Varieties: Black, Blue, Broken, Chinchilla, Chocolate, Chocolate Agouti, Copper, Himalayan, Lilac, Lynx, Opal, Otter, Red, Sable, Siamese, Silver Marten, Smoke Pearl, Squirrel, Tortoise, White.
 - Thrianta: compact, rollback fur, 4-class; 4-6 lb.
 - Lilac: compact, rollback fur, 4-class; bucks 5.5-7.5 lb, does 6-8 lb. Medium dove gray with pink tint and blue-gray eyes.
 - Florida White: compact, flyback fur, 4-class; 4-6 lb. Pure white with pink eyes.
 - Netherland Dwarf: compact, rollback fur, 4-class; max 2.5 lb. Groups: Self, Shaded, Agouti, Tan, AOV.
 - English Angora: compact, wool fur, 4-class; 5-7.5 lb. Groups: Agouti, Pointed White, Self, Shaded, Ticked, Wide Band.
-- Jersey Wooly: compact, wool fur, 4-class; max 3.5 lb. Groups: AOV, Broken, Self, Shaded, Tan Pattern.
+- Jersey Wooly: compact, wool fur, 4-class; max 3.5 lb. Groups: Agouti, AOV, Broken, Self, Shaded, Tan Pattern.
 - Silver: compact, flyback fur, 4-class; 4-7 lb. Varieties: Black, Brown, Fawn.
 - Polish: compact, 4-class. Varieties: Black, Blue, Broken, Chocolate, Lilac, Blue-Eyed White, Ruby-Eyed White.
 - Havana: compact, flyback fur, 4-class; max 6.5 lb. Varieties: Black, Blue, Broken, Chocolate, Lilac.
-- Dutch: compact, flyback fur, 4-class; 3.5-5.5 lb. White front half, colored rear half, straight division, and blaze from nose to ears.
+- Dutch: compact, flyback fur, 4-class; 3.5-5.5 lb. Varieties: Black, Blue, Chinchilla, Chocolate, Golden Yellow, Gray, Lilac, Steel, Tortoise. White front half, colored rear half, straight division, and blaze from nose to ears.
 - American Fuzzy Lop: compact, wool fur, 4-class; max 4 lb. Groups: Agouti, Broken, Pointed White, Self, Shaded, Tan Pattern, Wide Band.
 - Dwarf Hotot: compact, rollback fur, 4-class; max 3 lb. Pure white with dark eye bands.
-- Mini Rex: compact, rex fur, 4-class; bucks 3-4.25 lb, does 3.25-4.5 lb. Groups: Self, Shaded, Agouti, Tan, AOV, Broken.
+- Mini Rex: compact, rex fur, 4-class; bucks 3-4.25 lb, does 3.25-4.5 lb. Varieties: Amber, Black, Blue, Blue-Eyed White, Brindle, Castor, Chinchilla, Chocolate, Himalayan, Lilac, Lynx, Opal, Otter, Red, Sable, Sable Marten, Sable Point, Seal, Silver Marten, Smoke Pearl, Smoke Pearl Marten, Tortoise, White. Broken is a group.
 - Mini Lop: compact, rollback fur, 4-class; 4.5-6.5 lb. Groups: Agouti, Broken, Pointed White, Self, Shaded, Ticked, Wide Band.
-- Holland Lop: compact, rollback fur, 4-class; max 4 lb. Groups: Agouti, Broken, Pointed White, Self, Shaded, Tan Pattern, Ticked, Wide Band.
-- Dwarf Papillon: Chocolate variety, compact, flyback fur, 4-class; 2.5-4.25 lb.
+- Holland Lop: compact, rollback fur, 4-class; max 4 lb. Groups: Agouti, Broken, Pointed White, Self, Shaded, Tan Pattern, Ticked, Wide Band. Entered as Solid Pattern or Broken Pattern.
+- Dwarf Papillon: compact, flyback fur, 4-class; 2.5-4.25 lb. Varieties: Black, Blue, Chocolate, Lilac, Tortoise.
+- Mini Californian: compact, flyback fur, 4-class; 4.75-6 lb. One variety: white body with points as near black as possible and pink eyes. Ears over 4 inches are a disqualification. ARBA's 53rd breed, announced in 2026.
 
 ## Cylindrical Breeds
 
 - Himalayan: cylindrical, flyback fur, 4-class; 2.5-4.5 lb. Varieties: Black, Blue, Chocolate, Lilac. Albino with colored points.
 - Czech Frosty: cylindrical, slow rollback fur, 4-class; 6.25-8.25 lb. Frosty variety with sepia-tipped guard hairs producing a dark haze.
-- Blue Hollister: cylindrical, slow rollback fur, 4-class; 5.5-7.25 lb. Blue only.
+- Blue Holicer: cylindrical, slow rollback fur, 4-class; 5.5-7.25 lb. Blue only.
 
 ## Semi-arch Breeds
 
 - Flemish Giant: semi-arch, rollback fur, 6-class; bucks 13 lb+, does 14 lb+. Varieties: Black, Blue, Fawn, Light Gray, Sandy, Steel Gray, White.
 - Giant Chinchilla: semi-arch, flyback fur, 6-class; bucks 12-15 lb, does 13-16 lb. Chinchilla coat banding.
 - American: semi-arch, flyback fur, 6-class; 9-12 lb. Blue and White varieties.
-- English Lop: semi-arch, flyback fur, 6-class; bucks 10 lb+, does 10.5 lb+. Groups: Agouti, Broken, Self, Shaded, Ticked, Wide Band. Ears at least 21 inches tip to tip.
+- English Lop: semi-arch, flyback fur, 6-class; bucks 10 lb+, does 10.5 lb+. Groups: Agouti, Broken, Self, Shaded, Tan Pattern, Ticked, Wide Band. Entered as Solid Pattern or Broken Pattern. Ears at least 21 inches tip to tip.
 - Beveren: semi-arch, rollback fur, 6-class. Black, Blue, and White varieties; V-shaped ears.
+- Velveteen Lop: semi-arch, dense upright fur, 4-class; 5-7 lb. Groups: Agouti, Non-Extension, Pointed White, Self, Shaded, Tan Pattern, Ticked. Solid Pattern only. Ears carried low without a noticeable crown; at least 14 inches tip to tip for seniors, 11 inches for juniors. Recognized October 2026.
 
 ## Full-arch Breeds
 
@@ -84,8 +86,8 @@ This document records the project owner's supplied breed specifications and term
 - Belgian Hare: full-arch, flyback fur, 4-class; 6-9.5 lb. Rich deep red or tan/chestnut coat with slate-blue undercolor; carries body high.
 - English Spot: full-arch, flyback fur, 4-class; 5-8 lb. Black, Blue, Chocolate, Gold, Gray, Lilac, Tortoise; nose spots, eye circles, flank spots, and dorsal stripe.
 - Rhinelander: full-arch, flyback fur, 4-class. Black (black and orange) and Blue (blue and fawn) varieties; both colors equally represented; 8-10 hip spots per side; extra body spots are a disqualification.
-- Tan: full-arch, flyback fur, 4-class; 4.5-5 lb. Black, Blue, Chocolate, Lilac; even tan eye circles and rich tan inner ear lacing.
-- Britannia Petite: full-arch, flyback fur, 4-class; max 2.5 lb. Black, Black Otter, Blue-Eyed White, Broken, Chestnut Agouti, Ruby-Eyed White, Sable Marten, Siamese Sable.
+- Tan: full-arch, flyback fur, 4-class; 4-5.5 lb. Black, Blue, Chocolate, Lilac; even tan eye circles and rich tan inner ear lacing.
+- Britannia Petite: full-arch, flyback fur, 4-class; max 2.5 lb. Black, Blue-Eyed White, Broken, Chestnut Agouti, Himalayan, Otter, Ruby-Eyed White, Sable Marten, Siamese Sable, Tortoise Shell.
 
 ## Detailed Breed Notes
 
@@ -98,7 +100,7 @@ This document records the project owner's supplied breed specifications and term
 - Harlequin: head, ears, and body are well proportioned and gracefully carried; ears are carried in a V shape. Japanese varieties are golden fawn or orange with stripes of a second color; Magpie varieties are white with stripes of a second color. Both have brindled stripes.
 - Champagne d'Argent: ears are well furred and erect. Body is medium length with developed shoulders and hindquarters and good depth; feet and legs are medium-fine boned and straight.
 - American Chinchilla: medium full-faced head with a well-filled jaw on a short neck; large bright, bold eyes and close-set erect ears with narrow jet-black lacing. Body is medium length with a curved topline; legs are medium boned and straight.
-- Giant Angora: oval head close to body and ruby-red, bright, bold eyes. Ears are proportioned to head and body, set on top of the head, and carried in a close V. The body tapers slightly from hindquarters to shoulders and is balanced; legs are medium-heavy boned and the tail is straight and wool covered.
+- Giant Angora: oval head close to body and bright, bold eyes, ruby-red in Ruby-Eyed White. Ears are proportioned to head and body, set on top of the head, and carried in a close V. The body tapers slightly from hindquarters to shoulders and is balanced; legs are medium-heavy boned and the tail is straight and wool covered.
 - New Zealand: full head close to shoulders; dark brown, brown, or pink eyes; medium-thick ears rounded at the tip, set high, and erect. Body is medium length and rounded with a gradual curve to the topline; legs are medium-heavy, straight, and medium length.
 - Cinnamon: medium-length, medium-width head on a short neck; bright, clear, alert eyes; ears with a strong base and rounded tips. Body is medium length with developed shoulders and hindquarters; feet and legs are medium boned.
 - Creme d'Argent: medium-length head close to body; bright, bold, alert eyes; ears with a strong base and rounded tips. Body is medium length with developed shoulders and hindquarters and a rounded back; legs are medium boned, strong, and straight.
@@ -174,7 +176,7 @@ This document records the project owner's supplied breed specifications and term
 - Rollback: gradual return of fur to normal after it is stroked from hindquarters to shoulders; slower than flyback. Flyback: fur quickly returns to its smooth, normal position after the same stroke.
 - Density: number of fur fibers in a given area. Texture: the tactile surface characteristic or feel of fur. Coat: the fur covering of a rabbit. Fur: the hair coat of a rabbit.
 - Pelt: the hide and fur of an animal after removal. Molt: natural shedding of fur. Mats: areas of entangled wool or fur. Matted: wool or fur entangled in a thick mass.
-- Rex: a genetic recessive variation in which upright guard hairs are equal to the regular fur, producing an even coat. Rex guard hairs should not protrude and ideally match the undercoat length. Plush: dense, fine, very soft hair, often describing Rex fur.
+- Rex: a genetic recessive variation in which upright guard hairs are equal to the regular fur, producing an even coat. Rex guard hairs should not protrude and ideally match the undercoat length. Ideal fur length is 5/8 inch; under 1/2 inch or over 7/8 inch is a disqualification. Plush: dense, fine, very soft hair, often describing Rex fur.
 - Satin: a mutation creating greater outer hair-shell translucency, allowing pigment to show clearly and reflect more light. Sheen is the principal bright, natural luster caused by the glass-like translucent guard-hair shell.
 - Guard hair: longer, coarser, protruding coat hair that protects undercoat and gives resilience and wearing quality. Undercoat: short fur partly concealed by guard hairs.
 - Wool: judged as a balanced combination of guard hairs and underwool according to density, texture, and length for each wool breed.
@@ -190,8 +192,8 @@ This document records the project owner's supplied breed specifications and term
 - Buck: an intact male rabbit. Doe: an intact female rabbit.
 - Tattoo: a permanent identification mark in the left ear or both ears; a right-ear tattoo indicates an ARBA-registered rabbit.
 - Lactate: to produce milk. Kindle: the act of giving birth by rabbits.
-- Pedigree: genealogy of male and female ancestors that includes birth date, parents, grandparents, great-grandparents, and may include color, weight, and registration numbers.
-- Fryer or single fryer: market rabbit under 10 weeks old, weighing 3.5-5.5 lb. Roaster: under 6 months old, 5.5-9 lb. Stewer: over 6 months old and over 8 lb.
+- Pedigree: genealogy of male and female ancestors that includes birth date, parents, grandparents, great-grandparents, and may include color, weight, and registration numbers. ARBA registration requires three complete generations: parents, grandparents, and great-grandparents.
+- Fryer or single fryer: market rabbit up to 10 weeks old, weighing 3.5-5.5 lb. Roaster: under 6 months old, 5.5-9 lb. Stewer: over 6 months old and over 8 lb.
 - White toenail: a nail without pigmentation, showing only the pink cast of the blood vessel.
 - Breeder: a person raising a breed or variety to the Standard of Perfection, or a rabbit used primarily to produce offspring.
 - Breed: a class of domestic rabbits that reproduces distinctive characteristics such as fur, markings, shape, and size. Purebred: loosely, a rabbit meeting breed requirements for at least three generations.
@@ -207,7 +209,8 @@ This document records the project owner's supplied breed specifications and term
 
 - Mastitis: inflammation of one or more mammary glands; a disqualification from competition.
 - Simple malocclusion: upper and lower incisors meet evenly without the upper incisors overlapping the lower incisors; a disqualification from competition. Malocclusion is a disqualification.
-- Sore hocks: bruised areas under the hocks that may become infected or abscessed; not considered a disease.
+- Sore hocks: bruised areas under the hocks that may become infected or abscessed; not considered a disease. A disqualification when infected or bleeding, not merely bare.
+- Moon eye or wall eye: a whitish cornea that gives the eye a milky appearance; a disqualification from competition.
 - Splay leg: underdeveloped muscles and ligaments supporting the limbs allow the legs to spread outward. It may be hereditary and is a non-protestable disqualification from competition.
 - Split penis: a large opening extending more than halfway up or down the shaft; it may splay open and resemble a doe's genitalia. It is a disqualification from competition.
 - Disqualification: one or more defects, deformities, or blemishes that render a rabbit ineligible for competition or registration.
