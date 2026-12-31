@@ -37,7 +37,7 @@ const STUDY_PATH_ACCESS = {
     junior: { topics: TOPICS, tracks: ["cloverbud", "junior"] },
     intermediate: { topics: TOPICS, tracks: ["cloverbud", "junior", "intermediate"] },
     senior: { topics: TOPICS, tracks: ["cloverbud", "junior", "intermediate", "senior"] },
-    registrar: { topics: TOPICS, tracks: STUDY_TRACKS },
+    registrar: { topics: TOPICS, tracks: ["senior", "registrar"] },
 };
 
 function validateQuestionBank() {
