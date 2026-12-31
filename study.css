@@ -1261,6 +1261,7 @@ input[type="number"] {
     font-weight: 700;
     letter-spacing: normal;
     line-height: 1.1;
+    text-shadow: 0 0 3px #ffffff, 0 0 6px #ffffff, 0 0 9px #ffffff;
     text-align: center;
     text-transform: none;
     flex-basis: 100%;
