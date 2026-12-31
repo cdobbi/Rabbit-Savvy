@@ -26,7 +26,7 @@ This document records the project owner's supplied breed specifications and term
 - French Lop: commercial, rollback fur, 6-class; bucks 11 lb+, does 11.5 lb+. Groups: Agouti, Broken, Self, Shaded, Ticked, Wide Band. Silvering and Harlequin/Rhinelander patterns are not accepted. Massive, thick-set body; ears rise from the crown, extend below the chin, and lop vertically toward the head.
 - French Angora: commercial, wool fur, 4-class; 7.5-10.5 lb. Groups: Agouti, Broken, Pointed White, Self, Shaded, Ticked, Wide Band. No silvered varieties; Broken varieties are accepted. Oval head, erect ears with optional wool on tips, deep rounded body, and wool-covered straight tail.
 - Satin Angora: commercial, wool fur, 4-class; 6.5-9.5 lb. Groups: Agouti, Broken, Pointed White, Self, Shaded, Ticked, Wide Band. Oval head, erect ears with plain or slightly tufted tips.
-- Silver Marten: commercial, flyback fur, 4-class; bucks 6.5-9 lb, does 7-9.5 lb. Varieties: Black, Blue, Chocolate, Sable. Markings include eye circles, silver-tipped side hairs, nape triangle and collar, silver-white inner ears and nostrils, and a silver-white X.
+- Silver Marten: commercial, flyback fur, 4-class; bucks 6.5-9 lb, does 7-9.5 lb. Varieties: Black, Blue, Chocolate, Lilac, Sable. Markings include eye circles, silver-tipped side hairs, nape triangle and collar, silver-white inner ears and nostrils, and a silver-white X.
 - American Sable: commercial, rollback fur, 4-class. Rich sepia brown on ears, face, back, legs, and upper tail; saddle fades paler.
 - Rex: commercial, rex fur, 4-class; 7.5-9.5 lb. Broad head, erect moderately thick ears, and well-rounded hips with filled loin, rib, and shoulders.
 - Harlequin: commercial, flyback fur, 4-class. Japanese is golden fawn or orange with striped second color; Magpie is white with striped second color.
@@ -40,11 +40,11 @@ This document records the project owner's supplied breed specifications and term
 - Argente Brun: commercial, flyback fur, 6-class; 8-9.5 lb. Evenly silvered and frosted chocolate brown.
 - Palomino: commercial, flyback fur, 6-class; bucks 8-10 lb, does 9-11 lb. Golden and Lynx varieties.
 - Blanc de Hotot: commercial, rollback fur, 6-class; 8-11 lb. Frosty white coat with dark eye bands.
-- Silver Fox: commercial, standing fur, 6-class; bucks 9-11 lb, does 10-12 lb. Jet black coat, dark slate undercoat, and evenly interspersed white-tipped hairs.
+- Silver Fox: commercial, standing fur, 6-class; bucks 9-11 lb, does 10-12 lb. Varieties: Black, Chocolate. Black has a jet black coat with a dark slate undercoat; white-tipped hairs are evenly interspersed.
 
 ## Compact Breeds
 
-- Lionhead: compact, wool and rollback fur, 4-class; max 3.75 lb. Listed varieties: Seal, Siamese Sable, Tortoise.
+- Lionhead: compact, wool and rollback fur, 4-class; max 3.75 lb. Varieties: Black, Chocolate, Ruby-Eyed White, Seal, Siamese Sable, Smoke Pearl, Tortoise.
 - Standard Chinchilla: compact, 4-class; dark slate-blue base, pearl middle, narrow black top band, and black ear lacing.
 - Mini Satin: compact, satin fur, 4-class; max 4.75 lb. Varieties: Black, Blue, Broken, Chinchilla, Chocolate, Chocolate Agouti, Copper, Himalayan, Opal, Otter, Red, Siamese, Silver Marten, Squirrel, Tortoise, White.
 - Thrianta: compact, rollback fur, 4-class; 4-6 lb.

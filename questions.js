@@ -250,7 +250,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             prompt: "When should you place a nest box for a pregnant doe?",
             options: ["The day breeding happens", "About 7 days before the due date", "After you see kits born"],
             correctIndex: 1,
-            fact: "Provide a box and straw or hay and allow the doe to line it herself.",
+            fact: "Provide a box and straw or hay about 7 days before the due date, and allow the doe to line it herself.",
         },
 
         // Genetics section continues unchanged…
@@ -426,10 +426,10 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             topic: "Husbandry",
             studyTrack: "junior",
             prompt: "When should medium-breed kits typically be weaned?",
-            options: ["2–3 weeks", "6–7 weeks", "10–12 weeks"],
+            options: ["1–2 weeks", "3–8 weeks", "10–12 weeks"],
             correctIndex: 1,
             fact:
-                "Weaning at six weeks lets kits eat pellets well while still benefiting from the doe's immunity.",
+                "Kits are weaned between 3 and 8 weeks old, once they are eating pellets well on their own.",
         },
         // Question 43
         {
@@ -730,7 +730,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             options: ["21 days", "31 days", "42 days"],
             correctIndex: 1,
             fact:
-                "Most does kindle at about 31 days, so nest boxes go in around day 28.",
+                "Most does kindle at about 31 days, so nest boxes go in around day 24.",
         },
         // Question 69
         {
@@ -794,13 +794,13 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             studyTrack: "intermediate",
             prompt: "Meat-pen fryers are typically shown at what individual weight range?",
             options: [
-                "3.0–3.5 lb (1.4–1.6 kg)",
-                "4.5–5.5 lb (2.0–2.5 kg)",
+                "2.0–3.0 lb (0.9–1.4 kg)",
+                "3.5–5.5 lb (1.6–2.5 kg)",
                 "6.5–7.0 lb (3.0–3.2 kg)",
             ],
             correctIndex: 1,
             fact:
-                "Uniform fryers around five pounds show prime muscling and dress out efficiently.",
+                "Each rabbit in a meat pen must be no more than 10 weeks old and weigh 3.5 to 5.5 lb. A pen is three rabbits of the same breed and variety.",
         },
         // Question 75
         {
@@ -855,11 +855,11 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             options: [
                 "At birth",
                 "At 10 days old",
-                "A few days before kindling",
+                "About a week before kindling",
                 "After kits open their eyes",
             ],
             correctIndex: 2,
-            fact: "Placing the nest box 2–3 days before kindling gives the doe time to prepare it with fur and hay.",
+            fact: "Placing the nest box about 7 days before kindling gives the doe time to prepare it with fur and hay.",
         },
         // Question 80
         {
@@ -884,12 +884,12 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             prompt: "How old are rabbits when they first open their eyes?",
             options: [
                 "3–4 days",
-                "7–10 days",
+                "8–10 days",
                 "14–16 days",
                 "21 days",
             ],
             correctIndex: 1,
-            fact: "Newborn kits open their eyes around 7–10 days old as their eyelids develop.",
+            fact: "Newborn kits open their eyes around 8–10 days old as their eyelids develop.",
         },
         // Question 82
         {
@@ -941,11 +941,11 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             options: [
                 "20, Lionhead",
                 "50, Lionhead",
-                "50+, Lionhead",
+                "50+, Velveteen Lop",
                 "100, Flemish Giant",
             ],
             correctIndex: 2,
-            fact: "The standard recognizes over 50 breeds, with Lionhead being one of the most recently accepted breeds.",
+            fact: "ARBA recognizes more than 50 breeds. The Velveteen Lop is the newest, recognized in October 2026.",
         },
         // Question 86
         {
@@ -1081,7 +1081,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
                 "At 8 weeks",
             ],
             correctIndex: 2,
-            fact: "Remove the nest box at 3–4 weeks when kits are weaned and eating pellets independently.",
+            fact: "Remove the nest box at 3–4 weeks, when kits are moving around and starting to eat pellets. Weaning can happen any time from 3 to 8 weeks.",
         },
         // Question 96
         {
@@ -1308,13 +1308,13 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             studyTrack: "junior",
             prompt: "Which breed was most recently added to the Standard of Perfection?",
             options: [
-                "Lionhead",
+                "Velveteen Lop",
                 "Silver Marten",
                 "Harlequin",
                 "Champagne d'Argent",
             ],
             correctIndex: 0,
-            fact: "Lionhead was among the most recently accepted breeds in The standard's Standard of Perfection.",
+            fact: "ARBA recognized the Velveteen Lop in October 2026. It is known for its long lopped ears and plush fur.",
         },
         // Question 114
         {
@@ -1329,7 +1329,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
                 "aa B_ C_ D_ E_",
             ],
             correctIndex: 0,
-            fact: "Blue coloring results from the chocolate allele combined with dilution (dd).",
+            fact: "Blue is black plus dilution. The rabbit has the black gene (B_), and two dilute genes (dd) soften the black to blue.",
         },
         // Question 115
         {
@@ -1646,7 +1646,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
                 "Californian",
             ],
             correctIndex: 0,
-            fact: "Rex breeds have short, plush fur with no guard hairs, giving a velvet-like texture.",
+            fact: "Rex breeds have short, plush fur. Their guard hairs are very short and even with the rest of the coat, giving a velvet-like texture.",
         },
         // Question 139
         {
@@ -1848,12 +1848,12 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             prompt: "Who is authorized to issue registration numbers?",
             options: [
                 "Any breeder",
-                "The Registrar",
-                "Show secretary",
-                "Judge only",
+                "The ARBA office",
+                "The show secretary",
+                "The judge",
             ],
             correctIndex: 1,
-            fact: "Only authorized registrars can issue official registration certificates.",
+            fact: "A registrar examines the rabbit and completes the application. The ARBA office then issues the registration number.",
         },
         // Question 153
         {
@@ -1898,12 +1898,12 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             prompt: "Who can issue a Grand Champion certificate?",
             options: [
                 "Any breeder",
-                "An Registrar",
-                "Show secretary only",
-                "Judge only",
+                "The ARBA office",
+                "The show secretary",
+                "The judge",
             ],
             correctIndex: 1,
-            fact: "Only registrars are authorized to issue Grand Champion certificates.",
+            fact: "The owner sends the qualifying legs to the ARBA office, which issues the Grand Champion certificate.",
         },
         // Disqualifications - Eye Color
         // Question 157
@@ -1997,14 +1997,14 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
                 "Normal",
             ],
             correctIndex: 0,
-            fact: "Satin fur has hollow hair shafts that refract light, creating a lustrous sheen.",
+            fact: "Satin hair has a finer shaft and a more transparent outer shell, so it reflects more light and creates a lustrous sheen.",
         },
         // Question 164
         {
             id: "question-164",
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
-            prompt: "Which fur type is unique for having no guard hairs?",
+            prompt: "Which fur type has very short guard hairs that are even with the rest of the coat?",
             options: [
                 "Rex",
                 "Satin",
@@ -2012,7 +2012,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
                 "Normal",
             ],
             correctIndex: 0,
-            fact: "Rex fur lacks guard hairs, creating a uniform plush texture.",
+            fact: "Rex guard hairs are short, upright, and the same length as the rest of the fur, creating a uniform plush texture.",
         },
 
         // Breed Judging Specialties
@@ -2176,7 +2176,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             prompt: "A rabbit has three qualifying show legs but is not yet registered. Can it be a Grand Champion?",
             options: ["Yes, as soon as it has three legs", "No, it must be registered first", "Only if it is shown again", "Only if tattooed twice"],
             correctIndex: 1,
-            fact: "A rabbit must be registered before show legs count toward Grand Champion status.",
+            fact: "Legs earned before registration count, but the rabbit must be registered before it can become a Grand Champion.",
         },
         // Question 178
         {
@@ -2648,8 +2648,8 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             id: "question-210",
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
-            prompt: "Which Lionhead varieties were listed?",
-            options: ["Seal, Siamese Sable, and Tortoise", "Black, Blue, Chocolate, and Lilac", "Golden and Lynx", "Ruby-Eyed White only"],
+            prompt: "Which Lionhead varieties are recognized?",
+            options: ["Black, Chocolate, Ruby-Eyed White, Seal, Siamese Sable, Smoke Pearl, Tortoise", "Black, Blue, Chocolate, and Lilac", "Broken, Chestnut, Fawn, Golden, Lynx, Opal, Orange, Red, Squirrel, and Steel", "Ruby-Eyed White only"],
             correctIndex: 0,
             fact: "The Lionhead has a short, compact, well-rounded body with broad, well-filled shoulders and chest. Its bold head and erect ears are well set, though the ears need not touch.",
         },
@@ -3394,7 +3394,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
             prompt: "Which varieties are recognized in the Silver Marten?",
-            options: ["Black, Blue, Chocolate, Sable", "Black, Blue, Fawn, Tortoise", "Black, Golden, Lynx, and White", "White and Red"],
+            options: ["Black, Blue, Chocolate, Lilac, Sable", "Black, Blue, Cream, Fawn, Tortoise", "Black, Golden, Lynx, and White", "White and Red"],
             correctIndex: 0,
             fact: "Silver Martens are commercial-type, flyback-furred, 4-class rabbits. Bucks weigh 6.5-9 lb and does 7-9.5 lb; their markings include eye circles, silver-tipped side hairs, a nape triangle and collar, silver-white inner ears and nostrils, and a silver-white X.",
         },
@@ -3524,7 +3524,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
             prompt: "What combination identifies the Silver Fox coat?",
-            options: ["Jet black with evenly interspersed white-tipped hairs", "Bluish white with evenly distributed jet-black hairs", "White with an orange cast and a light silver ticking", "Rich sepia brown on the face, fading to a pale saddle"],
+            options: ["Black or chocolate with evenly interspersed white-tipped hairs", "Bluish white with evenly distributed jet-black hairs", "White with an orange cast and a light silver ticking", "Rich sepia brown on the face, fading to a pale saddle"],
             correctIndex: 0,
             fact: "Silver Foxes are 6-class commercial rabbits with standing fur. Bucks weigh 9-11 lb and does 10-12 lb; they have a medium-length body with a curved topline and well-filled shoulders, rib section, and hindquarters.",
         },
@@ -3700,29 +3700,29 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
             prompt: "Which color groups are recognized in English Angora?",
-            options: ["Self, Agouti, Shaded, Tan, Wideband", "Frosty, Harlequin, Marten, Steel, AOV", "Agouti and Shaded only", "Self only"],
+            options: ["Agouti, Pointed White, Self, Shaded, Ticked, Wide Band", "Frosty, Harlequin, Marten, Steel, Tan Pattern, and AOV", "Agouti and Shaded only", "Self only"],
             correctIndex: 0,
-            fact: "English Angoras are shown across five color groups.",
+            fact: "English Angoras are recognized in six color groups: Agouti, Pointed White, Self, Shaded, Ticked, and Wide Band.",
         },
         // Question 298
         {
             id: "question-298",
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
-            prompt: "Which colors are allowed in English Angora?",
-            options: ["Black, Blue, Broken Black, Broken Blue, Broken Chocolate, Broken Lilac, Castor, Chocolate, Lilac, Opal, Red, White", "Brown, Copper, Cream, Frosty, Golden, Gray, Japanese, Light Gray, Magpie, Orange, Rufus, Sandy, Silver, and Squirrel", "Black and White only, with broken patterns accepted in black but not in any other color", "Red and Blue only"],
+            prompt: "Which of these is not a recognized color group in English Angora?",
+            options: ["Broken", "Agouti", "Shaded", "Wide Band"],
             correctIndex: 0,
-            fact: "English Angoras come in 12 recognized colors.",
+            fact: "English Angora groups are Agouti, Pointed White, Self, Shaded, Ticked, and Wide Band. French Angoras and Satin Angoras have a Broken group.",
         },
         // Question 299
         {
             id: "question-299",
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
-            prompt: "Which color groups are recognized in Lionhead?",
-            options: ["Self, Agouti, Shaded, Tan, Wideband", "Frosty, Harlequin, Marten, Steel, AOV", "Agouti and Shaded only", "Broken only"],
+            prompt: "Which color group do Seal, Siamese Sable, and Tortoise Lionheads belong to?",
+            options: ["Shaded", "Agouti", "Self", "Tan Pattern"],
             correctIndex: 0,
-            fact: "Lionheads are shown across five color groups.",
+            fact: "Seal, Siamese Sable, Smoke Pearl, and Tortoise are shaded colors. Lionheads also come in Black, Chocolate, and Ruby-Eyed White.",
         },
         // Question 300
         {
@@ -3730,9 +3730,9 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
             prompt: "Which colors are allowed in Lionhead?",
-            options: ["Black, Blue, Broken Black, Broken Blue, Broken Chocolate, Broken Lilac, Castor, Chocolate, Lilac, Opal, Red, Sable, White", "Brown, Copper, Cream, Frosty, Golden, Gray, Japanese, Light Gray, Magpie, Orange, Rufus, Sandy, Silver, Squirrel, and Steel", "Black and White only, with broken patterns accepted in black but not in any other color", "Red and Blue only"],
+            options: ["Black, Chocolate, Ruby-Eyed White, Seal, Siamese Sable, Smoke Pearl, Tortoise", "Brown, Copper, Cream, Frosty, Golden, Gray, Japanese, Light Gray, Magpie, Orange, Rufus, Sandy, Silver, Squirrel, and Steel", "Black and White only, with broken patterns accepted in black but not in any other color", "Red and Blue only"],
             correctIndex: 0,
-            fact: "Lionheads come in 13 recognized colors.",
+            fact: "Lionheads come in seven recognized varieties: Black, Chocolate, Ruby-Eyed White, Seal, Siamese Sable, Smoke Pearl, and Tortoise.",
         },
         // Question 301
         {
@@ -3785,9 +3785,9 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
             prompt: "Which colors are allowed in Standard Chinchilla?",
-            options: ["Gray with dark ears and nose", "Solid black with a white belly", "Red and White", "Blue only"],
+            options: ["Slate blue base, pearl middle, and a narrow black top edge", "Solid black from the skin up, with a bright white belly", "Red patches on white, with a dark stripe down the back", "Blue only"],
             correctIndex: 0,
-            fact: "Standard Chinchillas have the distinctive chinchilla coloration.",
+            fact: "Standard Chinchillas come in one color. Each hair is dark slate blue at the base, pearl in the middle, and has a very narrow black top edge.",
         },
         // Question 306
         {
@@ -3810,9 +3810,9 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
             prompt: "Which colors are allowed in Silver Marten?",
-            options: ["Black, Blue, Chocolate, Lilac with silver ticking", "Castor, Fawn, Opal, Orange with rusty red ticking", "White with colored points on the ears, nose, and feet", "Only Red"],
+            options: ["Black, Blue, Chocolate, Lilac, Sable with silver ticking", "Castor, Fawn, Lynx, Opal, Orange with rusty red ticking", "White with colored points on the ears, nose, and feet", "Only Red"],
             correctIndex: 0,
-            fact: "Silver Martens come in four base colors all with silvering.",
+            fact: "Silver Martens come in five varieties, all with silver-tipped side hairs: Black, Blue, Chocolate, Lilac, and Sable.",
         },
         // Question 308
         {
@@ -3877,9 +3877,9 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
             prompt: "Which colors are allowed in Silver Fox?",
-            options: ["Jet black, slate undercoat, and white-tipped hairs", "Rich red with a slate undercoat and orange-tipped hairs", "White with black points on the ears, nose, and feet", "Chinchilla with a pearl middle band and black ticking"],
+            options: ["Black or chocolate, with white-tipped hairs", "Rich red with a slate undercoat and orange-tipped hairs", "White with black points on the ears, nose, and feet", "Chinchilla with a pearl middle band and black ticking"],
             correctIndex: 0,
-            fact: "Silver Foxes come in four base colors with distinctive silvering.",
+            fact: "Silver Foxes come in Black and Chocolate, with white-tipped hairs spread evenly through the coat.",
         },
         // Question 312
         {
@@ -4004,9 +4004,9 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
             prompt: "Which colors are allowed in Himalayan?",
-            options: ["Black, Blue, Blue-eyed White, Ruby-eyed White, Chocolate, Lilac", "Broken, Castor, Chinchilla, Copper, Opal, Red, Siamese, and Steel", "Black and White only", "Agouti and Red only"],
+            options: ["Black, Blue, Chocolate, Lilac", "Castor, Chinchilla, Copper, Opal", "Black and White only", "Agouti and Red only"],
             correctIndex: 0,
-            fact: "Himalayans come in six recognized colors.",
+            fact: "Himalayans come in four recognized colors: Black, Blue, Chocolate, and Lilac. The color shows on the ears, nose, tail, and feet.",
         },
         // Question 321
         {
@@ -4016,7 +4016,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             prompt: "Which color group are Checkered Giant varieties shown in?",
             options: ["Marked", "Agouti", "Self", "Broken"],
             correctIndex: 0,
-            fact: "Checkered Giants are a marked/checkerboard pattern group.",
+            fact: "Checkered Giants are a marked breed, shown in Black and Blue.",
         },
         // Question 322
         {
@@ -4024,9 +4024,9 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             topic: "Breeds & Judging",
             studyTrack: "intermediate",
             prompt: "Which colors are allowed in Checkered Giant?",
-            options: ["Black and White, Blue and White checkerboard", "Chocolate and White, Lilac and White checkerboard", "White with no markings", "Red and White only"],
+            options: ["White with Black or Blue markings", "White with Chocolate or Lilac markings", "White with no markings", "Red and White only"],
             correctIndex: 0,
-            fact: "Checkered Giants feature alternating squares of color and white.",
+            fact: "Checkered Giants are shown in Black and Blue. Their markings include a butterfly, eye circles, cheek spots, a dorsal stripe, and two spots on each side.",
         },
         // Question 323
         {
@@ -4446,7 +4446,7 @@ globalThis.RABBIT_SAVVY_QUESTION_DATA = (() => {
             topic: "Husbandry",
             studyTrack: "intermediate",
             prompt: "What is gestation?",
-            options: ["The period from conception to birth, usually about 31 days", "The period from birth to weaning, usually about 6 to 7 weeks", "The act of producing milk", "The process of registration"],
+            options: ["The period from conception to birth, usually about 31 days", "The period from birth to weaning, usually about 3 to 8 weeks", "The act of producing milk", "The process of registration"],
             correctIndex: 0,
             fact: "Gestation is the length of time between conception and birth, usually about 31 days in rabbits.",
         },
