@@ -13,7 +13,7 @@ const PLAYERS_STORAGE_KEY = "rabbitSavvyPlayers";
 const PREFERENCES_STORAGE_KEY = "rabbitSavvyPreferences";
 const TEXT_SIZE_STORAGE_KEY = "rabbitSavvyTextSize";
 const RECENT_QUESTION_LIMIT = 120;
-const FALLBACK_PRICE = "$39.99";
+const FALLBACK_PRICE = "$24.99";
 // The Android build sets this in app-config.js. The website stays free until the Google Play launch.
 const PURCHASES_ENABLED = globalThis.RABBIT_SAVVY_STORE_BUILD === true;
 

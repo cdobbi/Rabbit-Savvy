@@ -39,7 +39,7 @@ npm run android:sync:beta
 Before Play submission:
 
 - Host [privacy-policy.html](privacy-policy.html) at a permanent public HTTPS URL.
-- Create the one-time `full_question_bank` product in Play Console at $39.99 and test purchase and Restore Purchase on a physical Android device using an internal testing track.
+- Create the one-time `full_question_bank` product in Play Console at $24.99 and test purchase and Restore Purchase on a physical Android device using an internal testing track.
 - Configure a signing key outside this repository and produce a signed `.aab`.
 - Complete the artwork in [store-listing/assets/README.md](store-listing/assets/README.md).
 
