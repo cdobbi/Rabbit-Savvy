@@ -8,34 +8,9 @@ const LAST_WALLPAPER_STORAGE_KEY = "rabbitHusbandryLastWallpaper";
 const FULL_ACCESS_STORAGE_KEY = "rabbitHusbandryFullAccess";
 const FULL_ACCESS_PRODUCT_ID = "full_question_bank";
 const TUTORIAL_SEEN_STORAGE_KEY = "rabbitHusbandryTutorialSeen";
+const SAVED_ROUND_STORAGE_KEY = "rabbitHusbandrySavedRound";
 const RECENT_QUESTION_LIMIT = 120;
 const TEMPORARY_FREE_ACCESS = true;
-
-function inferTopic(question) {
-    const text = `${question.prompt} ${question.fact || ""}`.toLowerCase();
-    if (/gene|genotype|allele|agouti|chinchilla|vienna|rufus|harlequin|brindling|broken pattern|charlie/.test(text)) return "Genetics";
-    if (/arba|registration|tattoo|pedigree|meat-pen|meat pen/.test(text)) return "ARBA Procedures";
-    if (/pasteurella|snuffles|rhdv|contagious|quarantine|biofilm/.test(text)) return "Health & Biosecurity";
-    if (/body type|fur type|moon eye|breed|pose|dutch rabbit|flemish/.test(text)) return "Breeds & Judging";
-    return "Husbandry";
-}
-
-function inferStudyTrack(question) {
-    const text = `${question.prompt} ${question.fact || ""}`.toLowerCase();
-    if (/arba|registration|tattoo|pedigree|meat-pen|meat pen/.test(text)) {
-        return "registrar";
-    }
-    if (/pasteurella|snuffles|rhdv|contagious|quarantine|palpate|homozygous|heterozygous|genotype|allele|vienna|charlie/.test(text)) {
-        return "senior";
-    }
-    if (/gene|agouti|chinchilla|rufus|harlequin|brindling|kindling|gestation|breeding record|body type|moon eye|full-arch|fur type|dutch rabbit/.test(text)) {
-        return "intermediate";
-    }
-    if (/daily diet|fresh water|lift a show rabbit|daily observation|wire floors|trim nails/.test(text)) {
-        return "cloverbud";
-    }
-    return "junior";
-}
 
 const sourceQuestions = [...allQuestions, ...scenarioQuestions];
 const latestQuestionByPrompt = new Map();
@@ -43,12 +18,9 @@ sourceQuestions.forEach((question) => latestQuestionByPrompt.set(question.prompt
 
 const questionBank = sourceQuestions
     .filter((question) => latestQuestionByPrompt.get(question.prompt) === question)
-    .map((question, index) => ({
+    .map((question) => ({
         ...question,
-        id: question.id || `question-${index + 1}`,
-        topic: question.topic || inferTopic(question),
-        studyTrack: question.studyTrack || inferStudyTrack(question),
-        source: question.source || (inferTopic(question) === "ARBA Procedures" ? "Practice question | ARBA procedures" : "Practice question | General husbandry guidance"),
+        source: question.source || (question.topic === "ARBA Procedures" ? "Practice question | ARBA procedures" : "Practice question | General husbandry guidance"),
         reviewStatus: question.reviewStatus || "Practice content - verify current guidance",
     }));
 
@@ -110,6 +82,8 @@ const summaryList = document.getElementById("summary-list");
 const readiness = document.getElementById("readiness");
 const historySection = document.getElementById("study-history");
 const historySummary = document.getElementById("history-summary");
+const topicScores = document.getElementById("topic-scores");
+const topicScoreRows = document.getElementById("topic-score-rows");
 const studyMode = document.getElementById("study-mode");
 const roundSize = document.getElementById("round-size");
 const studyTrack = document.getElementById("study-track");
@@ -151,6 +125,7 @@ let currentScore = 0;
 let waitingForNext = false;
 let roundComplete = false;
 let roundPaused = false;
+let roundMode = "learn";
 let celebrationTimeoutId;
 const betaFullAccess = false;
 let hasFullAccess = TEMPORARY_FREE_ACCESS || localStorage.getItem(FULL_ACCESS_STORAGE_KEY) === "true";
@@ -423,13 +398,111 @@ function shuffleOptions(question) {
         const randomIndex = Math.floor(Math.random() * (index + 1));
         [entries[index], entries[randomIndex]] = [entries[randomIndex], entries[index]];
     }
-    return { ...question, options: entries.map((entry) => entry.text), correctIndex: entries.findIndex((entry) => entry.index === question.correctIndex) };
+    return arrangeOptions(question, entries.map((entry) => entry.index));
+}
+
+function arrangeOptions(question, optionOrder) {
+    return {
+        ...question,
+        optionOrder,
+        options: optionOrder.map((index) => question.options[index]),
+        correctIndex: optionOrder.indexOf(question.correctIndex),
+    };
+}
+
+function clearSavedRound() { localStorage.removeItem(SAVED_ROUND_STORAGE_KEY); }
+
+function saveRound() {
+    if (!answersLog.length || roundComplete) return;
+    localStorage.setItem(SAVED_ROUND_STORAGE_KEY, JSON.stringify({
+        mode: roundMode,
+        questions: questions.map(({ id, optionOrder }) => ({ id, optionOrder })),
+        answers: answersLog.map(({ selectedIndex, confidence }) => ({ selectedIndex, confidence })),
+        currentIndex,
+    }));
+}
+
+function readSavedRound() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(SAVED_ROUND_STORAGE_KEY) || "null");
+        if (!saved) return null;
+        const available = new Map(availableQuestions().map((question) => [question.id, question]));
+        const savedQuestions = saved.questions.map(({ id, optionOrder }) => {
+            const question = available.get(id);
+            const orderIsValid = question
+                && optionOrder.length === question.options.length
+                && question.options.every((_, index) => optionOrder.includes(index));
+            if (!orderIsValid) throw new Error("The question bank changed since this round was saved.");
+            return arrangeOptions(question, optionOrder);
+        });
+        const answered = saved.answers.length;
+        const positionIsValid = Number.isInteger(saved.currentIndex)
+            && saved.currentIndex >= 0
+            && saved.currentIndex < savedQuestions.length
+            && (answered === saved.currentIndex || answered === saved.currentIndex + 1);
+        if (!answered || !positionIsValid || !["learn", "exam", "review"].includes(saved.mode)) throw new Error("The saved round is incomplete.");
+        const answers = saved.answers.map(({ selectedIndex, confidence }, index) => ({
+            ...savedQuestions[index],
+            selectedIndex,
+            confidence,
+            isCorrect: selectedIndex === savedQuestions[index].correctIndex,
+        }));
+        return { mode: saved.mode, questions: savedQuestions, answers, currentIndex: saved.currentIndex };
+    } catch {
+        clearSavedRound();
+        return null;
+    }
+}
+
+function resumeSavedRound() {
+    const saved = readSavedRound();
+    if (!saved) return false;
+    ({ mode: roundMode, questions, answers: answersLog, currentIndex } = saved);
+    currentScore = answersLog.filter((entry) => entry.isCorrect).length;
+    roundComplete = false;
+    roundPaused = false;
+    setRandomBackground();
+    renderQuestion();
+    if (answersLog.length > currentIndex) {
+        const answer = answersLog[currentIndex];
+        const confidenceInput = document.querySelector(`input[name="confidence"][value="${answer.confidence}"]`);
+        if (confidenceInput) confidenceInput.checked = true;
+        showAnswerResult(questions[currentIndex], answer);
+    }
+    feedback.textContent = "Welcome back! Your round is right where you left it.";
+    return true;
 }
 
 function updateStatsDisplay() {
     statsElement.textContent = `Best: ${stats.bestScore} | Rounds: ${stats.gamesPlayed} | Questions to review: ${stats.misses.length}`;
     const recent = stats.history.slice(-5);
     historySummary.textContent = recent.length ? `Recent scores: ${recent.map((round) => `${round.score}/${round.total}`).join(" | ")}` : "Complete a round to begin building your study history.";
+    renderTopicScores();
+}
+
+function renderTopicScores() {
+    const rows = TOPICS.filter((topic) => stats.topicResults[topic]?.total).map((topic) => {
+        const { correct, total } = stats.topicResults[topic];
+        const row = document.createElement("tr");
+        const heading = document.createElement("th");
+        heading.scope = "row";
+        heading.textContent = topic;
+        row.appendChild(heading);
+        [`${correct} of ${total}`, `${Math.round((correct / total) * 100)}%`].forEach((text) => {
+            const cell = document.createElement("td");
+            cell.textContent = text;
+            row.appendChild(cell);
+        });
+        return row;
+    });
+    topicScoreRows.replaceChildren(...rows);
+    topicScores.hidden = !rows.length;
+}
+
+function updateScoreDisplay() {
+    score.textContent = roundMode === "exam" && !roundComplete
+        ? `Answered: ${answersLog.length} / ${questions.length}`
+        : `Score: ${currentScore} / ${questions.length}`;
 }
 
 function setAnswerLocked(locked) {
@@ -443,7 +516,7 @@ function resetConfidence() {
 function renderQuestion() {
     const question = questions[currentIndex];
     const activeTopic = topicKey(question.topic);
-    progress.textContent = `Question ${currentIndex + 1} | ${currentMode() === "exam" ? "Exam Mode" : currentMode() === "review" ? "Review Mode" : "Learn Mode"}`;
+    progress.textContent = `Question ${currentIndex + 1} | ${roundMode === "exam" ? "Exam Mode" : roundMode === "review" ? "Review Mode" : "Learn Mode"}`;
     questionCard.dataset.topic = activeTopic;
     topicFilters.dataset.activeTopic = activeTopic;
     questionText.textContent = question.prompt;
@@ -460,7 +533,7 @@ function renderQuestion() {
     feedback.textContent = "";
     feedback.className = "";
     resetConfidence();
-    score.textContent = `Score: ${currentScore} / ${questions.length}`;
+    updateScoreDisplay();
     waitingForNext = false;
     setAnswerLocked(false);
     updateActionButtons();
@@ -472,31 +545,34 @@ function selectedConfidence() {
 }
 
 function addExplanation(question, selectedIndex, isCorrect) {
-    if (currentMode() === "exam") return;
+    if (roundMode === "exam") return;
     factBox.textContent = isCorrect
         ? question.fact || ""
         : `The best answer is “${question.options[question.correctIndex]}.” ${question.fact || ""}`;
 }
 
 function submitAnswer(selectedIndex) {
-    if (waitingForNext || roundComplete || roundPaused) return;
+    if (!questions.length || waitingForNext || roundComplete || roundPaused) return;
     const question = questions[currentIndex];
     if (selectedIndex < 0 || selectedIndex >= question.options.length) {
         feedback.textContent = "Choose one of the available answers.";
         return;
     }
     const isCorrect = selectedIndex === question.correctIndex;
-    answersLog.push({ ...question, selectedIndex, isCorrect, confidence: selectedConfidence() });
-    if (isCorrect) {
-        currentScore += 1;
-        playCelebration();
-    } else {
-        stopCelebration();
-    }
-    feedback.textContent = "";
+    const answer = { ...question, selectedIndex, isCorrect, confidence: selectedConfidence() };
+    answersLog.push(answer);
+    if (isCorrect) currentScore += 1;
+    if (isCorrect && roundMode !== "exam") playCelebration();
+    else stopCelebration();
+    showAnswerResult(question, answer);
+    saveRound();
+}
+
+function showAnswerResult(question, { selectedIndex, isCorrect }) {
+    feedback.textContent = roundMode === "exam" ? "Answer saved. Your results come at the end." : "";
     feedback.className = "";
     addExplanation(question, selectedIndex, isCorrect);
-    score.textContent = `Score: ${currentScore} / ${questions.length}`;
+    updateScoreDisplay();
     waitingForNext = true;
     setAnswerLocked(true);
     updateActionButtons();
@@ -526,6 +602,8 @@ function resumeRound() {
 }
 
 function quitRound() {
+    clearSavedRound();
+    stopCelebration();
     questions = [];
     answersLog = [];
     currentIndex = 0;
@@ -544,7 +622,7 @@ function quitRound() {
 function renderSummary() {
     const misses = answersLog.filter((entry) => !entry.isCorrect);
     summaryList.replaceChildren();
-    summaryNote.textContent = misses.length ? "Review these questions before your next round:" : "Congratulations! You got 100%.";
+    summaryNote.textContent = misses.length ? `You got ${currentScore} of ${questions.length}. Review these questions before your next round:` : "Congratulations! You got 100%.";
     misses.forEach((entry) => {
         const item = document.createElement("li");
         const certaintyNote = entry.confidence === "certain" ? " You marked this answer as certain, so it is a good one to revisit." : "";
@@ -573,9 +651,11 @@ function completeRound() {
     stats.misses = [...new Set([...stats.misses.filter((id) => !answersLog.some((entry) => entry.id === id && entry.isCorrect)), ...newMisses])];
     stats.gamesPlayed += 1;
     stats.bestScore = Math.max(stats.bestScore, currentScore);
-    stats.history = [...stats.history, { score: currentScore, total: questions.length, mode: currentMode(), date: new Date().toLocaleDateString() }].slice(-20);
+    stats.history = [...stats.history, { score: currentScore, total: questions.length, mode: roundMode, date: new Date().toLocaleDateString() }].slice(-20);
     saveStats();
+    clearSavedRound();
     updateStatsDisplay();
+    updateScoreDisplay();
     renderSummary();
     feedback.textContent = "Round complete.";
     setAnswerLocked(true);
@@ -597,6 +677,8 @@ function startNewGame() {
         feedback.textContent = `This setup has ${pool.length} questions. Pick a smaller round or choose more topics.`;
         return;
     }
+    clearSavedRound();
+    roundMode = currentMode();
     questions = pickRandomQuestions(pool, requestedCount);
     rememberSelectedQuestions(questions);
     questions = questions.map(shuffleOptions);
@@ -617,6 +699,7 @@ nextButton.addEventListener("click", () => {
     currentIndex += 1;
     waitingForNext = false;
     renderQuestion();
+    saveRound();
 });
 pauseButton.addEventListener("click", () => {
     if (roundPaused) resumeRound();
@@ -666,6 +749,7 @@ confidenceModal.addEventListener("click", (event) => {
 confidenceFieldset.addEventListener("change", () => {
     if (!waitingForNext || !answersLog.length) return;
     answersLog[answersLog.length - 1].confidence = selectedConfidence();
+    saveRound();
 });
 tutorialHelpButton.addEventListener("click", showTutorial);
 closeTutorialModalButton.addEventListener("click", () => {
@@ -687,10 +771,11 @@ document.addEventListener("keydown", (event) => {
         return;
     }
     if (waitingForNext || roundComplete || roundPaused || event.ctrlKey || event.metaKey || event.altKey) return;
-    if (!["1", "2", "3"].includes(event.key)) return;
+    const answerIndex = ["1", "2", "3", "4"].indexOf(event.key);
+    if (answerIndex < 0 || answerIndex >= (questions[currentIndex]?.options.length ?? 0)) return;
     const activeElement = document.activeElement;
     if (activeElement?.matches("select, input, textarea")) return;
-    submitAnswer(Number(event.key) - 1);
+    submitAnswer(answerIndex);
 });
 
 document.addEventListener("deviceready", initializeBilling, { once: true });
@@ -698,5 +783,5 @@ updateUpgradePanel();
 updateStudyTrackFilters();
 
 updateStatsDisplay();
-startNewGame();
+if (!resumeSavedRound()) startNewGame();
 if (localStorage.getItem(TUTORIAL_SEEN_STORAGE_KEY) !== "true") showTutorial();

@@ -17,7 +17,9 @@ npm test -- --runInBand
 npm run web:build
 ```
 
-`questions:validate` checks for malformed or duplicate prompts, sequential question markers, valid topic/track metadata, and exactly 10 free questions in each topic.
+Every question needs its own `id`, `topic`, and `studyTrack`. Give new questions a new `id` and never change or reuse an existing one, because saved missed questions and unfinished rounds depend on it. The `// Question` comments are only a running count.
+
+`questions:validate` checks for missing or duplicate IDs, malformed or duplicate prompts, sequential question markers, valid topic/track metadata, and exactly 10 free questions in each topic.
 
 ## Android and Google Play
 

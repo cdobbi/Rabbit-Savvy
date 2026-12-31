@@ -76,7 +76,7 @@
                     <div id="options" class="answer-options" role="group" aria-label="Answer choices"></div>
                     <div class="fact" id="fact" aria-live="polite"></div>
                 </section>
-                <p class="shortcut-note">Tip: press 1, 2, or 3 to choose an answer.</p>
+                <p class="shortcut-note">Tip: press 1, 2, 3, or 4 to choose an answer.</p>
             </div>
             <div class="confidence-area">
                 <fieldset id="confidence" class="confidence" aria-labelledby="confidence-label">
@@ -111,6 +111,17 @@
             <summary>Study history</summary>
             <section id="study-history" aria-live="polite">
                 <p id="history-summary"></p>
+                <table id="topic-scores" class="topic-scores" hidden>
+                    <caption>Scores by topic</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Topic</th>
+                            <th scope="col">Correct</th>
+                            <th scope="col">Score</th>
+                        </tr>
+                    </thead>
+                    <tbody id="topic-score-rows"></tbody>
+                </table>
                 <button id="print-report" type="button">Print Study Report</button>
             </section>
         </details>
@@ -170,7 +181,7 @@
                 <p>Pick an answer. Learn mode tells you why it is right.</p>
                 <ul>
                     <li>Open Game setup to choose your path, topic, and round size.</li>
-                    <li>Try Exam mode when you want a challenge.</li>
+                    <li>Try Exam mode when you want a challenge, with your results at the end.</li>
                     <li>Use Missed Questions for extra practice.</li>
                 </ul>
                 <p>The Full Question Bank gives you every Rabbit Savvy question to study offline.

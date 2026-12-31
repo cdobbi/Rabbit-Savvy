@@ -680,6 +680,35 @@ input[type="number"] {
     border-top: 1px solid #d5e7f0;
 }
 
+.topic-scores {
+    width: min(360px, 100%);
+    margin: 8px 0 12px;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    line-height: 1.25;
+}
+
+.topic-scores caption {
+    padding-bottom: 4px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.topic-scores th,
+.topic-scores td {
+    padding: 3px 6px;
+    border-bottom: 1px solid #d5e7f0;
+    text-align: right;
+}
+
+.topic-scores th:first-child {
+    text-align: left;
+}
+
+.topic-scores tbody th {
+    font-weight: 400;
+}
+
 .app-trademark {
     display: flex;
     flex-wrap: wrap;
@@ -843,8 +872,12 @@ input[type="number"] {
         box-shadow: none;
     }
 
-    .study-setup,
-    .question-card,
+    .game-setup-panel,
+    #question-bank-count,
+    .question-area,
+    .round-controls,
+    #score,
+    #feedback,
     .keyboard-answer,
     .confidence,
     .action-buttons,
