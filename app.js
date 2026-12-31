@@ -96,10 +96,6 @@ const closeStudyLevelsModalButton = document.getElementById("close-study-levels-
 const startRoundButton = document.getElementById("start-round");
 const topicFilters = document.getElementById("topic-filters");
 const printReportButton = document.getElementById("print-report");
-const confidenceFieldset = document.getElementById("confidence");
-const confidenceHelpButton = document.getElementById("confidence-help");
-const confidenceModal = document.getElementById("confidence-modal");
-const closeConfidenceModalButton = document.getElementById("close-confidence-modal");
 const tutorialModal = document.getElementById("tutorial-modal");
 const closeTutorialModalButton = document.getElementById("close-tutorial-modal");
 const tutorialHelpButton = document.getElementById("tutorial-help");
@@ -613,8 +609,6 @@ function resumeSavedRound(startPaused = false) {
     if (roundPaused) setAnswerLocked(true);
     if (answersLog.length > currentIndex) {
         const answer = answersLog[currentIndex];
-        const confidenceInput = document.querySelector(`input[name="confidence"][value="${answer.confidence}"]`);
-        if (confidenceInput) confidenceInput.checked = true;
         showAnswerResult(questions[currentIndex], answer);
     }
     feedback.textContent = roundPaused ? "Your saved round is paused." : "Welcome back! Your round is right where you left it.";
@@ -658,10 +652,6 @@ function setAnswerLocked(locked) {
     optionsList.querySelectorAll("button").forEach((button) => { button.disabled = locked; });
 }
 
-function resetConfidence() {
-    document.querySelectorAll('input[name="confidence"]').forEach((input) => { input.checked = false; });
-}
-
 function renderQuestion() {
     const question = questions[currentIndex];
     const activeTopic = topicKey(question.topic);
@@ -681,7 +671,6 @@ function renderQuestion() {
     factBox.textContent = "";
     feedback.textContent = "";
     feedback.className = "";
-    resetConfidence();
     updateScoreDisplay();
     waitingForNext = false;
     setAnswerLocked(false);
@@ -689,10 +678,6 @@ function renderQuestion() {
     stopCelebration();
     stopReading();
     if (autoRead.checked && !roundPaused) readCurrentCard();
-}
-
-function selectedConfidence() {
-    return document.querySelector('input[name="confidence"]:checked')?.value || "not rated";
 }
 
 function addExplanation(question, selectedIndex, isCorrect) {
@@ -710,7 +695,7 @@ function submitAnswer(selectedIndex) {
         return;
     }
     const isCorrect = selectedIndex === question.correctIndex;
-    const answer = { ...question, selectedIndex, isCorrect, confidence: selectedConfidence() };
+    const answer = { ...question, selectedIndex, isCorrect };
     answersLog.push(answer);
     if (isCorrect) currentScore += 1;
     if (isCorrect && roundMode !== "exam") playCelebration();
@@ -999,8 +984,7 @@ function renderSummary() {
     summaryNote.textContent = misses.length ? `You got ${currentScore} of ${questions.length}. Review these questions before your next round:` : "Congratulations! You got 100%.";
     misses.forEach((entry) => {
         const item = document.createElement("li");
-        const certaintyNote = entry.confidence === "certain" ? " You marked this answer as certain, so it is a good one to revisit." : "";
-        item.textContent = `${entry.topic}: ${entry.prompt} Correct answer: ${entry.options[entry.correctIndex]}.${certaintyNote} ${entry.fact || ""}`;
+        item.textContent = `${entry.topic}: ${entry.prompt} Correct answer: ${entry.options[entry.correctIndex]}. ${entry.fact || ""}`;
         summaryList.appendChild(item);
     });
     const totalAnswered = Object.values(stats.topicResults).reduce((total, result) => total + result.total, 0);
@@ -1171,26 +1155,6 @@ grownupForm?.addEventListener("submit", checkGrownupAnswer);
 document.getElementById("grownup-cancel")?.addEventListener("click", hideGrownupStep);
 restorePurchaseButton?.addEventListener("click", restorePurchase);
 printReportButton.addEventListener("click", () => window.print());
-confidenceHelpButton.addEventListener("click", () => {
-    confidenceModal.hidden = false;
-    confidenceModal.setAttribute("aria-hidden", "false");
-    closeConfidenceModalButton.focus();
-});
-closeConfidenceModalButton.addEventListener("click", () => {
-    confidenceModal.hidden = true;
-    confidenceModal.setAttribute("aria-hidden", "true");
-    confidenceHelpButton.focus();
-});
-confidenceModal.addEventListener("click", (event) => {
-    if (event.target === confidenceModal) {
-        closeConfidenceModalButton.click();
-    }
-});
-confidenceFieldset.addEventListener("change", () => {
-    if (!waitingForNext || !answersLog.length) return;
-    answersLog[answersLog.length - 1].confidence = selectedConfidence();
-    saveRound();
-});
 tutorialHelpButton.addEventListener("click", showTutorial);
 closeTutorialModalButton.addEventListener("click", () => {
     hideTutorial();
@@ -1213,7 +1177,6 @@ document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
         if (!grownupModal.hidden) hideGrownupStep();
         else if (!playersModal.hidden) hidePlayers();
-        else if (!confidenceModal.hidden) closeConfidenceModalButton.click();
     }
     if (document.querySelector(".tutorial-modal:not([hidden])")) return;
     if (waitingForNext || roundComplete || roundPaused || event.ctrlKey || event.metaKey || event.altKey) return;

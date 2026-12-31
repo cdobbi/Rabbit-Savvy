@@ -544,29 +544,9 @@ select {
     font-size: 0.94rem;
 }
 
-.confidence {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 14px;
-    margin: 0;
-    padding: 10px 12px 12px;
-    border: 1px solid #d5e7f0;
-    border-radius: 8px;
-    font-family: Georgia, serif;
-    font-size: 0.84rem;
-}
-
 #topic-filters legend {
     grid-column: 1 / -1;
     margin-bottom: 2px;
-    color: #254b63;
-    font-weight: 700;
-}
-
-.confidence-title {
-    width: 100%;
-    margin: 0;
     color: #254b63;
     font-weight: 700;
 }
@@ -680,30 +660,15 @@ select {
     color: #254b63;
 }
 
-.question-workspace {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(190px, 1fr);
-    align-items: start;
-    gap: 16px;
-}
-
-.question-workspace .confidence {
-    grid-column: auto;
-}
-
 .question-area #progress {
     margin: 0 0 8px;
 }
 
-.confidence-area {
-    padding-top: 26px;
-}
-
-.confidence-area #stats {
+.question-area #stats {
     margin: 10px 0 0;
 }
 
-.confidence-area #score {
+.question-area #score {
     margin: 4px 0 0;
 }
 
@@ -835,19 +800,6 @@ input[type="number"] {
     font-size: 1rem;
 }
 
-.confidence {
-    margin: 0;
-    padding: 10px 12px;
-    border: 1px solid #a9cddd;
-    border-top: 3px solid #3d86ad;
-    border-radius: 8px;
-    background: #f3faff;
-}
-
-.confidence:disabled {
-    color: #4b6675;
-}
-
 #feedback {
     min-height: 1.2rem;
     margin-top: 12px;
@@ -869,7 +821,7 @@ input[type="number"] {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 16px;
+    margin-top: 8px;
 }
 
 .action-buttons button {
@@ -1104,17 +1056,6 @@ input[type="number"] {
         gap: 8px 12px;
     }
 
-    .question-workspace {
-        grid-template-columns: 1fr;
-    }
-
-    .confidence-area {
-        padding-top: 0;
-    }
-
-    .confidence {
-        margin-top: 12px;
-    }
 }
 
 @media print {
@@ -1138,7 +1079,6 @@ input[type="number"] {
     #score,
     #feedback,
     .keyboard-answer,
-    .confidence,
     .action-buttons,
     #print-report,
     #celebration,

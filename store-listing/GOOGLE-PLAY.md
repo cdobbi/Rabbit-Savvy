@@ -15,7 +15,7 @@ Features:
 - Use Learn, Exam, and Missed Questions modes.
 - Hear questions read aloud, and choose a larger text size.
 - Give each player their own scores on a shared device.
-- Track local study history and confidence for answers.
+- Track local study history.
 - Practice anywhere, even offline.
 - Start with 50 free questions for every age, from Cloverbuds up.
 - Unlock all 450 questions with one payment for lifetime access.
