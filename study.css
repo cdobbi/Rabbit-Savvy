@@ -94,7 +94,7 @@ main::before {
     border-radius: 8px;
     background-image:
         linear-gradient(rgba(255, 255, 255, 0.50), rgba(255, 255, 255, 0.50)),
-        var(--game-background, url("assets/rabbit-wallpaper.png"));
+        var(--game-background, url("assets/rabbit-wallpaper.jpg"));
     background-position: center, center;
     background-repeat: no-repeat;
     background-size: cover;
